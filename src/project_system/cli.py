@@ -51,10 +51,21 @@ def main() -> None:
     sim_act = commands.add_parser("sim-act", help="Perform a supported world action")
     sim_act.add_argument("--save", type=Path, required=True)
     sim_act.add_argument("--entity-id", required=True)
-    sim_act.add_argument("--action", choices=["skill_check", "adjust_attribute"], required=True)
+    sim_act.add_argument("--action", choices=["skill_check", "adjust_attribute", "grant_xp", "unlock_skill", "inventory_change", "quest_transition", "combat_attack"], required=True)
     sim_act.add_argument("--difficulty", type=int)
     sim_act.add_argument("--attribute")
     sim_act.add_argument("--delta", type=int)
+    sim_act.add_argument("--amount", type=int)
+    sim_act.add_argument("--skill-id")
+    sim_act.add_argument("--required-level", type=int, default=1)
+    sim_act.add_argument("--cost-xp", type=int, default=0)
+    sim_act.add_argument("--item-id")
+    sim_act.add_argument("--max-stack", type=int, default=99)
+    sim_act.add_argument("--quest-id")
+    sim_act.add_argument("--status")
+    sim_act.add_argument("--target-id")
+    sim_act.add_argument("--power", type=int, default=1)
+    sim_act.add_argument("--defense", type=int, default=10)
     sim_status = commands.add_parser("sim-status", help="Show world state and event count")
     sim_status.add_argument("--save", type=Path, required=True)
     args = parser.parse_args()
@@ -113,10 +124,31 @@ def main() -> None:
                 if args.difficulty is None:
                     raise ValueError("--difficulty is required for skill_check")
                 parameters["difficulty"] = args.difficulty
-            else:
+            elif args.action == "adjust_attribute":
                 if args.attribute is None or args.delta is None:
                     raise ValueError("--attribute and --delta are required for adjust_attribute")
                 parameters.update(attribute=args.attribute, delta=args.delta)
+            elif args.action == "grant_xp":
+                if args.amount is None:
+                    raise ValueError("--amount is required for grant_xp")
+                parameters["amount"] = args.amount
+            elif args.action == "unlock_skill":
+                if args.skill_id is None:
+                    raise ValueError("--skill-id is required for unlock_skill")
+                parameters.update(skill_id=args.skill_id, required_level=args.required_level,
+                                  cost_xp=args.cost_xp)
+            elif args.action == "inventory_change":
+                if args.item_id is None or args.delta is None:
+                    raise ValueError("--item-id and --delta are required for inventory_change")
+                parameters.update(item_id=args.item_id, delta=args.delta, max_stack=args.max_stack)
+            elif args.action == "quest_transition":
+                if args.quest_id is None or args.status is None:
+                    raise ValueError("--quest-id and --status are required for quest_transition")
+                parameters.update(quest_id=args.quest_id, status=args.status)
+            elif args.action == "combat_attack":
+                if args.target_id is None:
+                    raise ValueError("--target-id is required for combat_attack")
+                parameters.update(target_id=args.target_id, power=args.power, defense=args.defense)
             event = world.act(args.entity_id, args.action, **parameters)
         except (ValueError, SimulationError) as exc:
             parser.error(str(exc))

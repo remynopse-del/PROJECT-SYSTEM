@@ -4,7 +4,7 @@ An evidence-aware research and knowledge engine exploring LitRPG Systems, artifi
 
 ## Project status
 
-**Stage:** Research foundation plus deterministic simulation kernel  
+**Stage:** Research foundation plus deterministic RPG simulation kernel  
 **Default branch:** `main`  
 **Current focus:** Expand the research engine and build the fictional world simulation without mixing game mechanics with real-world evidence.
 
@@ -33,9 +33,9 @@ The Python prototype provides:
 - Human-review prompts for missing support, contradictory evidence, and fiction/reality boundaries.
 - A provider-neutral model interface plus an OpenAI-compatible adapter for hosted or local endpoints; credentials are read from environment variables.
 - Five canonical research divisions with domain-specific evidence checks.
-- Bounded domain specialists, independent review, and citation allowlisting.
-- Retrieval recall and citation precision metrics, plus a human-reviewed benchmark-corpus specification.
-- A separate deterministic simulation kernel with seeded actions, versioned rules, event hash chains, replay, verified JSON save/load, and CLI commands.
+- Bounded domain specialists, independent review, citation allowlisting, and retrieval evaluation.
+- A separate deterministic simulation kernel with seeded actions, versioned rules, event hash chains, replay, and verified JSON save/load.
+- Initial RPG mechanics: progression, skill unlocks, inventory quantities, quest status transitions, and deterministic combat.
 
 ## Quick start
 
@@ -53,29 +53,31 @@ pytest
 
 Windows activation: `.venv\\Scripts\\activate`.
 
+## Local simulation CLI
+
+```bash
+project-system sim-init --world-id demo --seed 123 --save demo-world.json
+project-system sim-add-entity --save demo-world.json --entity-id hero --attributes '{"strength": 10, "health": 30}'
+project-system sim-add-entity --save demo-world.json --entity-id goblin --attributes '{"health": 15}'
+project-system sim-act --save demo-world.json --entity-id hero --action grant_xp --amount 150
+project-system sim-act --save demo-world.json --entity-id hero --action unlock_skill --skill-id power-strike --required-level 2 --cost-xp 50
+project-system sim-act --save demo-world.json --entity-id hero --action combat_attack --target-id goblin --power 6 --defense 8
+project-system sim-status --save demo-world.json
+```
+
 ## Roadmap
 
-1. Foundation and evidence store — implemented.
+1. Evidence foundation and source catalogue — implemented.
 2. Scholarly metadata ingestion and searchable claims — implemented.
-3. Bounded model-provider and research-agent interfaces — implemented; concrete live provider adapters remain.
-4. Retrieval evaluation — initial metrics implemented; reviewed benchmark corpus remains.
-5. Deterministic simulation kernel — implemented; gameplay systems remain.
-6. Add progression, skills, inventory, quests, combat, NPCs, ecology, and world events.
-7. Connect a selected AI provider with explicit credentials, cost controls, and human review.
-8. Add web/mobile interfaces, backups, monitoring, and permission controls.
+3. Bounded model-provider and research-agent interfaces — implemented; provider credentials and endpoint are deployment configuration.
+4. Five research division definitions — implemented; specialist-specific datasets and deep source coverage remain.
+5. Retrieval evaluation — initial metrics and benchmark specification implemented; reviewed benchmark corpus remains.
+6. Deterministic simulation kernel and initial RPG mechanics — implemented; full quest objectives, skill effects, equipment, NPCs, ecology, and world events remain.
+7. Authorised LitRPG source ingestion and canon extraction.
+8. Mobile-friendly interface, monitoring, backups, and deployment controls.
 
 ## Boundaries
 
 The simulation is offline and fictional. It cannot control devices, contact people, spend money, or grant itself permissions. Do not commit secrets, private research data, or copyrighted source text.
 
-See the `docs/` directory for architecture, evidence, ingestion, review, agent workflow, evaluation, and simulation policies.
-
-
-## Local simulation CLI
-
-```bash
-project-system sim-init --world-id demo --seed 123 --save demo-world.json
-project-system sim-add-entity --save demo-world.json --entity-id hero --attributes '{"strength": 10, "vitality": 20}'
-project-system sim-act --save demo-world.json --entity-id hero --action adjust_attribute --attribute strength --delta 2
-project-system sim-status --save demo-world.json
-```
+See the `docs/` directory for architecture, evidence, ingestion, review, agent workflow, evaluation, model providers, and simulation policies.
