@@ -2,8 +2,8 @@
 
 **Book:** He Who Fights with Monsters, Book 1  
 **Chapter count:** 113 numbered chapters in the recovered EPUB.  
-**Latest chapter notes present on the combined research branch:** Chapters 46–113. This is a document inventory, not proof that every chapter has been independently audited or reconciled.  
-**Sequential reading frontier for the current pass:** Chapter 113 reviewed. Chapters 1–28 still require a source audit and reconciliation pass.  
+**Latest sequential chapter-note pass:** Chapter 113. Chapter notes for 46–113 are merged in PR #50. This is not proof that every earlier note has been independently audited or reconciled.  
+**Outstanding book-level work:** Audit Chapters 1–28, review Chapters 29–113 for cross-chapter consistency, and resolve the separate Chapters 38–45 PR.  
 **Source handling:** Notes are paraphrases with EPUB spine locators. No raw chapter prose is committed.
 
 ## Coverage status
@@ -14,13 +14,9 @@
 | 7–13 | No verified chapter-by-chapter status in this ledger | Not reconciled |
 | 14–16 | Earlier direct rereads exist | Needs source audit |
 | 17–28 | Earlier notes exist | Needs source audit |
-| 29–37 | Research notes merged through PRs #34–#40 | Merged |
+| 29–37 | Research notes merged through PRs #34–#40 | Merged; cross-chapter audit remains |
 | 38–45 | PR #41 | Open, unmerged |
-| 46–70 | Notes present on combined branch; PR #46 also contains this range | Review overlap and merge order |
-| 71–80 | Notes present on combined branch; PR #49 also contains this range | Review overlap and merge order |
-| 81–92 | Notes present on combined branch | Source audit still required |
-| 93–110 | Notes present on combined branch | Source audit still required |
-| 111–113 | Added in the latest batch from the recovered EPUB | Source locators checked; notes need normal review |
+| 46–113 | Research notes merged through PR #50 | Merged; source and cross-chapter audit remains |
 
 ## Reconciliation rules
 
@@ -32,14 +28,16 @@
 
 ## Known source inventory
 
-- Gmail recovery previously located EPUBs for Books 1–9.
+- The current Gmail search reconfirmed a Book 1 EPUB and a separate attachment batch containing Books 5, 7, 8 and 9.
+- Earlier project records report that Books 1–9 were recovered in a prior pass, but current Gmail search results did not surface Books 2–4 or 6. Recheck alternate names and formats before treating those volumes as unavailable.
 - Targeted Gmail searches did not locate Books 10–12. This is an inventory gap, not evidence that those volumes do not exist.
-- Some older uploaded files in the ChatGPT workspace have expired. The recovered Gmail attachments are the preferred source; if a volume cannot be recovered there, request a fresh upload.
+- Some older uploads in the ChatGPT workspace have expired. Prefer the Gmail source copies; request a fresh upload only if a required volume cannot be recovered.
 
 ## Next actions
 
-1. Audit Chapters 1–28 and reconcile older notes against the EPUB.
-2. Verify chapter boundaries and all spine locators across Chapters 29–113.
-3. Reconcile overlapping pull requests before merging; do not merge duplicate ranges blindly.
-4. Proceed to Book 2 after Book 1 has been fully reconciled.
-5. Maintain separate states for recovered, indexed, read, reviewed and reconciled volumes.
+1. Audit Chapters 1–28 against the recovered Book 1 EPUB and correct older notes.
+2. Review Chapters 29–113 for contradictions, dependencies and unsupported generalisations.
+3. Resolve PR #41 for Chapters 38–45 after checking its diff and CI.
+4. Recheck Gmail for Books 2–4 and 6, then 10–12, using alternate filenames and formats.
+5. Proceed through later volumes sequentially only after their source files are verified.
+6. Maintain separate states for recovered, indexed, read, reviewed and reconciled volumes.
