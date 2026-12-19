@@ -53,7 +53,7 @@ def test_memory_is_ordered_and_bounded():
     engine = NPCDecisionEngine()
     profile = NPCProfile("npc-1", "scout")
     profile = engine.remember(profile, NPCMemory(1, "sighting", "Tracks", ("tracks",)))
-    profile = engine.remember(profile, NPCMemory(2, "event", "Rain", ("rain",)))
+    profile = engine.remember(profile, NPCMemory(2, "event", "Rain", ("rain",)), max_entries=1)
     assert len(profile.memories) == 1
     assert profile.memories[0].summary == "Rain"
     with pytest.raises(ValueError):
