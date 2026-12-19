@@ -40,6 +40,7 @@ class ChapterRecord:
     permission_basis: str | None
     permission_details: str
     checksum_sha256: str | None
+    updated_at: str
 
 
 def sha256_file(path: str | Path) -> str:
