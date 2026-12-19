@@ -215,6 +215,10 @@ class WorldSimulation:
             if _digest(unsigned) != event.event_hash:
                 raise SimulationError("Event integrity check failed")
             replayed._apply_recorded(event.action, event.outcome)
+            if event.action["type"] == "skill_check":
+                expected_roll = replayed._rng.randint(1, 100)
+                if expected_roll != int(event.outcome["roll"]):
+                    raise SimulationError("Recorded random outcome does not match the world seed")
             if replayed.state.tick != event.tick:
                 raise SimulationError("Event tick does not match replayed state")
             replayed.events.append(event)
@@ -250,4 +254,5 @@ class WorldSimulation:
         if replayed.state.to_dict() != payload["state"]:
             raise SimulationError("Saved state does not match its event history")
         simulation.state = replayed.state
+        simulation._rng = replayed._rng
         return simulation
