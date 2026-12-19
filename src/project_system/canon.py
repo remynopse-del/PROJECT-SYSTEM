@@ -42,6 +42,8 @@ class AuthorizedChapter:
                     self.chapter_ref, self.text)
         if any(not value.strip() for value in required):
             raise ValueError("Chapter source metadata and text are required")
+        if not isinstance(self.permission_basis, PermissionBasis):
+            raise ValueError("Permission basis must be an explicit PermissionBasis value")
         if len(self.text) > 100_000:
             raise ValueError("Chapter text exceeds the 100,000-character processing limit")
         if self.permission_basis in {PermissionBasis.OPEN_LICENSE, PermissionBasis.EXPLICIT_PERMISSION} and not self.permission_details.strip():
@@ -156,6 +158,10 @@ class CanonCatalog:
 
     def add_extraction(self, chapter: AuthorizedChapter,
                        records: tuple[CanonMechanic, ...]) -> int:
+        for record in records:
+            if (record.source_id != chapter.source_id or record.chapter_ref != chapter.chapter_ref
+                    or record.book_title != chapter.book_title or record.permission_basis != chapter.permission_basis.value):
+                raise ValueError("Canon record provenance does not match its authorised chapter")
         with self._connect() as db:
             inserted = 0
             for record in records:
