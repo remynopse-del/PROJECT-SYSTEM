@@ -33,8 +33,8 @@ def hybrid_search_claims(
         raise ValueError("Search query cannot be empty")
     if not 1 <= limit <= 100:
         raise ValueError("Limit must be between 1 and 100")
-    if not limit <= candidate_limit <= 500:
-        raise ValueError("Candidate limit must be between limit and 500")
+    if not limit <= candidate_limit <= 100:
+        raise ValueError("Candidate limit must be between limit and 100")
 
     lexical_rows = store.search_claims(query, limit=candidate_limit)
     lexical_ids = [row["claim_id"] for row in lexical_rows]
