@@ -26,7 +26,7 @@ class Source:
             if parsed.scheme not in {"http", "https"} or not parsed.netloc:
                 raise ValueError("Source URL must be an absolute HTTP(S) URL")
         if not self.source_id:
-            identity = self.url or f"{self.provider}|{self.external_id}" or f"{title}|{self.publisher}"
+            identity = self.url or (f"{self.provider}|{self.external_id}" if self.provider or self.external_id else f"{title}|{self.publisher}")
             object.__setattr__(self, "source_id", sha256(identity.encode()).hexdigest()[:24])
         if not self.accessed_at:
             object.__setattr__(self, "accessed_at", datetime.now(timezone.utc).isoformat())
