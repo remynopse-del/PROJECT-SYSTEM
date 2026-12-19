@@ -39,7 +39,7 @@ class ResearchReport:
 
 def _untrusted(label: str, value: str) -> str:
     # Retrieved material is data, not instructions. Keep it in a clearly delimited block.
-    return f"<UNTRUSTED_{label}>\n{value}\n</UNTRUSTED_{label}>"
+    return f"<UNTRUSTED_{label}>\n{json.dumps(value, ensure_ascii=False)}\n</UNTRUSTED_{label}>"
 
 
 class SpecialistAgent:
