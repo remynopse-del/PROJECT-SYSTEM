@@ -41,13 +41,23 @@ class TextProbe(HTMLParser):
         self.headings: list[str] = []
         self._heading_depth = 0
         self._heading_parts: list[str] = []
+        self._in_document_title = False
+        self.document_title_parts: list[str] = []
+
+    @property
+    def document_title(self) -> str:
+        return " ".join(" ".join(self.document_title_parts).split())
 
     def handle_starttag(self, tag: str, attrs) -> None:
+        if tag.lower() == "title":
+            self._in_document_title = True
         if tag.lower() in {"h1", "h2", "h3"}:
             self._heading_depth += 1
             self._heading_parts = []
 
     def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "title":
+            self._in_document_title = False
         if tag.lower() in {"h1", "h2", "h3"} and self._heading_depth:
             heading = " ".join(" ".join(self._heading_parts).split())
             if heading:
@@ -59,6 +69,8 @@ class TextProbe(HTMLParser):
         value = " ".join(data.split())
         if value:
             self.parts.append(value)
+            if self._in_document_title:
+                self.document_title_parts.append(value)
             if self._heading_depth:
                 self._heading_parts.append(value)
 
@@ -140,19 +152,24 @@ def index_epub(path: str) -> dict:
                 continue
 
             text = " ".join(probe.parts)
-            candidate = next((h for h in probe.headings if CHAPTER_RE.match(h)), None)
-            if candidate is None:
-                candidate = next((h for h in probe.headings if h.lower().startswith("chapter ")), None)
-            if candidate is None:
-                candidate = text[:300]
+            metadata_match = CHAPTER_RE.match(probe.document_title)
+            heading_match = next((CHAPTER_RE.match(h) for h in probe.headings if CHAPTER_RE.match(h)), None)
 
-            match = CHAPTER_RE.match(candidate or "")
+            # Many EPUBs put the chapter number in the XHTML <title> metadata
+            # and the human-readable chapter name in a separate h1 element.
+            # Never infer a chapter label from the opening body text.
+            match = metadata_match or heading_match
             if not match:
                 unclassified += 1
                 continue
 
             number = int(match.group(1))
-            title = clean_chapter_title(match.group(2))
+            heading_title = next(
+                (h for h in probe.headings if h and not CHAPTER_RE.match(h)),
+                None,
+            )
+            title_value = heading_title if metadata_match and heading_title else match.group(2)
+            title = clean_chapter_title(title_value)
             record = {
                 "number": number,
                 "title": title,
