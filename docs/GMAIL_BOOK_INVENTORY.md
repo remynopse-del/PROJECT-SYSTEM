@@ -1,0 +1,51 @@
+# Gmail LitRPG source inventory
+
+**Last checked:** 2026-12-20  
+**Mailbox source:** connected Gmail  
+**Purpose:** Track attachment discovery and file integrity. This is an inventory, not a chapter-completion claim.
+
+## Primary series: He Who Fights with Monsters
+
+| Volume | Gmail attachment | Current local retrieval | Integrity | Research status |
+|---|---|---|---|---|
+| 1 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 2 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 3 | PDF (`he-who-fights-with-monsters.pdf`) | Retrieved | PDF file retrieved; edition/page mapping to verify | Chapter review incomplete |
+| 4 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 5 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 6 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 7 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 8 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 9 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 10 | Not found in targeted Gmail search | Missing | — | Not started |
+| 11 | Not found in targeted Gmail search | Missing | — | Not started |
+| 12 | Not found in targeted Gmail search | Missing | — | Not started |
+
+The eight EPUBs were opened as ZIP containers and passed their container integrity check. This confirms file readability at the archive level, not full EPUB semantic validation or chapter review. Book 3 is currently represented by a PDF; do not silently treat it as an EPUB or assume the edition matches other copies.
+
+## Additional material
+
+| File | Source | Use | Status |
+|---|---|---|---|
+| `SOURCE.md` | Gmail attachment | Existing research notes and chapter ledger | Retrieved; requires reconciliation with this refreshed inventory |
+| `write-a-litrpg-a-player-friendly-guide-to-creating-narrative-dungeon-crawls-discovery-quests-rescue-missions-and-more.pdf` | Gmail attachment | Secondary game-design reference for dungeon and quest structure | Retrieved; analyse separately from book canon |
+| Separate `he-who-fights-with-monsters.pdf` | Gmail attachment | Book Three candidate copy | Retrieved; edition/page mapping required |
+
+## Permission and handling
+
+The user reports that the author personally gave permission for AI use. Record this as **user-reported explicit permission**, not as independently verified written documentation. Before public redistribution, publication, or broad derivative release, obtain and retain written scope covering those activities.
+
+Book contents and raw attachment files must not be committed to the public PROJECT-SYSTEM repository. Store concise paraphrased mechanics, source locators, chapter coverage, and permission metadata only. Keep book canon, LAW-verified rules, inference, community material, and original game design separate.
+
+## Research progress carried forward
+
+The attached `SOURCE.md` is an existing working ledger, not proof of complete coverage. It reports partial work across earlier volumes and explicitly says the audit is incomplete. Its Book 5 “awaiting upload” entry is now stale because a Book 5 EPUB has since been found in Gmail.
+
+Next processing order:
+1. Reconcile the older `SOURCE.md` chapter ledger with the refreshed file inventory.
+2. Validate the Book 3 PDF edition and extract its chapter/page structure.
+3. Process each available volume sequentially, recording every chapter and source locator.
+4. Keep explicit canon, observed one-off events, inference, and unresolved contradictions distinct.
+5. Search Gmail again for missing volumes and new relevant attachments at each book-research session.
+
+**No volume may be marked complete until every chapter has been reviewed and the coverage ledger supports that claim.**
