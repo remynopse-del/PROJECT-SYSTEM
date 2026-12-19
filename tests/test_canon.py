@@ -80,3 +80,26 @@ def test_raw_chapter_text_is_not_persisted(tmp_path):
     with sqlite3.connect(path) as db:
         rows = db.execute("SELECT name, sql FROM sqlite_master WHERE type='table'").fetchall()
     assert all("UNIQUE_RAW_CHAPTER_TEXT_123" not in str(row) for row in rows)
+
+
+def test_permission_details_are_retained_in_chapter_coverage(tmp_path):
+    source = chapter(permission_basis=PermissionBasis.OPEN_LICENSE,
+                     permission_details="CC BY 4.0")
+    model = FakeModel('{"mechanics": []}')
+    records = CanonExtractor(model).extract(source)
+    catalog = CanonCatalog(tmp_path / "licensed.db")
+    catalog.add_extraction(source, records)
+    assert catalog.coverage()[0]["permission_details"] == "CC BY 4.0"
+
+
+def test_catalog_rejects_records_with_mismatched_source_provenance(tmp_path):
+    source = chapter()
+    model = FakeModel(json.dumps({"mechanics": [{
+        "category": "skill", "name": "X", "description": "Y",
+        "canon_status": "explicit", "confidence": 0.8
+    }]}))
+    record = CanonExtractor(model).extract(source)[0]
+    from dataclasses import replace
+    catalog = CanonCatalog(tmp_path / "bad.db")
+    with pytest.raises(ValueError):
+        catalog.add_extraction(source, (replace(record, source_id="OTHER"),))
