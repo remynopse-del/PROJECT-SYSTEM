@@ -38,8 +38,9 @@ class ResearchReport:
 
 
 def _untrusted(label: str, value: str) -> str:
-    # Retrieved material is data, not instructions. Keep it in a clearly delimited block.
-    encoded = json.dumps(value, ensure_ascii=False).replace("<", "\\\\u003c").replace(">", "\\\\u003e")\n    return f"<UNTRUSTED_{label}>\\n{encoded}\\n</UNTRUSTED_{label}>"
+    # JSON encoding plus escaped angle brackets prevents data from closing the boundary.
+    encoded = json.dumps(value, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
+    return f"<UNTRUSTED_{label}>\n{encoded}\n</UNTRUSTED_{label}>"
 
 
 class SpecialistAgent:
