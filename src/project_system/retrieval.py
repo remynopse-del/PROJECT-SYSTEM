@@ -1,20 +1,25 @@
 """Dependency-free ranked-list fusion and evidence coverage utilities."""
 from __future__ import annotations
 from collections.abc import Mapping, Sequence
+import math
 
 
 def reciprocal_rank_fusion(rankings: Mapping[str, Sequence[str]], *, k: int = 60,
                            weights: Mapping[str, float] | None = None,
                            limit: int = 20) -> list[tuple[str, float]]:
     """Fuse ranked lists with weighted reciprocal-rank fusion."""
-    if k < 1 or limit < 1:
-        raise ValueError("k and limit must be positive")
+    if isinstance(k, bool) or not isinstance(k, int) or k < 1:
+        raise ValueError("k must be a positive integer")
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        raise ValueError("limit must be a positive integer")
     if weights is not None:
         unknown = set(weights).difference(rankings)
         if unknown:
             raise ValueError(f"Weights supplied for unknown retrievers: {sorted(unknown)}")
-        if any(value < 0 for value in weights.values()):
-            raise ValueError("Retriever weights cannot be negative")
+        for value in weights.values():
+            if (isinstance(value, bool) or not isinstance(value, (int, float))
+                    or not math.isfinite(value) or value < 0):
+                raise ValueError("Retriever weights must be finite, non-negative numbers")
     scores: dict[str, float] = {}
     first_seen: dict[str, int] = {}
     sequence = 0
@@ -36,7 +41,7 @@ def reciprocal_rank_fusion(rankings: Mapping[str, Sequence[str]], *, k: int = 60
 
 def evidence_requirement_coverage(requirements: Mapping[str, Sequence[str]],
                                   retrieved_ids: Sequence[str]) -> dict[str, object]:
-    """Report coverage for each required evidence component of a question."""
+    """Report need-level coverage when any listed acceptable evidence ID is found.\n\n    ``expected_ids`` are alternatives that can satisfy one requirement, not a\n    checklist of IDs that must all be retrieved. Missing alternatives are still\n    reported for diagnostics; coverage measures whether each requirement has at\n    least one acceptable match.\n    """
     retrieved = set(retrieved_ids)
     details: dict[str, dict[str, object]] = {}
     covered_count = known_count = 0
