@@ -17,7 +17,7 @@ class FakeStore:
 
     def search_claims(self, query, limit=20):
         if "origin" in query:
-            return self.rows[:2]
+            return self.rows
         if "cost" in query:
             return self.rows[1:3]
         return []
