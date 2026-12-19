@@ -153,3 +153,22 @@ This design is informed by current work on adaptive chunk selection and intrinsi
 - DocTrace (2026): https://arxiv.org/abs/2606.10921
 - GitHub reusable workflows: https://docs.github.com/en/actions/concepts/workflows-and-actions/reusing-workflow-configurations
 - GitHub workflow syntax and matrix strategy: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+
+
+## Additional research refinement — ingestion chunks vs retrieval context
+
+Recent long-document RAG work supports separating the document's stored segmentation from the context activated for a particular question:
+
+- **Adaptive Chunking (LREC 2026):** selects chunking strategies per document and evaluates reference completeness, within-chunk cohesion, document-context coherence, block integrity and size compliance. PROJECT-SYSTEM should benchmark segmentation quality directly instead of assuming one fixed chunk size is best. https://aclanthology.org/2026.lrec-1.903/
+- **Topic-Graph RAG (Neurocomputing, 2026):** labels small text units with topics, links related units in a sparse graph, and expands retrieval to relevant neighbours. This can preserve cross-chapter dependencies without returning every adjacent passage. https://doi.org/10.1016/j.neucom.2025.132447
+- **SmartChunk Retrieval (2025 preprint):** adapts the abstraction level of retrieved chunks to the query and compresses the selected context. Treat this as a candidate design to benchmark, not a proven universal improvement. https://arxiv.org/abs/2602.22225
+- **LongRefiner (ACL 2025):** uses document hierarchy and query-aware refinement to reduce noise and inference cost. Its reported results are research-specific and should not be assumed to transfer directly to EPUB corpora. https://aclanthology.org/2025.acl-long.176/
+
+### Resulting architecture decision
+
+Keep two layers:
+
+1. **Canonical ingestion units:** preserve chapters, sections, paragraphs, tables, code symbols and email/attachment boundaries with stable source locators. These units must remain reproducible and source-faithful.
+2. **Query-time evidence bundles:** dynamically gather a question-relevant set of claims and nearby dependencies from the topic graph, then expand or compress the context to fit the task.
+
+Do not destructively re-chunk the canonical source whenever a new query arrives. Store the original structure and allow multiple derived retrieval views. Evaluate each retrieval strategy on answer accuracy, evidence coverage, citation precision, duplicate rate, latency and cost.
