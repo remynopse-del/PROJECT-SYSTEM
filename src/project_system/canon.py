@@ -147,9 +147,13 @@ class CanonCatalog:
                 confidence REAL NOT NULL, permission_basis TEXT NOT NULL)""")
             db.execute("""CREATE TABLE IF NOT EXISTS chapter_coverage (
                 source_id TEXT NOT NULL, chapter_ref TEXT NOT NULL,
-                permission_basis TEXT NOT NULL, mechanic_count INTEGER NOT NULL,
+                permission_basis TEXT NOT NULL, permission_details TEXT NOT NULL DEFAULT '',
+                mechanic_count INTEGER NOT NULL,
                 processed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 PRIMARY KEY (source_id, chapter_ref))""")
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(chapter_coverage)")}
+            if "permission_details" not in columns:
+                db.execute("ALTER TABLE chapter_coverage ADD COLUMN permission_details TEXT NOT NULL DEFAULT ''")
 
     def _connect(self):
         db = sqlite3.connect(self.database)
@@ -173,10 +177,10 @@ class CanonCatalog:
                      record.permission_basis))
                 inserted += cursor.rowcount
             db.execute("""INSERT OR REPLACE INTO chapter_coverage
-                (source_id, chapter_ref, permission_basis, mechanic_count, processed_at)
-                VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)""",
+                (source_id, chapter_ref, permission_basis, permission_details, mechanic_count, processed_at)
+                VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)""",
                 (chapter.source_id, chapter.chapter_ref, chapter.permission_basis.value,
-                 len(records)))
+                 chapter.permission_details, len(records)))
         return inserted
 
     def search(self, query: str, limit: int = 50) -> list[dict[str, Any]]:
@@ -191,7 +195,7 @@ class CanonCatalog:
 
     def coverage(self) -> list[dict[str, Any]]:
         with self._connect() as db:
-            rows = db.execute("""SELECT source_id, chapter_ref, permission_basis,
+            rows = db.execute("""SELECT source_id, chapter_ref, permission_basis, permission_details,
                 mechanic_count, processed_at FROM chapter_coverage
                 ORDER BY source_id, chapter_ref""").fetchall()
         return [dict(row) for row in rows]
