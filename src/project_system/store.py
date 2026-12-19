@@ -106,7 +106,7 @@ class KnowledgeStore:
 
     def sources_for_claim(self, claim_id: str) -> list[dict]:
         with self._connect() as db:
-            rows = db.execute("""SELECT s.*, cs.relationship FROM sources s
+            rows = db.execute("""SELECT s.*, cs.relationship, cs.locator FROM sources s
                 JOIN claim_sources cs ON cs.source_id = s.source_id
                 WHERE cs.claim_id = ? ORDER BY s.title""", (claim_id,)).fetchall()
         return [dict(row) for row in rows]
