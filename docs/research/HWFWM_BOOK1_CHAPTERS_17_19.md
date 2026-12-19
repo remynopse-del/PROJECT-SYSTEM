@@ -61,3 +61,23 @@
 ## Classification and implementation boundary
 
 All observations above remain `book_canon` reference records. Any simulation adaptation must be a separate `game_design` record with its own explicit approval and tests. Nothing in this file is a `law_verified` rule.
+
+
+## Chapter 20 — “By the Power of Grayskull”
+
+### Explicit observations
+- Essence selection is discussed as a long-term build decision: the value of an essence depends partly on the other essences intended for the set and the resulting confluence.
+- The chapter describes a **restricted essence list** maintained by the Adventure Society. Possessing a restricted essence can prevent membership; some combinations are restricted because of risks to ordinary people.
+- The death essence is presented as especially dangerous because many combinations involving it can produce the undeath essence. The chapter associates undeath abilities with severe transformations, unnatural appetites, and in some cases the ability to turn ordinary people into dangerous monsters.
+- The characters distinguish the potential power of an ability from its consequences and social risk. They describe past large-scale harm from an outbreak of undead creatures.
+- The chapter explicitly challenges the idea that all essences determine a person's morality. The characters distinguish rare, extreme transformative cases from the broader claim that essence abilities inherently make someone good or evil; responsibility is placed on the person using the ability.
+- A **living document** is described as a portable information object connected to a central record. Its contents update when that central record changes. The Magic Society maintains a catalogue of known essences and combinations, including restricted combinations.
+- The living document is more expensive than a paper copy but remains current without needing physical replacement. The scene therefore shows an information system with a central source of truth and synchronised portable views.
+- The known combination of dark, blood, and sin essences is associated with a doom confluence essence, described as an affliction-specialist path. The chapter contrasts sustained damage/debuff-oriented conflict with immediate, explosive damage and resource exhaustion.
+
+### Context and limits
+- The restricted list is an in-world institutional policy and should not be treated as a universal law of all societies or as proof that every listed essence always causes harm.
+- The undeath consequences are presented as tendencies and risks, not a deterministic outcome for every possible user.
+- The living document demonstrates synchronised reference information, but the chapter does not specify its communication protocol, range, energy source, update latency, or failure modes.
+- The doom essence discussion is a specific known combination and qualitative role description. It does not provide a full ability list or numerical damage model.
+
