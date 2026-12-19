@@ -107,9 +107,8 @@ class BookIntakeManifest:
                    permission_details: str = "") -> None:
         if not isinstance(status, IntakeStatus):
             raise ValueError("Status must be an IntakeStatus value")
-        if status in {IntakeStatus.AUTHORISED, IntakeStatus.PROCESSING,
-                      IntakeStatus.PROCESSED, IntakeStatus.REVIEWED} and not permission_basis:
-            raise ValueError("An explicit permission basis is required before extraction")
+        if status == IntakeStatus.AUTHORISED and not permission_basis:
+            raise ValueError("An explicit permission basis is required before authorisation")
         if permission_basis in {"open_license", "explicit_permission"} and not permission_details.strip():
             raise ValueError("Open-license or explicit permission requires details")
         with self._connect() as db:
