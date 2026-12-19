@@ -69,6 +69,10 @@ project-system sim-act --save demo-world.json --entity-id hero --action combat_a
 project-system sim-status --save demo-world.json
 ```
 
+## Mobile research interface
+
+Run `project-system-web` after `project-system init`, then open `http://127.0.0.1:8765` on the same device. The installable, phone-friendly interface provides read-only browsing and full-text claim search. It binds to localhost by default; do not expose it publicly without authentication and TLS. See `docs/MOBILE_INTERFACE.md`.
+
 ## Roadmap
 
 1. Evidence foundation and source catalogue — implemented.

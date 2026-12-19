@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Browse your local PROJECT-SYSTEM research knowledge base.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <title>PROJECT-SYSTEM</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">RESEARCH CONSOLE</p><h1>PROJECT-SYSTEM</h1></div>
+    <span id="connection" class="status">Connecting…</span>
+  </header>
+  <main>
+    <section class="intro">
+      <h2>Knowledge, with its sources attached.</h2>
+      <p>Browse claims and source records in your local research database.</p>
+    </section>
+    <section class="search-panel" aria-label="Search claims">
+      <label for="query">Search the knowledge base</label>
+      <div class="search-row"><input id="query" type="search" placeholder="Try: progression, ecology…" autocomplete="off"><button id="search">Search</button></div>
+      <p class="hint">Search uses the same indexed claim text as the command line.</p>
+    </section>
+    <nav class="tabs" aria-label="Research sections">
+      <button class="tab active" data-view="claims">Claims <span id="claim-count">—</span></button>
+      <button class="tab" data-view="sources">Sources <span id="source-count">—</span></button>
+    </nav>
+    <section id="results" aria-live="polite"><p class="empty">Loading your research records…</p></section>
+  </main>
+  <footer>Local database · Read-only interface · Fiction and real-world evidence remain separate</footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

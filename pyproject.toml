@@ -17,6 +17,7 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 project-system = "project_system.cli:main"
+project-system-web = "project_system.web:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -24,3 +25,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.setuptools.package-data]
+project_system = ["web_static/*"]
