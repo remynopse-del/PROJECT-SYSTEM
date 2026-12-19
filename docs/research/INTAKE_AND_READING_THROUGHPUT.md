@@ -6,10 +6,10 @@ Increase the rate at which books become searchable, chapter-located research wit
 
 ## Findings from current intake
 
-- Gmail currently exposes nine Book One-to-Nine EPUB attachments across two messages. All nine were retrieved in this session and mounted locally for processing.
+- The earlier intake record documents nine Book One-to-Nine EPUB editions indexed and validated. A fresh Gmail re-check currently surfaces Books 1, 5, 7, 8 and 9 across two messages. Books 2, 3, 4 and 6 remain in the historical inventory but their attachments were not surfaced by the latest search; do not assume those files are currently available. Recheck alternate filenames/formats or request re-upload before processing those volumes.
 - The archives opened successfully as ZIP/EPUB containers. This confirms container integrity, not that every chapter was correctly parsed or reviewed.
 - A first naive heading scan over-counted chapters because it matched incidental chapter references and repeated table-of-contents material. Therefore, chapter counts must be derived from the EPUB package spine and navigation, then reconciled with visible chapter headings; regex counts alone are not authoritative.
-- Book Ten, Eleven and Twelve were not located in the targeted Gmail searches performed earlier. This is a search result, not proof that no copy exists elsewhere in the account.
+- Books 2–4, 6 and 10–12 were not surfaced by the latest targeted Gmail searches. This is a search result, not proof that no copy exists elsewhere in the account.
 
 ## Recommended intake pipeline
 
