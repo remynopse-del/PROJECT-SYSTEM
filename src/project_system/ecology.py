@@ -100,7 +100,7 @@ class EcologyEngine:
                 scarcity_permille += food_shortage * 500 // food_need
             if water_need:
                 scarcity_permille += water_shortage * 500 // water_need
-            scarcity_permille = min(1000, scarcity_permille)
+            scarcity_permille = min(500, scarcity_permille)
             effective_mortality = min(1000, species.mortality_per_1000 + scarcity_permille)
             deaths = min(before + births, (before + births) * effective_mortality // 1000)
             after_birth_death = before + births - deaths
