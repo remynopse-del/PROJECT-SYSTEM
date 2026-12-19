@@ -39,6 +39,7 @@ The Python prototype provides:
 - A context-aware encounter director that considers location, time, player actions, nearby activity, ecology, factions, threats, and encounter cooldowns; quiet outcomes are valid.
 - A deterministic habitat ecology prototype that models resource pressure, population changes, mortality, and migration signals for encounter generation.
 - Goal-based NPC behaviour using schedules, needs, local context, faction orders, known facts, and bounded personal memories.
+- Permission-gated LitRPG canon extraction that stores paraphrased mechanics with book/chapter provenance and coverage records, not raw chapter text.
 
 ## Quick start
 
