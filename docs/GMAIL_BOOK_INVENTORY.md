@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | 1 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
 | 2 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
-| 3 | PDF (`he-who-fights-with-monsters.pdf`) | Retrieved | PDF file retrieved; edition/page mapping to verify | Chapter review incomplete |
+| 3 | EPUB (newly rediscovered in Gmail) and separate PDF candidate | EPUB retrieved and ZIP integrity verified; PDF also retained as a separate candidate | EPUB container verified; PDF edition/page mapping still needs verification | Chapter review incomplete |
 | 4 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
 | 5 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
 | 6 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
@@ -21,7 +21,7 @@
 | 11 | Not found in targeted Gmail search | Missing | — | Not started |
 | 12 | Not found in targeted Gmail search | Missing | — | Not started |
 
-The eight EPUBs were opened as ZIP containers and passed their container integrity check. This confirms file readability at the archive level, not full EPUB semantic validation or chapter review. Book 3 is currently represented by a PDF; do not silently treat it as an EPUB or assume the edition matches other copies.
+Nine EPUBs (Books 1–9) were retrieved from Gmail and opened as ZIP containers; all passed their container integrity check. This confirms archive readability, not full EPUB semantic validation or chapter review. Book 3 now has an EPUB copy as well as a separate PDF candidate; keep those editions distinct until compared.
 
 ## Additional material
 
