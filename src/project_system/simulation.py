@@ -248,8 +248,8 @@ class WorldSimulation:
 
     def _validate_attributes(self, attributes: dict[str, int]) -> None:
         for name, value in attributes.items():
-            if not name.strip() or not isinstance(value, int) or isinstance(value, bool):
-                raise SimulationError("Attributes need non-empty names and integer values")
+            if not name.strip() or name.startswith("__") or not isinstance(value, int) or isinstance(value, bool):
+                raise SimulationError("Attributes need non-reserved names and integer values")
             if not self.ruleset.attribute_min <= value <= self.ruleset.attribute_max:
                 raise SimulationError(f"Attribute {name} is outside ruleset bounds")
 
