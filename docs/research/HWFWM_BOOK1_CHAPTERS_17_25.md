@@ -2,7 +2,7 @@
 
 **Source:** *He Who Fights with Monsters: A LitRPG Adventure*, Book One, EPUB retrieved from the user's Gmail.
 **Source class:** `book_canon` observations. These notes describe what the reviewed chapters show; they are not LAW-verified rules.
-**Coverage in this file:** Chapters 17–23. This is not a complete Book One review.
+**Coverage in this file:** Chapters 17–25. This is not a complete Book One review.
 **Handling:** Concise paraphrases and chapter locators only; no chapter text stored.
 
 ## Chapter 17 — “A Conservative Pillage”
