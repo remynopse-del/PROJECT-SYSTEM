@@ -2,7 +2,7 @@
 
 **Source:** *He Who Fights with Monsters: A LitRPG Adventure*, Book One, EPUB retrieved from the user's Gmail.
 **Source class:** `book_canon` observations. These notes describe what the reviewed chapters show; they are not LAW-verified rules.
-**Coverage in this file:** Chapters 17–19 only. This is not a complete Book One review.
+**Coverage in this file:** Chapters 17–23. This is not a complete Book One review.
 **Handling:** Concise paraphrases and chapter locators only; no chapter text stored.
 
 ## Chapter 17 — “A Conservative Pillage”
@@ -138,3 +138,35 @@ All observations above remain `book_canon` reference records. Any simulation ada
 - The Sanguine Horror's healing behaviour is an example of a blood-associated familiar, not a universal effect of all familiars.
 - The scene does not quantify how much mana, stamina, health, quintessence, or spirit coin material is consumed.
 
+
+
+## Chapter 24 — “Astral Space”
+
+### Explicit observations
+- The chapter depicts a desert settlement whose oasis water is supplied through a naturally open astral-space aperture. Multiple apertures connect the astral space to locations across the desert; a larger opening feeds a river that eventually reaches the coast.
+- The water carries substantial magic. As it accumulates, some of that magical content condenses into **water quintessence**, a compact crystal resource that can be collected and traded.
+- Water quintessence supports a local extraction economy: people search lake beds and coastal waters for deposits, and settlements specialise in gathering it.
+- The village's prosperity combines natural resources and magical phenomena with ordinary labour, transport, quarrying, trade, and settlement services.
+- Magical assistance is integrated into industrial work: stone slabs are moved using enchanted rails and levitation rather than relying only on manual hauling.
+- Access to the astral aperture is controlled by guards, while visitors may approach the site without entering it.
+- The chapter also provides a concrete economic example of currency denomination: a gold spirit coin is described as vastly exceeding the ordinary purchasing power needed in the village, where lower-rank coins are used for routine transactions.
+
+### Context and limits
+- The water/quintessence cycle is an in-world explanation for this desert and its astral-space network. Do not generalise it to every astral space or every form of quintessence.
+- The chapter does not provide a conservation equation, conversion rate, production rate, or complete resource accounting model.
+- The settlement economy is a scene-specific example; exact prices, exchange rates, and operating costs remain unquantified.
+
+## Chapter 25 — “Blasphemy is Kind of My Thing”
+
+### Explicit observations
+- The village maintains a public monster bulletin board. Residents post descriptions and last-known locations when monsters are encountered; adventurers periodically use those reports to clear nearby threats.
+- The chapter depicts a recurring local service pattern: villagers contribute observations, and visiting adventurers provide periodic threat-removal work.
+- The village's night market and food stalls form part of its ordinary social and commercial life. Visitors can learn local ingredients and cooking methods directly from residents.
+- The chapter shows that local knowledge is distributed among residents: people know different parts of the village's trade, security, quarrying, water collection, and access arrangements.
+- A guarded route to the waterfall and astral-space aperture exists alongside permitted visitor access, illustrating controlled access to a valuable resource site.
+- The protagonist's choice to spend time learning local cooking and speaking with residents provides an example of social integration and information gathering that is separate from combat or quest activity.
+
+### Context and limits
+- The monster board is one village's practical reporting system, not evidence of a universal adventurer guild standard.
+- The monthly patrol interval is reported for this settlement and should not become a global spawn or quest schedule.
+- The chapter illustrates local knowledge networks and recurring services, but does not quantify reliability, rewards, response times, or the village's full governance structure.
