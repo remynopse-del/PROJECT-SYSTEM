@@ -59,7 +59,7 @@ def main() -> None:
     sim_status.add_argument("--save", type=Path, required=True)
     args = parser.parse_args()
 
-    store = KnowledgeStore(args.db)
+    store = None if args.command.startswith("sim-") else KnowledgeStore(args.db)
     if args.command == "init":
         print(f"Initialised {args.db}")
     elif args.command == "add-claim":
