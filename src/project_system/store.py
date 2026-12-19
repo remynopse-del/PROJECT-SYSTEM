@@ -23,17 +23,14 @@ class KnowledgeStore:
                 classification TEXT NOT NULL, confidence REAL,
                 rationale TEXT NOT NULL, created_at TEXT NOT NULL)""")
             db.execute("""CREATE TABLE IF NOT EXISTS sources (
-                source_id TEXT PRIMARY KEY, title TEXT NOT NULL,
-                url TEXT, publisher TEXT, published_at TEXT,
-                accessed_at TEXT NOT NULL, access_notes TEXT NOT NULL DEFAULT '',
-                provider TEXT NOT NULL DEFAULT '', external_id TEXT NOT NULL DEFAULT '',\n                origin_id TEXT NOT NULL DEFAULT '')""")
+                source_id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT,
+                publisher TEXT, published_at TEXT, accessed_at TEXT NOT NULL,
+                access_notes TEXT NOT NULL DEFAULT '', provider TEXT NOT NULL DEFAULT '',
+                external_id TEXT NOT NULL DEFAULT '', origin_id TEXT NOT NULL DEFAULT '')""")
             columns = {row["name"] for row in db.execute("PRAGMA table_info(sources)")}
-            if "provider" not in columns:
-                db.execute("ALTER TABLE sources ADD COLUMN provider TEXT NOT NULL DEFAULT ''")
-            if "external_id" not in columns:
-                db.execute("ALTER TABLE sources ADD COLUMN external_id TEXT NOT NULL DEFAULT ''")
-            if "origin_id" not in columns:
-                db.execute("ALTER TABLE sources ADD COLUMN origin_id TEXT NOT NULL DEFAULT ''")
+            for name in ("provider", "external_id", "origin_id"):
+                if name not in columns:
+                    db.execute(f"ALTER TABLE sources ADD COLUMN {name} TEXT NOT NULL DEFAULT ''")
             db.execute("""CREATE TABLE IF NOT EXISTS claim_sources (
                 claim_id TEXT NOT NULL REFERENCES claims(claim_id),
                 source_id TEXT NOT NULL REFERENCES sources(source_id),
@@ -82,8 +79,8 @@ class KnowledgeStore:
         with self._connect() as db:
             cursor = db.execute("""INSERT OR IGNORE INTO sources
                 (source_id, title, url, publisher, published_at, accessed_at,
-                 access_notes, provider, external_id)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                 access_notes, provider, external_id, origin_id)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (source.source_id, source.title, source.url, source.publisher,
                  source.published_at, source.accessed_at, source.access_notes,
                  source.provider, source.external_id, source.origin_id))
@@ -101,22 +98,19 @@ class KnowledgeStore:
             db.execute("INSERT INTO claim_sources (claim_id, source_id, relationship) VALUES (?, ?, ?)",
                        (claim_id, source_id, relationship))
 
-    def evidence_summary_for_claim(self, claim_id: str) -> dict:
-        sources = self.sources_for_claim(claim_id)
-        supporting = [s for s in sources if s["relationship"] == "supports"]
-        contradicting = [s for s in sources if s["relationship"] == "contradicts"]
-        # Sources sharing an origin are treated as one evidence chain, not independent corroboration.
-        independent_origins = {s.get("origin_id") or s["source_id"] for s in supporting}
-        return {
-            "sources": sources,
-            "supporting_source_count": len(supporting),
-            "independent_support_count": len(independent_origins),
-            "contradicting_source_count": len(contradicting),
-        }
-
     def sources_for_claim(self, claim_id: str) -> list[dict]:
         with self._connect() as db:
             rows = db.execute("""SELECT s.*, cs.relationship FROM sources s
                 JOIN claim_sources cs ON cs.source_id = s.source_id
                 WHERE cs.claim_id = ? ORDER BY s.title""", (claim_id,)).fetchall()
         return [dict(row) for row in rows]
+
+    def evidence_summary_for_claim(self, claim_id: str) -> dict:
+        sources = self.sources_for_claim(claim_id)
+        supporting = [s for s in sources if s["relationship"] == "supports"]
+        contradicting = [s for s in sources if s["relationship"] == "contradicts"]
+        # Reposts or articles from one origin chain count as one independent source.
+        independent_origins = {s.get("origin_id") or s["source_id"] for s in supporting}
+        return {"sources": sources, "supporting_source_count": len(supporting),
+                "independent_support_count": len(independent_origins),
+                "contradicting_source_count": len(contradicting)}
