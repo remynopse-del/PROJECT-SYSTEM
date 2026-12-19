@@ -7,6 +7,7 @@ from .sources import Source
 from .store import KnowledgeStore
 from .providers import PROVIDERS
 from .review import inspect_claim
+from .simulation import WorldSimulation, SimulationError
 
 DEFAULT_DB = Path(".project-system/knowledge.db")
 
@@ -39,9 +40,26 @@ def main() -> None:
     catalog.add_argument("--query", required=True)
     catalog.add_argument("--limit", type=int, default=10)
     catalog.add_argument("--register", action="store_true", help="Save returned metadata locally")
+    sim_init = commands.add_parser("sim-init", help="Create a local fictional world save")
+    sim_init.add_argument("--world-id", required=True)
+    sim_init.add_argument("--seed", type=int, required=True)
+    sim_init.add_argument("--save", type=Path, required=True)
+    sim_entity = commands.add_parser("sim-add-entity", help="Add an entity to a world save")
+    sim_entity.add_argument("--save", type=Path, required=True)
+    sim_entity.add_argument("--entity-id", required=True)
+    sim_entity.add_argument("--attributes", default="{}", help="JSON object of integer attributes")
+    sim_act = commands.add_parser("sim-act", help="Perform a supported world action")
+    sim_act.add_argument("--save", type=Path, required=True)
+    sim_act.add_argument("--entity-id", required=True)
+    sim_act.add_argument("--action", choices=["skill_check", "adjust_attribute"], required=True)
+    sim_act.add_argument("--difficulty", type=int)
+    sim_act.add_argument("--attribute")
+    sim_act.add_argument("--delta", type=int)
+    sim_status = commands.add_parser("sim-status", help="Show world state and event count")
+    sim_status.add_argument("--save", type=Path, required=True)
     args = parser.parse_args()
 
-    store = KnowledgeStore(args.db)
+    store = None if args.command.startswith("sim-") else KnowledgeStore(args.db)
     if args.command == "init":
         print(f"Initialised {args.db}")
     elif args.command == "add-claim":
@@ -72,6 +90,41 @@ def main() -> None:
             contradicting_sources=evidence["contradicting_source_count"])
         output_findings = [{"code": f.code, "severity": f.severity, "message": f.message} for f in findings]
         print(json.dumps({**evidence, "findings": output_findings}, indent=2))
+    elif args.command == "sim-init":
+        world = WorldSimulation.create(args.world_id, args.seed)
+        world.save(args.save)
+        print(json.dumps({"world_id": args.world_id, "seed": args.seed, "save": str(args.save)}))
+    elif args.command == "sim-add-entity":
+        world = WorldSimulation.load(args.save)
+        try:
+            attributes = json.loads(args.attributes)
+            if not isinstance(attributes, dict):
+                raise ValueError("Attributes must be a JSON object")
+            event = world.add_entity(args.entity_id, attributes)
+        except (ValueError, SimulationError) as exc:
+            parser.error(str(exc))
+        world.save(args.save)
+        print(json.dumps(event.to_dict(), indent=2))
+    elif args.command == "sim-act":
+        world = WorldSimulation.load(args.save)
+        try:
+            parameters = {}
+            if args.action == "skill_check":
+                if args.difficulty is None:
+                    raise ValueError("--difficulty is required for skill_check")
+                parameters["difficulty"] = args.difficulty
+            else:
+                if args.attribute is None or args.delta is None:
+                    raise ValueError("--attribute and --delta are required for adjust_attribute")
+                parameters.update(attribute=args.attribute, delta=args.delta)
+            event = world.act(args.entity_id, args.action, **parameters)
+        except (ValueError, SimulationError) as exc:
+            parser.error(str(exc))
+        world.save(args.save)
+        print(json.dumps(event.to_dict(), indent=2))
+    elif args.command == "sim-status":
+        world = WorldSimulation.load(args.save)
+        print(json.dumps({"state": world.state.to_dict(), "event_count": len(world.events)}, indent=2))
     elif args.command == "search-catalog":
         results = PROVIDERS[args.provider]().search(args.query, args.limit)
         output = []

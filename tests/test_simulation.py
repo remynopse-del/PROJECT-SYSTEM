@@ -87,3 +87,11 @@ def test_replay_rejects_seed_inconsistent_random_roll():
     world.events[0] = forged
     with pytest.raises(SimulationError):
         world.replay()
+
+
+def test_save_creates_requested_parent_directory(tmp_path):
+    world = make_world()
+    save = tmp_path / "nested" / "campaign" / "world.json"
+    world.save(save)
+    assert save.exists()
+    assert WorldSimulation.load(save).state.to_dict() == world.state.to_dict()

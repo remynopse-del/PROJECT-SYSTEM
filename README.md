@@ -31,9 +31,11 @@ The Python prototype provides:
 - Evidence-aware claims, source provenance, SQLite storage, and full-text claim search.
 - Metadata-only scholarly catalogue adapters for Crossref, OpenAlex, and arXiv.
 - Human-review prompts for missing support, contradictory evidence, and fiction/reality boundaries.
-- A provider-neutral model interface, bounded domain specialists, independent review, and citation allowlisting.
-- Retrieval recall and citation precision metrics.
-- A separate deterministic simulation kernel with seeded actions, versioned rules, event hash chains, replay, and verified JSON save/load.
+- A provider-neutral model interface plus an OpenAI-compatible adapter for hosted or local endpoints; credentials are read from environment variables.
+- Five canonical research divisions with domain-specific evidence checks.
+- Bounded domain specialists, independent review, and citation allowlisting.
+- Retrieval recall and citation precision metrics, plus a human-reviewed benchmark-corpus specification.
+- A separate deterministic simulation kernel with seeded actions, versioned rules, event hash chains, replay, verified JSON save/load, and CLI commands.
 
 ## Quick start
 
@@ -67,3 +69,13 @@ Windows activation: `.venv\\Scripts\\activate`.
 The simulation is offline and fictional. It cannot control devices, contact people, spend money, or grant itself permissions. Do not commit secrets, private research data, or copyrighted source text.
 
 See the `docs/` directory for architecture, evidence, ingestion, review, agent workflow, evaluation, and simulation policies.
+
+
+## Local simulation CLI
+
+```bash
+project-system sim-init --world-id demo --seed 123 --save demo-world.json
+project-system sim-add-entity --save demo-world.json --entity-id hero --attributes '{"strength": 10, "vitality": 20}'
+project-system sim-act --save demo-world.json --entity-id hero --action adjust_attribute --attribute strength --delta 2
+project-system sim-status --save demo-world.json
+```

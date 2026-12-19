@@ -239,7 +239,9 @@ class WorldSimulation:
             "state": self.state.to_dict(),
             "events": [event.to_dict() for event in self.events],
         }
-        Path(path).write_text(_canonical(payload) + "\n", encoding="utf-8")
+        destination = Path(path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(_canonical(payload) + "\n", encoding="utf-8")
 
     @classmethod
     def load(cls, path: str | Path) -> "WorldSimulation":
