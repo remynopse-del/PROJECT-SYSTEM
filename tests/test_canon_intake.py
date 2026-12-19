@@ -19,7 +19,7 @@ def test_extraction_states_require_explicit_permission(tmp_path):
     manifest = BookIntakeManifest(tmp_path / "intake.db")
     manifest.add_book(BookRecord("B1", "Example", "A. Author", "1st"))
     manifest.add_chapter("B1", "Chapter 1", "chapter-1.pdf")
-    with pytest.raises(ValueError, match="permission basis"):
+    with pytest.raises(ValueError, match="permission decision"):
         manifest.set_status("B1", "Chapter 1", IntakeStatus.PROCESSING)
 
 
