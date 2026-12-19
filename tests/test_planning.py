@@ -25,6 +25,13 @@ class FakeStore:
     def list_claims(self):
         return self.rows
 
+    def evidence_summary_for_claim(self, claim_id):
+        return {
+            "sources": [],
+            "independent_support_count": 1 if claim_id == "a" else 0,
+            "contradicting_source_count": 1 if claim_id == "b" else 0,
+        }
+
 
 def test_build_plan_normalises_and_deduplicates_subquestions():
     plan = build_research_plan(
@@ -58,3 +65,13 @@ def test_execution_reports_per_need_gaps_and_fuses_results():
 def test_execution_rejects_unvalidated_plan_type():
     with pytest.raises(TypeError):
         execute_research_plan(FakeStore(), object())
+
+
+
+def test_execution_surfaces_contradictions_without_claiming_verification():
+    plan = build_research_plan("How does it work?", ["origin of the system"])
+    result = execute_research_plan(FakeStore(), plan)
+    by_id = {row["claim_id"]: row for row in result["results"]}
+    assert by_id["a"]["evidence_review"] == "linked_support_present"
+    assert by_id["b"]["evidence_review"] == "contradiction_present"
+    assert by_id["c"]["evidence_review"] == "no_independent_support_linked"
