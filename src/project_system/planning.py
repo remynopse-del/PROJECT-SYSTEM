@@ -78,7 +78,12 @@ def execute_research_plan(
     per_need_limit: int = 20,
     final_limit: int = 30,
 ) -> dict[str, Any]:
-    """Retrieve per evidence need, fuse candidates, and expose coverage gaps."""
+    """Retrieve per evidence need, fuse candidates, and expose review gaps.
+
+    Candidate coverage means a retriever returned at least one claim; it does
+    not mean that claim is verified. If the store supports evidence summaries,
+    each result also carries its linked source and contradiction counts.
+    """
     if not isinstance(plan, ResearchPlan):
         raise TypeError("plan must be a ResearchPlan")
     if not 1 <= per_need_limit <= 100 or not 1 <= final_limit <= 100:
@@ -108,11 +113,24 @@ def execute_research_plan(
     for claim_id, score in fused:
         if claim_id not in by_id:
             continue
-        results.append({
+        row = {
             **by_id[claim_id],
             "plan_score": score,
             "matched_needs": matched_needs.get(claim_id, []),
-        })
+            "evidence_review": "unavailable",
+        }
+        evidence_summary = getattr(store, "evidence_summary_for_claim", None)
+        if callable(evidence_summary):
+            summary = evidence_summary(claim_id)
+            contradictions = summary.get("contradicting_source_count", 0)
+            support = summary.get("independent_support_count", 0)
+            row["evidence_summary"] = summary
+            row["evidence_review"] = (
+                "contradiction_present" if contradictions
+                else "linked_support_present" if support
+                else "no_independent_support_linked"
+            )
+        results.append(row)
 
     coverage = {
         need.need_id: {
