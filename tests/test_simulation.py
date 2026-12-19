@@ -62,3 +62,28 @@ def test_ruleset_version_must_match_state():
     world = WorldSimulation.create("world", 1)
     with pytest.raises(SimulationError):
         WorldSimulation(world.state, Ruleset(version=2))
+
+
+def test_loaded_world_continues_same_random_sequence(tmp_path):
+    original = make_world(77)
+    original.act("hero", "skill_check", difficulty=50)
+    save = tmp_path / "world.json"
+    original.save(save)
+    loaded = WorldSimulation.load(save)
+    original_next = original.act("hero", "skill_check", difficulty=50)
+    loaded_next = loaded.act("hero", "skill_check", difficulty=50)
+    assert original_next.to_dict() == loaded_next.to_dict()
+
+
+def test_replay_rejects_seed_inconsistent_random_roll():
+    world = make_world(5)
+    world.act("hero", "skill_check", difficulty=50)
+    event = world.events[0]
+    from dataclasses import replace
+    from project_system.simulation import _digest
+    changed_outcome = {**event.outcome, "roll": 99, "success": True}
+    unsigned = {**event.unsigned_dict(), "outcome": changed_outcome}
+    forged = replace(event, outcome=changed_outcome, event_hash=_digest(unsigned))
+    world.events[0] = forged
+    with pytest.raises(SimulationError):
+        world.replay()
