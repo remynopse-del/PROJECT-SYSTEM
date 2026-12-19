@@ -2,7 +2,7 @@
 
 **Source:** *He Who Fights with Monsters: A LitRPG Adventure*, Book One, EPUB retrieved from the user's Gmail.
 **Source class:** `book_canon` observations. These notes describe what the reviewed chapters show; they are not LAW-verified rules.
-**Coverage in this file:** Chapters 17–19 only. This is not a complete Book One review.
+**Coverage in this file:** Chapters 17–23. This is not a complete Book One review.
 **Handling:** Concise paraphrases and chapter locators only; no chapter text stored.
 
 ## Chapter 17 — “A Conservative Pillage”
@@ -100,3 +100,73 @@ All observations above remain `book_canon` reference records. Any simulation ada
 - The rank benefits are explicitly reported by the character interface in this scene. Their scope against other ranks, exceptions, and exact numerical values remain unspecified here.
 - The physical purge is observed in this character's rank-up and is discussed as variable; do not assume every character experiences an identical process.
 
+
+
+## Chapter 22 — “Apocalypse Stone”
+
+### Explicit observations
+- After reaching iron rank, the character can perceive the auras of nearby beings. The aura conveys a sense of relative power, but the characters warn that some monsters and people can conceal or mask their auras.
+- The chapter describes essence users as ageing more slowly at higher ranks. It gives approximate lifespan examples for bronze, silver, and gold ranks, while the limits of diamond-rank longevity remain uncertain and partly rumour.
+- Diamond rank is described as the highest mortal rank in the setting. Diamond-rank adventurers are rare and are kept in major cities as a response to exceptionally powerful threats.
+- The chapter states that progression toward bronze rank requires awakening all twenty abilities across the four essences. Reaching iron rank alone is not sufficient.
+- Awakening stones can be used in rituals and can awaken abilities. The character's feast stones produce abilities from both blood and sin essences; the results include health-draining and affliction-resistance/removal functions.
+- The characters describe a spectrum of ability design: some abilities are strong and useful independently, while others are much more effective when combined with the rest of an ability set. Affliction-specialist abilities are presented as more interdependent and more effective in extended conflicts.
+- A rare awakening stone of adventure produces **Path of Shadows**, a low-mana-cost, no-cooldown ability that permits teleportation through shadows when the destination shadow is visible.
+- The chapter distinguishes stone rarity from guaranteed power. Rarity narrows or specialises possible outcomes and increases scarcity/value, but does not guarantee a stronger ability.
+
+### Context and limits
+- Aura sensing is explicitly imperfect and can be countered; it should not be implemented as infallible detection.
+- Lifespan descriptions are qualitative examples and rumours, not precise formulas for every individual.
+- The twenty-ability requirement is the stated progression condition in this setting; do not infer unmentioned alternative paths or exceptions.
+- The ability examples are specific outcomes from the stones used by this character, not guaranteed results for other users.
+
+## Chapter 23 — “I May have Made a Huge Mistake”
+
+### Explicit observations
+- The chapter distinguishes **essence magic** from **external magic**. Essence magic is described as comparatively instinctive and internally powered; external magic is more complex, relies on ambient or concentrated external magic sources, and requires training or specialised knowledge.
+- External magic does not require the practitioner to possess an essence. People can specialise in narrow practical applications such as magical plumbing, while other specialists focus on ritual magic, magical craftsmanship, or alchemy. These applications share an underlying theory.
+- A ritual diagram must be adjusted to local ambient magical conditions. In the scene, ground-up lesser-monster cores are used as a weak, concentrated magic source to test whether the drawn diagram is functioning correctly.
+- A permanent ritual room is described as expensive because the room itself must be designed to regulate ambient magic around a permanent circle.
+- Familiar abilities may require a substantial summoning ritual. The scene distinguishes familiars that are summoned again when needed (including after death or rank advancement) from affinity-based familiars that answer a call and bond with the user; the latter are cheaper to obtain but may need to be replaced by finding another creature if lost.
+- The familiar-summoning ritual uses a magic diagram, specialised materials, concentrated magic, and the summoner's blood. The demonstrated ability has extreme mana, stamina, and health costs.
+- The resulting **Sanguine Horror** manifests as many leech-like creatures. The familiar can disperse its body and merge its spirit into the summoner; in this example it merges into the blood and rapidly heals the wounds caused during the ritual.
+- The scene shows ritual materials and the diagram being drawn back through an astral channel after the summoning completes.
+
+### Context and limits
+- The diagram adjustment and monster-core test demonstrate that ritual design is sensitive to ambient magical conditions; the chapter does not provide a general calibration equation.
+- The familiar types are explained in dialogue and illustrated by one summoning. Their full taxonomy, exact costs, and all failure cases remain unknown.
+- The Sanguine Horror's healing behaviour is an example of a blood-associated familiar, not a universal effect of all familiars.
+- The scene does not quantify how much mana, stamina, health, quintessence, or spirit coin material is consumed.
+
+
+
+## Chapter 24 — “Astral Space”
+
+### Explicit observations
+- The chapter depicts a desert settlement whose oasis water is supplied through a naturally open astral-space aperture. Multiple apertures connect the astral space to locations across the desert; a larger opening feeds a river that eventually reaches the coast.
+- The water carries substantial magic. As it accumulates, some of that magical content condenses into **water quintessence**, a compact crystal resource that can be collected and traded.
+- Water quintessence supports a local extraction economy: people search lake beds and coastal waters for deposits, and settlements specialise in gathering it.
+- The village's prosperity combines natural resources and magical phenomena with ordinary labour, transport, quarrying, trade, and settlement services.
+- Magical assistance is integrated into industrial work: stone slabs are moved using enchanted rails and levitation rather than relying only on manual hauling.
+- Access to the astral aperture is controlled by guards, while visitors may approach the site without entering it.
+- The chapter also provides a concrete economic example of currency denomination: a gold spirit coin is described as vastly exceeding the ordinary purchasing power needed in the village, where lower-rank coins are used for routine transactions.
+
+### Context and limits
+- The water/quintessence cycle is an in-world explanation for this desert and its astral-space network. Do not generalise it to every astral space or every form of quintessence.
+- The chapter does not provide a conservation equation, conversion rate, production rate, or complete resource accounting model.
+- The settlement economy is a scene-specific example; exact prices, exchange rates, and operating costs remain unquantified.
+
+## Chapter 25 — “Blasphemy is Kind of My Thing”
+
+### Explicit observations
+- The village maintains a public monster bulletin board. Residents post descriptions and last-known locations when monsters are encountered; adventurers periodically use those reports to clear nearby threats.
+- The chapter depicts a recurring local service pattern: villagers contribute observations, and visiting adventurers provide periodic threat-removal work.
+- The village's night market and food stalls form part of its ordinary social and commercial life. Visitors can learn local ingredients and cooking methods directly from residents.
+- The chapter shows that local knowledge is distributed among residents: people know different parts of the village's trade, security, quarrying, water collection, and access arrangements.
+- A guarded route to the waterfall and astral-space aperture exists alongside permitted visitor access, illustrating controlled access to a valuable resource site.
+- The protagonist's choice to spend time learning local cooking and speaking with residents provides an example of social integration and information gathering that is separate from combat or quest activity.
+
+### Context and limits
+- The monster board is one village's practical reporting system, not evidence of a universal adventurer guild standard.
+- The monthly patrol interval is reported for this settlement and should not become a global spawn or quest schedule.
+- The chapter illustrates local knowledge networks and recurring services, but does not quantify reliability, rewards, response times, or the village's full governance structure.
