@@ -32,7 +32,9 @@ Cross-cutting capabilities: source management, evidence review, knowledge graph,
 The Python prototype provides:
 - A structured evidence record with an explicit classification.
 - A local SQLite database for claims and source provenance.
-- A command-line interface to initialise the database and add/list claims.
+- A command-line interface to initialise the database and add/list claims and source metadata.
+- Explicit links between claims and supporting, contradicting, or contextual sources.
+- Human-review prompts for missing support, contradictory evidence, and fiction/reality boundaries.
 - Unit tests for core validation.
 
 ## Quick start
@@ -49,6 +51,8 @@ pip install -e ".[dev]"
 project-system init
 project-system add-claim --text "Example claim" --classification hypothesis
 project-system list-claims
+project-system add-source --title "Example paper" --url "https://example.org/paper"
+project-system list-sources
 pytest
 ```
 
@@ -69,4 +73,4 @@ The database is created locally at `.project-system/knowledge.db` by default. Do
 
 This project does not claim supernatural explanations are established facts, does not treat fictional mechanics as real-world science, and does not pursue uncontrolled takeover or unrestricted autonomy. Real-world integrations must be permissioned and safety-tested.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/EVIDENCE_POLICY.md](docs/EVIDENCE_POLICY.md).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/EVIDENCE_POLICY.md](docs/EVIDENCE_POLICY.md), [docs/SOURCE_INGESTION.md](docs/SOURCE_INGESTION.md), [docs/REVIEW_PROTOCOL.md](docs/REVIEW_PROTOCOL.md), and [docs/SYSTEM_SIMULATION.md](docs/SYSTEM_SIMULATION.md).
