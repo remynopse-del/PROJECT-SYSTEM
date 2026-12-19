@@ -38,6 +38,7 @@ The Python prototype provides:
 - Initial RPG mechanics: progression, skill unlocks, inventory quantities, quest status transitions, and deterministic combat.
 - A context-aware encounter director that considers location, time, player actions, nearby activity, ecology, factions, threats, and encounter cooldowns; quiet outcomes are valid.
 - A deterministic habitat ecology prototype that models resource pressure, population changes, mortality, and migration signals for encounter generation.
+- Goal-based NPC behaviour using schedules, needs, local context, faction orders, known facts, and bounded personal memories.
 
 ## Quick start
 
