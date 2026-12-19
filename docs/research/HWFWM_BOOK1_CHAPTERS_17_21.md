@@ -81,3 +81,22 @@ All observations above remain `book_canon` reference records. Any simulation ada
 - The living document demonstrates synchronised reference information, but the chapter does not specify its communication protocol, range, energy source, update latency, or failure modes.
 - The doom essence discussion is a specific known combination and qualitative role description. It does not provide a full ability list or numerical damage model.
 
+
+
+## Chapter 21 — “I Have the Power”
+
+### Explicit observations
+- Absorbing an essence changes an associated attribute and displays progression feedback. In this instance, the blood essence bonds to Power, the sin essence bonds to Recovery, and the doom confluence essence bonds to Spirit. The earlier dark essence had already been absorbed; the chapter's interface shows four of four essence slots filled after the confluence is accepted.
+- The interface reports progress toward iron rank as essences are absorbed. At four of four, all attributes reach iron rank and the character advances to iron rank.
+- Each newly absorbed essence in this chapter awakens one ability from a set of five associated with that essence. The interface also states that mastering all abilities of an essence increases its associated attribute.
+- The blood ability **Blood Harvest** is described as a low-mana-cost, no-cooldown drain spell. Its stated iron-rank effect draws remnant life force from a recently deceased body to restore health, stamina, and mana, with a target restriction requiring blood.
+- The chapter states that ability outcomes depend not only on the essence and awakening stone but also on the essences and abilities already held. The characters recommend absorbing the full essence set before using awakening stones so the resulting abilities have better synergy.
+- Once the fourth essence is absorbed, the character reaches iron rank. The interface lists several rank benefits: damage reduction against normal-rank damage sources, increased resistance to normal-rank effects, aura sensing, and the ability to sustain oneself from concentrated magic sources.
+- The rank-up sequence includes a substantial physical purge after the initial surge of energy. The characters relate this to the removal of accumulated impurities, while noting that the outworlder's absorption process may differ from their own experience.
+
+### Context and limits
+- The exact attribute-to-essence assignments above are this character's displayed result. Do not generalise them to all characters or all essence sets.
+- The chapter gives a concrete example of one ability and its restrictions, not a complete ability formula or universal rule for all drain spells.
+- The rank benefits are explicitly reported by the character interface in this scene. Their scope against other ranks, exceptions, and exact numerical values remain unspecified here.
+- The physical purge is observed in this character's rank-up and is discussed as variable; do not assume every character experiences an identical process.
+
