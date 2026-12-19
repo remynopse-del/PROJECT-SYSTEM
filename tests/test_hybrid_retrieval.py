@@ -47,3 +47,18 @@ def test_requirement_coverage_reports_gaps_and_unknowns():
 
 def test_all_unknown_requirements_do_not_claim_success():
     assert evidence_requirement_coverage({"x": []}, [])["coverage"] is None
+
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"k": 1.5},
+    {"k": True},
+    {"limit": 1.5},
+    {"limit": False},
+    {"weights": {"fts": float("nan")}},
+    {"weights": {"fts": float("inf")}},
+    {"weights": {"fts": True}},
+])
+def test_rrf_rejects_non_finite_or_non_integer_parameters(kwargs):
+    with pytest.raises(ValueError):
+        reciprocal_rank_fusion({"fts": ["a"]}, **kwargs)
