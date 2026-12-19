@@ -36,7 +36,11 @@ class KnowledgeStore:
                 source_id TEXT NOT NULL REFERENCES sources(source_id),
                 relationship TEXT NOT NULL CHECK (
                     relationship IN ('supports', 'contradicts', 'context')),
+                locator TEXT NOT NULL DEFAULT '',
                 PRIMARY KEY (claim_id, source_id, relationship))""")
+            relationship_columns = {row["name"] for row in db.execute("PRAGMA table_info(claim_sources)")}
+            if "locator" not in relationship_columns:
+                db.execute("ALTER TABLE claim_sources ADD COLUMN locator TEXT NOT NULL DEFAULT ''")
             db.execute("""CREATE VIRTUAL TABLE IF NOT EXISTS claims_fts
                 USING fts5(claim_id UNINDEXED, text, classification)""")
             db.execute("""CREATE TRIGGER IF NOT EXISTS claims_ai AFTER INSERT ON claims BEGIN
@@ -91,16 +95,18 @@ class KnowledgeStore:
             rows = db.execute("SELECT * FROM sources ORDER BY accessed_at DESC, source_id").fetchall()
         return [dict(row) for row in rows]
 
-    def link_source(self, claim_id: str, source_id: str, relationship: str) -> None:
+    def link_source(self, claim_id: str, source_id: str, relationship: str, locator: str = "") -> None:
         if relationship not in {"supports", "contradicts", "context"}:
             raise ValueError("Relationship must be supports, contradicts, or context")
+        if not isinstance(locator, str):
+            raise ValueError("Source locator must be a string")
         with self._connect() as db:
-            db.execute("INSERT INTO claim_sources (claim_id, source_id, relationship) VALUES (?, ?, ?)",
-                       (claim_id, source_id, relationship))
+            db.execute("INSERT INTO claim_sources (claim_id, source_id, relationship, locator) VALUES (?, ?, ?, ?)",
+                       (claim_id, source_id, relationship, locator.strip()))
 
     def sources_for_claim(self, claim_id: str) -> list[dict]:
         with self._connect() as db:
-            rows = db.execute("""SELECT s.*, cs.relationship FROM sources s
+            rows = db.execute("""SELECT s.*, cs.relationship, cs.locator FROM sources s
                 JOIN claim_sources cs ON cs.source_id = s.source_id
                 WHERE cs.claim_id = ? ORDER BY s.title""", (claim_id,)).fetchall()
         return [dict(row) for row in rows]
