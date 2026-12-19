@@ -67,3 +67,9 @@ def test_combat_is_seeded_and_replayable(tmp_path):
                         power=6, defense=8).to_dict() == first.act(
                             "hero", "combat_attack", target_id="goblin",
                             power=6, defense=8).to_dict()
+
+
+def test_user_attributes_cannot_overwrite_internal_game_state():
+    world = WorldSimulation.create("reserved-keys", 1)
+    with pytest.raises(SimulationError):
+        world.add_entity("hero", {"__xp__": 999})
