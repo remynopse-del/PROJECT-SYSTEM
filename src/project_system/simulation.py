@@ -163,11 +163,15 @@ class WorldSimulation:
             amount = int(parameters.get("amount", 0))
             if amount < 1:
                 raise SimulationError("Experience award must be positive")
-            before = int(self.state.entities[entity_id].get("__xp__", 0))
+            entity = self.state.entities[entity_id]
+            before = int(entity.get("__xp__", 0))
+            unspent_before = int(entity.get("__xp_unspent__", 0))
             after = min(before + amount, self.ruleset.xp_per_level * (self.ruleset.max_level - 1))
+            gained = after - before
             return self._record(
                 {"type": action, "entity_id": entity_id, "amount": amount},
                 {"xp_before": before, "xp_after": after,
+                 "unspent_before": unspent_before, "unspent_after": unspent_before + gained,
                  "level_before": self.ruleset.level_for_xp(before),
                  "level_after": self.ruleset.level_for_xp(after)},
             )
@@ -177,17 +181,18 @@ class WorldSimulation:
             cost_xp = int(parameters.get("cost_xp", 0))
             entity = self.state.entities[entity_id]
             xp = int(entity.get("__xp__", 0))
+            unspent = int(entity.get("__xp_unspent__", 0))
             skills = list(entity.get("__skills__", []))
             if not skill_id or required_level < 1 or cost_xp < 0:
                 raise SimulationError("Skill ID, required level, or XP cost is invalid")
             if skill_id in skills:
                 raise SimulationError("Skill is already unlocked")
-            if self.ruleset.level_for_xp(xp) < required_level or xp < cost_xp:
+            if self.ruleset.level_for_xp(xp) < required_level or unspent < cost_xp:
                 raise SimulationError("Character does not meet skill prerequisites")
             return self._record(
                 {"type": action, "entity_id": entity_id, "skill_id": skill_id,
                  "required_level": required_level, "cost_xp": cost_xp},
-                {"xp_before": xp, "xp_after": xp - cost_xp, "skills_before": skills,
+                {"xp_before": unspent, "xp_after": unspent - cost_xp, "level": self.ruleset.level_for_xp(xp), "skills_before": skills,
                  "skills_after": skills + [skill_id]},
             )
         if action == "inventory_change":
@@ -292,21 +297,27 @@ class WorldSimulation:
         elif kind == "grant_xp":
             entity = self.state.entities[entity_id]
             before, after = int(entity.get("__xp__", 0)), int(outcome["xp_after"])
+            unspent_before = int(entity.get("__xp_unspent__", 0))
+            gained = after - before
             if before != int(outcome["xp_before"]) or after != min(before + int(action["amount"]), self.ruleset.xp_per_level * (self.ruleset.max_level - 1)):
                 raise SimulationError("Recorded experience transition is invalid")
             if int(outcome["level_before"]) != self.ruleset.level_for_xp(before) or int(outcome["level_after"]) != self.ruleset.level_for_xp(after):
                 raise SimulationError("Recorded level transition is invalid")
+            if unspent_before != int(outcome["unspent_before"]) or int(outcome["unspent_after"]) != unspent_before + gained:
+                raise SimulationError("Recorded unspent experience transition is invalid")
             entity["__xp__"] = after
+            entity["__xp_unspent__"] = unspent_before + gained
         elif kind == "unlock_skill":
             entity = self.state.entities[entity_id]
-            xp, skills = int(entity.get("__xp__", 0)), list(entity.get("__skills__", []))
+            total_xp = int(entity.get("__xp__", 0))
+            xp, skills = int(entity.get("__xp_unspent__", 0)), list(entity.get("__skills__", []))
             if xp != int(outcome["xp_before"]) or skills != outcome["skills_before"] or action["skill_id"] in skills:
                 raise SimulationError("Recorded skill unlock preconditions are invalid")
-            if self.ruleset.level_for_xp(xp) < int(action["required_level"]) or xp < int(action["cost_xp"]):
+            if self.ruleset.level_for_xp(total_xp) != int(outcome["level"]) or self.ruleset.level_for_xp(total_xp) < int(action["required_level"]) or xp < int(action["cost_xp"]):
                 raise SimulationError("Recorded skill unlock prerequisites are not met")
             if int(outcome["xp_after"]) != xp - int(action["cost_xp"]) or outcome["skills_after"] != skills + [action["skill_id"]]:
                 raise SimulationError("Recorded skill unlock result is invalid")
-            entity["__xp__"] = int(outcome["xp_after"])
+            entity["__xp_unspent__"] = int(outcome["xp_after"])
             entity["__skills__"] = list(outcome["skills_after"])
         elif kind == "inventory_change":
             entity = self.state.entities[entity_id]
