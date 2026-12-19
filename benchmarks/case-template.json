@@ -1,0 +1,15 @@
+{
+  "case_id": "REPLACE_WITH_STABLE_ID",
+  "question": "REPLACE_WITH_REVIEWED_QUESTION",
+  "domain": "litrpg_systems",
+  "expected_source_ids": [],
+  "hard_negative_source_ids": [],
+  "required_checks": [
+    "source_provenance",
+    "uncertainty",
+    "fiction_reality_boundary"
+  ],
+  "review_notes": "Explain why the expected sources are relevant and what must not be inferred.",
+  "reviewer": null,
+  "reviewed_at": null
+}
