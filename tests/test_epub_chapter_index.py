@@ -34,8 +34,8 @@ def make_epub(path: Path) -> None:
         archive.writestr("META-INF/container.xml", container)
         archive.writestr("OPS/package.opf", opf)
         archive.writestr("OPS/toc.xhtml", "<html><body><h1>Chapter 1: Training</h1></body></html>")
-        archive.writestr("OPS/chapter1.xhtml", "<html><body><h1>Chapter 1: Training Training</h1><p>Unique chapter body.</p></body></html>")
-        archive.writestr("OPS/chapter1-copy.xhtml", "<html><body><h1>Chapter 1: Training 1</h1><p>Short duplicate.</p></body></html>")
+        archive.writestr("OPS/chapter1.xhtml", "<html><head><title>Chapter 1: Training</title></head><body><h1>Training</h1><p>Unique chapter body.</p></body></html>")
+        archive.writestr("OPS/chapter1-copy.xhtml", "<html><head><title>Chapter 1: Training</title></head><body><h1>Training</h1><p>Short duplicate.</p></body></html>")
 
 
 def test_safe_member_normalizes_internal_path() -> None:

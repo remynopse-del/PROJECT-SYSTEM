@@ -16,7 +16,7 @@
 | 8 | 68 | 134 |
 | 9 | 104 | 206 |
 
-**Historical indexed total:** 685 numbered chapters across nine EPUB editions recorded in the earlier intake pass.\n\n**Current Gmail re-check:** The currently searchable Gmail results reconfirmed EPUB attachments for Books 1, 5, 7, 8 and 9. Books 2, 3, 4 and 6 are in the historical nine-volume intake record but were not surfaced by the latest Gmail searches; their source files need to be recovered again before further chapter review. Books 10–12 were also not found.
+**Historical indexed total:** 685 numbered chapters across nine EPUB editions recorded in the earlier intake pass.\n\n**Current Gmail re-check (2026-12-20):** Gmail recovery located all nine EPUB attachments across two messages: Books 1–4 and 6 in one message, and Books 5 and 7–9 in another. All nine files were retrieved in this session. Each archive passed ZIP integrity validation; package metadata and ordered spine were parsed locally. The metadata-only chapter audit found the numbered ranges and counts shown above. Books 10–12 were not found in the searches performed.
 
 ## Interpretation
 
@@ -31,13 +31,20 @@
 | Volume | Archive opens | Spine parsed | Chapter headings indexed | Full chapter review |
 |---:|---|---|---|---|
 | 1 | yes | yes | yes | ongoing; see chapter ledger |
-| 2 | historical record | historical record | yes (historical) | source file not currently surfaced; not complete |
-| 3 | historical record | historical record | yes (historical) | source file not currently surfaced; not complete |
-| 4 | historical record | historical record | yes (historical) | source file not currently surfaced; prior notes require reconciliation |
-| 5 | yes | yes | yes | prior notes require reconciliation |
-| 6 | historical record | historical record | yes (historical) | source file not currently surfaced; prior notes require reconciliation |
-| 7 | yes | yes | yes | prior notes require reconciliation |
-| 8 | yes | yes | yes | not complete |
-| 9 | yes | yes | yes | not complete |
+| 2 | yes (recovered 2026-12-20) | yes | yes | not complete; sequential review pending |
+| 3 | yes (recovered 2026-12-20) | yes | yes | not complete; sequential review pending |
+| 4 | yes (recovered 2026-12-20) | yes | yes | not complete; prior notes require reconciliation |
+| 5 | yes (recovered 2026-12-20) | yes | yes | prior notes require reconciliation |
+| 6 | yes (recovered 2026-12-20) | yes | yes | not complete; prior notes require reconciliation |
+| 7 | yes (recovered 2026-12-20) | yes | yes | prior notes require reconciliation |
+| 8 | yes (recovered 2026-12-20) | yes | yes | not complete |
+| 9 | yes (recovered 2026-12-20) | yes | yes | not complete |
+
+## Current recovery and parser-pilot notes
+
+- All nine volumes are now re-recovered from Gmail in the current session; no full-text content was committed.
+- The EPUB parser fix is under review in [PR #61](https://github.com/remynopse-del/PROJECT-SYSTEM/pull/61). It reads chapter numbering from XHTML document-title metadata and prefers the separate chapter heading, rather than falling back to opening body text.
+- A local metadata-only audit using that parsing approach found all 685 numbered chapters across Books 1–9, with each volume starting at Chapter 1 and ending at its expected final chapter. Non-chapter spine documents remain unclassified by design.
+- Docling is not installed in the current execution environment. The Docling-versus-existing-parser comparison remains pending; no Docling dependency or model was installed.
 
 Do not publish extracted chapter text or full-book text. Public research artifacts must remain paraphrased, attributed and chapter-located.
