@@ -42,7 +42,7 @@ def test_safe_member_normalizes_internal_path() -> None:
     assert safe_member("OPS", "Text/part.xhtml#section") == "OPS/Text/part.xhtml"
 
 
-@pytest.mark.parametrize("href", ["../outside.xhtml", "%2e%2e/outside.xhtml", "/absolute.xhtml", "https://example.com/book.xhtml", r"..\\outside.xhtml"])
+@pytest.mark.parametrize("href", ["../outside.xhtml", "%2e%2e/outside.xhtml", "/absolute.xhtml", "https://example.com/book.xhtml", r"..\outside.xhtml"])
 def test_safe_member_rejects_unsafe_paths(href: str) -> None:
     with pytest.raises(ValueError):
         safe_member("OPS", href)
