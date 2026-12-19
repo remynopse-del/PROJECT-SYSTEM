@@ -6,6 +6,7 @@ from .models import Claim, Classification
 from .sources import Source
 from .store import KnowledgeStore
 from .providers import PROVIDERS
+from .review import inspect_claim
 
 DEFAULT_DB = Path(".project-system/knowledge.db")
 
@@ -29,7 +30,10 @@ def main() -> None:
     source.add_argument("--publisher", default="")
     source.add_argument("--published-at")
     source.add_argument("--access-notes", default="")
+    source.add_argument("--origin-id", default="", help="Shared identifier for the original evidence/report chain")
     commands.add_parser("list-sources", help="List registered sources")
+    review = commands.add_parser("review-claim", help="Review linked evidence for a claim")
+    review.add_argument("--claim-id", required=True)
     catalog = commands.add_parser("search-catalog", help="Search permitted scholarly metadata APIs")
     catalog.add_argument("--provider", choices=sorted(PROVIDERS), required=True)
     catalog.add_argument("--query", required=True)
@@ -50,7 +54,7 @@ def main() -> None:
         print(json.dumps(store.search_claims(args.query, args.limit), indent=2))
     elif args.command == "add-source":
         item = Source(title=args.title, url=args.url, publisher=args.publisher,
-                      published_at=args.published_at, access_notes=args.access_notes)
+                      published_at=args.published_at, access_notes=args.access_notes,\n                      origin_id=args.origin_id)
         print("Registered" if store.add_source(item) else "Already registered", item.source_id)
     elif args.command == "list-sources":
         print(json.dumps(store.list_sources(), indent=2))
