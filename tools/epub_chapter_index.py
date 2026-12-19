@@ -67,7 +67,7 @@ def safe_member(base: str, href: str) -> str:
     """Resolve an EPUB href without allowing absolute or traversal paths."""
     decoded = unquote(href)
     parsed = urlsplit(decoded)
-    if parsed.scheme or parsed.netloc or parsed.path.startswith("/") or "\\\\" in parsed.path:
+    if parsed.scheme or parsed.netloc or parsed.path.startswith("/") or "\\" in parsed.path:
         raise ValueError(f"Unsafe EPUB member path: {href}")
     if any(part == ".." for part in PurePosixPath(parsed.path).parts):
         raise ValueError(f"EPUB member escapes package directory: {href}")
@@ -79,7 +79,7 @@ def safe_member(base: str, href: str) -> str:
 
 def clean_chapter_title(value: str) -> str | None:
     title = " ".join(value.split()).strip()
-    title = re.sub(r"\\s+\\d{1,4}$", "", title).strip()
+    title = re.sub(r"\s+\d{1,4}$", "", title).strip()
     words = title.split()
     if len(words) > 1 and len(words) % 2 == 0:
         midpoint = len(words) // 2
