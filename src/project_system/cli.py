@@ -30,7 +30,7 @@ def main() -> None:
     source.add_argument("--publisher", default="")
     source.add_argument("--published-at")
     source.add_argument("--access-notes", default="")
-    source.add_argument("--origin-id", default="", help="Shared identifier for the original evidence/report chain")
+    source.add_argument("--origin-id", default="", help="Shared identifier for the original report/evidence chain")
     commands.add_parser("list-sources", help="List registered sources")
     review = commands.add_parser("review-claim", help="Review linked evidence for a claim")
     review.add_argument("--claim-id", required=True)
@@ -54,10 +54,24 @@ def main() -> None:
         print(json.dumps(store.search_claims(args.query, args.limit), indent=2))
     elif args.command == "add-source":
         item = Source(title=args.title, url=args.url, publisher=args.publisher,
-                      published_at=args.published_at, access_notes=args.access_notes,\n                      origin_id=args.origin_id)
+                      published_at=args.published_at, access_notes=args.access_notes,
+                      origin_id=args.origin_id)
         print("Registered" if store.add_source(item) else "Already registered", item.source_id)
     elif args.command == "list-sources":
         print(json.dumps(store.list_sources(), indent=2))
+    elif args.command == "review-claim":
+        claim = next((c for c in store.list_claims() if c["claim_id"] == args.claim_id), None)
+        if claim is None:
+            parser.error(f"Unknown claim ID: {args.claim_id}")
+        evidence = store.evidence_summary_for_claim(args.claim_id)
+        claim_model = Claim(text=claim["text"], classification=Classification(claim["classification"]),
+                            confidence=claim["confidence"], rationale=claim["rationale"],
+                            claim_id=claim["claim_id"], created_at=claim["created_at"])
+        findings = inspect_claim(claim_model,
+            supporting_sources=evidence["independent_support_count"],
+            contradicting_sources=evidence["contradicting_source_count"])
+        output_findings = [{"code": f.code, "severity": f.severity, "message": f.message} for f in findings]
+        print(json.dumps({**evidence, "findings": output_findings}, indent=2))
     elif args.command == "search-catalog":
         results = PROVIDERS[args.provider]().search(args.query, args.limit)
         output = []
