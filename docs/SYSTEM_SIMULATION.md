@@ -1,35 +1,44 @@
-# Fictional System simulation boundary
+# Fictional System simulation
 
-The simulation engine is a separate bounded subsystem. It models rules that a game designer defines; it does not assert that those mechanics exist in physical reality.
+The simulation engine is a separate, offline subsystem. It models explicitly authored game rules; it does not assert that fictional mechanics exist in physical reality.
 
-## Initial domain model
+## Implemented foundation
 
-- **World:** versioned ruleset, calendar, locations, and simulation seed.
-- **Entity:** player, NPC, creature, faction, or object with stable identity.
-- **Attribute:** typed numeric or categorical value with declared bounds.
-- **Skill:** capability with prerequisites, costs, effects, and cooldown rules.
-- **Event:** immutable record of a state transition and its cause.
-- **Quest:** objectives, conditions, expiry, and reward definitions.
-- **Progression:** explicit rules for experience, levels, unlocks, and caps.
+- Versioned ruleset identity and attribute bounds.
+- Deterministic seeded skill checks.
+- Stable world/entity state and integer simulation ticks.
+- Typed actions for entity creation, attribute adjustment, and skill checks.
+- Append-only event history with a SHA-256 hash chain.
+- Replay that verifies event sequence, integrity, seeded random outcomes, state transitions, and tick order.
+- JSON save/load with a schema version and verification that the snapshot matches replayed history.
 
-## Determinism and auditability
+## Core invariants
 
-- Given the same world version, initial state, action sequence, and random seed, the simulation should reproduce the same result.
-- Every state change should emit an event with before/after values and a reason.
-- Rulesets should be versioned; migrations must be explicit.
-- Simulation time should be separate from wall-clock time.
-- Save/load and replay tests are mandatory before persistent campaigns.
+- Same ruleset, initial world, seed, and action sequence produce identical events and state.
+- Every state transition is represented by an event.
+- Event records are immutable values; editing a saved event invalidates the hash chain or replay checks.
+- Save files identify their schema and engine version.
+- Ruleset changes require an explicit new version; no model can silently change active rules.
+
+## Current limits
+
+This is the first deterministic kernel, not a complete game. It does not yet implement inventory, classes, skills as learnable entities, quests, combat, ecology, NPC planning, multiplayer, or a user interface. Those should be layered onto this kernel through versioned actions and tested state transitions.
+
+## Usage
+
+```python
+from project_system.simulation import WorldSimulation
+
+world = WorldSimulation.create("campaign-001", seed=12345)
+world.add_entity("player-1", {"strength": 10, "vitality": 20})
+world.act("player-1", "skill_check", difficulty=60)
+world.act("player-1", "adjust_attribute", attribute="strength", delta=2)
+world.save("campaign-001.json")
+
+restored = WorldSimulation.load("campaign-001.json")
+assert restored.state.to_dict() == world.state.to_dict()
+```
 
 ## Safety boundary
 
-The engine starts as an offline simulation. It must not control physical devices, spend money, contact people, or grant itself permissions. Any future external integration must be separately designed, permissioned, monitored, and reversible.
-
-## First implementation sequence
-
-1. Define typed world/entity schemas.
-2. Implement deterministic turn processing.
-3. Add event log and replay.
-4. Add save/load snapshots.
-5. Implement progression and quest rules.
-6. Add scenario fixtures and property-based tests.
-7. Add a mobile-friendly interface only after core rules are stable.
+The engine has no network, account, device, or external tool access. File operations are limited to explicit local save/load calls by the host application. Real-world research records and fictional simulation state remain separate stores.
