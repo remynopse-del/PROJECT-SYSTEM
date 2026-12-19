@@ -15,6 +15,7 @@ class Source:
     accessed_at: str = ""
     provider: str = ""
     external_id: str = ""
+    origin_id: str = ""
 
     def __post_init__(self) -> None:
         title = self.title.strip()
