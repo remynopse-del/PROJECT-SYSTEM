@@ -10,12 +10,13 @@ import argparse
 import hashlib
 import json
 import os
+import posixpath
 import re
 import zipfile
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import PurePosixPath
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 CHAPTER_RE = re.compile(r"^\s*chapter\s+(\d{1,4})\s*[:.\-–—]?\s*(.*?)\s*$", re.I)
 
@@ -63,11 +64,28 @@ class TextProbe(HTMLParser):
 
 
 def safe_member(base: str, href: str) -> str:
-    path = PurePosixPath(base) / unquote(href.split("#", 1)[0].split("?", 1)[0])
-    normalized = str(path)
-    if normalized.startswith("../") or normalized == "..":
+    """Resolve an EPUB href without allowing absolute or traversal paths."""
+    decoded = unquote(href)
+    parsed = urlsplit(decoded)
+    if parsed.scheme or parsed.netloc or parsed.path.startswith("/") or "\\\\" in parsed.path:
+        raise ValueError(f"Unsafe EPUB member path: {href}")
+    if any(part == ".." for part in PurePosixPath(parsed.path).parts):
         raise ValueError(f"EPUB member escapes package directory: {href}")
-    return normalized
+    joined = posixpath.normpath(posixpath.join(base, parsed.path))
+    if joined in {"", ".", ".."} or joined.startswith("../"):
+        raise ValueError(f"EPUB member escapes package directory: {href}")
+    return joined
+
+
+def clean_chapter_title(value: str) -> str | None:
+    title = " ".join(value.split()).strip()
+    title = re.sub(r"\\s+\\d{1,4}$", "", title).strip()
+    words = title.split()
+    if len(words) > 1 and len(words) % 2 == 0:
+        midpoint = len(words) // 2
+        if " ".join(words[:midpoint]).casefold() == " ".join(words[midpoint:]).casefold():
+            title = " ".join(words[:midpoint])
+    return title or None
 
 
 def index_epub(path: str) -> dict:
@@ -134,7 +152,7 @@ def index_epub(path: str) -> dict:
                 continue
 
             number = int(match.group(1))
-            title = match.group(2).strip() or None
+            title = clean_chapter_title(match.group(2))
             record = {
                 "number": number,
                 "title": title,
