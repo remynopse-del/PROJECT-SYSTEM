@@ -4,16 +4,16 @@ An evidence-aware research and knowledge engine exploring LitRPG Systems, artifi
 
 ## Project status
 
-**Stage:** Foundation prototype  
+**Stage:** Research foundation plus deterministic simulation kernel  
 **Default branch:** `main`  
-**Current focus:** Build a traceable research knowledge base before adding autonomous agents or a persistent simulated world.
+**Current focus:** Expand the research engine and build the fictional world simulation without mixing game mechanics with real-world evidence.
 
 ## Core principles
 
 - Keep fiction, documented reports, hypotheses, and verified evidence distinct.
 - Store provenance for every source-backed claim.
 - Preserve uncertainty, contradictions, and review history.
-- Treat a documented claim as evidence that something was reported, not automatic proof that its explanation is true.
+- A documented claim means a source documents a report or statement, not that its explanation is proven.
 - Separate knowledge updates from model training.
 - Keep autonomous actions bounded, observable, reversible, and subject to human approval.
 
@@ -25,19 +25,15 @@ An evidence-aware research and knowledge engine exploring LitRPG Systems, artifi
 4. Supernatural, extraterrestrial, and unexplained claims.
 5. History, ancient civilizations, mythology, magic, and esoteric traditions.
 
-Cross-cutting capabilities: source management, evidence review, knowledge graph, research planning, simulation, evaluation, and safety.
-
 ## Initial prototype
 
 The Python prototype provides:
-- A structured evidence record with an explicit classification.
-- A local SQLite database for claims and source provenance.
-- A command-line interface to initialise the database, add/list claims and sources, search claims, and search scholarly metadata catalogues.
-- Metadata-only adapters for Crossref, OpenAlex, and arXiv.
-- SQLite FTS5 claim search and duplicate-safe source registration.
-- Explicit links between claims and supporting, contradicting, or contextual sources.
+- Evidence-aware claims, source provenance, SQLite storage, and full-text claim search.
+- Metadata-only scholarly catalogue adapters for Crossref, OpenAlex, and arXiv.
 - Human-review prompts for missing support, contradictory evidence, and fiction/reality boundaries.
-- Unit tests for core validation.
+- A provider-neutral model interface, bounded domain specialists, independent review, and citation allowlisting.
+- Retrieval recall and citation precision metrics.
+- A separate deterministic simulation kernel with seeded actions, versioned rules, event hash chains, replay, and verified JSON save/load.
 
 ## Quick start
 
@@ -45,36 +41,29 @@ Requires Python 3.11 or newer.
 
 ```bash
 python -m venv .venv
-# Linux/macOS:
 source .venv/bin/activate
-# Windows:
-# .venv\\Scripts\\activate
 pip install -e ".[dev]"
 project-system init
 project-system add-claim --text "Example claim" --classification hypothesis
-project-system list-claims
-project-system add-source --title "Example paper" --url "https://example.org/paper"
-project-system list-sources
-project-system search-catalog --provider openalex --query "continual learning agents" --limit 10 --register
-project-system search-claims --query "continual learning"
+project-system search-catalog --provider openalex --query "continual learning agents" --limit 10
 pytest
 ```
 
-The database is created locally at `.project-system/knowledge.db` by default. Do not commit private research data or copyrighted source text.
+Windows activation: `.venv\\Scripts\\activate`.
 
 ## Roadmap
 
-1. **Foundation:** evidence model, source registry, SQLite persistence, tests.
-2. **Research ingestion:** permitted web and paper metadata ingestion with provenance.
-3. **Retrieval:** full-text and semantic search, with source-linked answers.
-4. **Review:** corroboration, contradiction detection, confidence rationale, human review.
-5. **Research agents:** specialised, independently reviewed research workflows.
-6. **Evaluation:** citation checks, benchmark questions, regression tests, safety tests.
-7. **System simulation:** a separate, testable RPG rules and persistent-world engine.
-8. **Deployment:** monitored services and interfaces, with explicit permissions and rollback.
+1. Foundation and evidence store — implemented.
+2. Scholarly metadata ingestion and searchable claims — implemented.
+3. Bounded model-provider and research-agent interfaces — implemented; concrete live provider adapters remain.
+4. Retrieval evaluation — initial metrics implemented; reviewed benchmark corpus remains.
+5. Deterministic simulation kernel — implemented; gameplay systems remain.
+6. Add progression, skills, inventory, quests, combat, NPCs, ecology, and world events.
+7. Connect a selected AI provider with explicit credentials, cost controls, and human review.
+8. Add web/mobile interfaces, backups, monitoring, and permission controls.
 
-## Important boundaries
+## Boundaries
 
-This project does not claim supernatural explanations are established facts, does not treat fictional mechanics as real-world science, and does not pursue uncontrolled takeover or unrestricted autonomy. Real-world integrations must be permissioned and safety-tested.
+The simulation is offline and fictional. It cannot control devices, contact people, spend money, or grant itself permissions. Do not commit secrets, private research data, or copyrighted source text.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/EVIDENCE_POLICY.md](docs/EVIDENCE_POLICY.md), [docs/SOURCE_INGESTION.md](docs/SOURCE_INGESTION.md), [docs/REVIEW_PROTOCOL.md](docs/REVIEW_PROTOCOL.md), and [docs/SYSTEM_SIMULATION.md](docs/SYSTEM_SIMULATION.md).
+See the `docs/` directory for architecture, evidence, ingestion, review, agent workflow, evaluation, and simulation policies.
