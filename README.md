@@ -32,7 +32,9 @@ Cross-cutting capabilities: source management, evidence review, knowledge graph,
 The Python prototype provides:
 - A structured evidence record with an explicit classification.
 - A local SQLite database for claims and source provenance.
-- A command-line interface to initialise the database and add/list claims and source metadata.
+- A command-line interface to initialise the database, add/list claims and sources, search claims, and search scholarly metadata catalogues.
+- Metadata-only adapters for Crossref, OpenAlex, and arXiv.
+- SQLite FTS5 claim search and duplicate-safe source registration.
 - Explicit links between claims and supporting, contradicting, or contextual sources.
 - Human-review prompts for missing support, contradictory evidence, and fiction/reality boundaries.
 - Unit tests for core validation.
@@ -53,6 +55,8 @@ project-system add-claim --text "Example claim" --classification hypothesis
 project-system list-claims
 project-system add-source --title "Example paper" --url "https://example.org/paper"
 project-system list-sources
+project-system search-catalog --provider openalex --query "continual learning agents" --limit 10 --register
+project-system search-claims --query "continual learning"
 pytest
 ```
 
