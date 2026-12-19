@@ -82,4 +82,10 @@ PROJECT-SYSTEM may reuse LAW concepts and verified constraints for research, com
 
 ## Current limitations
 
-This first bridge is based on the LAW Dungeon repository README and prior project decisions. The underlying LAW codex/source corpus has not yet been exhaustively inspected in this integration. Therefore no detailed LAW mechanics are asserted here, and no LAW rules have been imported as executable PROJECT-SYSTEM rules.
+The bridge has now been checked against the LAW Dungeon `feature/m27-law-rule-registry` tree at commit `e3404ff3e0b790424d97020a87f354d87fc2b142`, including `Scripts/Rules/RuleRecord.gd`, `Scripts/Rules/RuleRegistry.gd`, `docs/milestones/M27_LAW_RULE_REGISTRY.md`, `docs/ARCHITECTURE.md`, and `README.md`.
+
+The inspected code confirms a narrow runtime gate: a record needs `law_verified`, `verified`, `executable=true`, and `approved_for_runtime=true`; unknown IDs and duplicate registrations are rejected. The M27 document explicitly says the registry is not the LAW codex and does not implement automatic promotion, approval identity/permissions, a rule-effect interpreter, or complete codex import.
+
+The inspected branch tree contains no underlying LAW codex/source corpus. The architecture and registry files define policy and validation boundaries; they do not substantiate specific LAW mechanics. Therefore no detailed metaphysical, ability, combat, progression, or setting rules are asserted here, and no LAW rules have been imported as executable PROJECT-SYSTEM rules.
+
+See `docs/LAW_SOURCE_AUDIT.md` for the exact inspected-file inventory and remaining gaps.
