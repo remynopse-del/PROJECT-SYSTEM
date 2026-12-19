@@ -4,7 +4,6 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from urllib.parse import urlparse
 
-
 @dataclass(frozen=True, slots=True)
 class Source:
     title: str
@@ -14,6 +13,8 @@ class Source:
     access_notes: str = ""
     source_id: str = ""
     accessed_at: str = ""
+    provider: str = ""
+    external_id: str = ""
 
     def __post_init__(self) -> None:
         title = self.title.strip()
@@ -25,7 +26,7 @@ class Source:
             if parsed.scheme not in {"http", "https"} or not parsed.netloc:
                 raise ValueError("Source URL must be an absolute HTTP(S) URL")
         if not self.source_id:
-            identity = self.url or f"{title}|{self.publisher}"
+            identity = self.url or f"{self.provider}|{self.external_id}" or f"{title}|{self.publisher}"
             object.__setattr__(self, "source_id", sha256(identity.encode()).hexdigest()[:24])
         if not self.accessed_at:
             object.__setattr__(self, "accessed_at", datetime.now(timezone.utc).isoformat())
