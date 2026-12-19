@@ -36,6 +36,7 @@ The Python prototype provides:
 - Bounded domain specialists, independent review, citation allowlisting, and retrieval evaluation.
 - A separate deterministic simulation kernel with seeded actions, versioned rules, event hash chains, replay, and verified JSON save/load.
 - Initial RPG mechanics: progression, skill unlocks, inventory quantities, quest status transitions, and deterministic combat.
+- A context-aware encounter director that considers location, time, player actions, nearby activity, ecology, factions, threats, and encounter cooldowns; quiet outcomes are valid.
 
 ## Quick start
 
