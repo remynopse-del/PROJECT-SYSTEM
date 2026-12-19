@@ -1,9 +1,8 @@
-"""SQLite persistence for claims, sources, and provenance links."""
+"""SQLite persistence for claims, searchable text, sources, and provenance."""
 import sqlite3
 from pathlib import Path
 from .models import Claim
 from .sources import Source
-
 
 class KnowledgeStore:
     def __init__(self, database: str | Path):
@@ -19,79 +18,99 @@ class KnowledgeStore:
 
     def initialise(self) -> None:
         with self._connect() as db:
-            db.execute("""
-                CREATE TABLE IF NOT EXISTS claims (
-                    claim_id TEXT PRIMARY KEY, text TEXT NOT NULL,
-                    classification TEXT NOT NULL, confidence REAL,
-                    rationale TEXT NOT NULL, created_at TEXT NOT NULL
-                )
-            """)
-            db.execute("""
-                CREATE TABLE IF NOT EXISTS sources (
-                    source_id TEXT PRIMARY KEY, title TEXT NOT NULL,
-                    url TEXT, publisher TEXT, published_at TEXT,
-                    accessed_at TEXT NOT NULL, access_notes TEXT NOT NULL DEFAULT ''
-                )
-            """)
-            db.execute("""
-                CREATE TABLE IF NOT EXISTS claim_sources (
-                    claim_id TEXT NOT NULL REFERENCES claims(claim_id),
-                    source_id TEXT NOT NULL REFERENCES sources(source_id),
-                    relationship TEXT NOT NULL CHECK (
-                        relationship IN ('supports', 'contradicts', 'context')
-                    ),
-                    PRIMARY KEY (claim_id, source_id, relationship)
-                )
-            """)
+            db.execute("""CREATE TABLE IF NOT EXISTS claims (
+                claim_id TEXT PRIMARY KEY, text TEXT NOT NULL,
+                classification TEXT NOT NULL, confidence REAL,
+                rationale TEXT NOT NULL, created_at TEXT NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS sources (
+                source_id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT,
+                publisher TEXT, published_at TEXT, accessed_at TEXT NOT NULL,
+                access_notes TEXT NOT NULL DEFAULT '', provider TEXT NOT NULL DEFAULT '',
+                external_id TEXT NOT NULL DEFAULT '', origin_id TEXT NOT NULL DEFAULT '')""")
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(sources)")}
+            for name in ("provider", "external_id", "origin_id"):
+                if name not in columns:
+                    db.execute(f"ALTER TABLE sources ADD COLUMN {name} TEXT NOT NULL DEFAULT ''")
+            db.execute("""CREATE TABLE IF NOT EXISTS claim_sources (
+                claim_id TEXT NOT NULL REFERENCES claims(claim_id),
+                source_id TEXT NOT NULL REFERENCES sources(source_id),
+                relationship TEXT NOT NULL CHECK (
+                    relationship IN ('supports', 'contradicts', 'context')),
+                PRIMARY KEY (claim_id, source_id, relationship))""")
+            db.execute("""CREATE VIRTUAL TABLE IF NOT EXISTS claims_fts
+                USING fts5(claim_id UNINDEXED, text, classification)""")
+            db.execute("""CREATE TRIGGER IF NOT EXISTS claims_ai AFTER INSERT ON claims BEGIN
+                INSERT INTO claims_fts(claim_id, text, classification)
+                VALUES (new.claim_id, new.text, new.classification);
+            END""")
+            db.execute("""CREATE TRIGGER IF NOT EXISTS claims_ad AFTER DELETE ON claims BEGIN
+                DELETE FROM claims_fts WHERE claim_id = old.claim_id;
+            END""")
+            db.execute("""INSERT INTO claims_fts(claim_id, text, classification)
+                SELECT c.claim_id, c.text, c.classification FROM claims c
+                WHERE NOT EXISTS (SELECT 1 FROM claims_fts f WHERE f.claim_id = c.claim_id)""")
 
     def add_claim(self, claim: Claim) -> None:
         with self._connect() as db:
-            db.execute(
-                """INSERT INTO claims
+            db.execute("""INSERT INTO claims
                 (claim_id, text, classification, confidence, rationale, created_at)
                 VALUES (?, ?, ?, ?, ?, ?)""",
                 (claim.claim_id, claim.text, claim.classification.value,
-                 claim.confidence, claim.rationale, claim.created_at),
-            )
+                 claim.confidence, claim.rationale, claim.created_at))
 
     def list_claims(self) -> list[dict]:
         with self._connect() as db:
-            rows = db.execute(
-                "SELECT * FROM claims ORDER BY created_at, claim_id"
-            ).fetchall()
+            rows = db.execute("SELECT * FROM claims ORDER BY created_at, claim_id").fetchall()
         return [dict(row) for row in rows]
 
-    def add_source(self, source: Source) -> None:
+    def search_claims(self, query: str, limit: int = 20) -> list[dict]:
+        if not query.strip():
+            raise ValueError("Search query cannot be empty")
+        if not 1 <= limit <= 100:
+            raise ValueError("Limit must be between 1 and 100")
         with self._connect() as db:
-            db.execute(
-                """INSERT INTO sources
-                (source_id, title, url, publisher, published_at, accessed_at, access_notes)
-                VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            rows = db.execute("""SELECT c.* FROM claims_fts f
+                JOIN claims c ON c.claim_id = f.claim_id
+                WHERE claims_fts MATCH ? ORDER BY rank LIMIT ?""",
+                (query, limit)).fetchall()
+        return [dict(row) for row in rows]
+
+    def add_source(self, source: Source) -> bool:
+        with self._connect() as db:
+            cursor = db.execute("""INSERT OR IGNORE INTO sources
+                (source_id, title, url, publisher, published_at, accessed_at,
+                 access_notes, provider, external_id, origin_id)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (source.source_id, source.title, source.url, source.publisher,
-                 source.published_at, source.accessed_at, source.access_notes),
-            )
+                 source.published_at, source.accessed_at, source.access_notes,
+                 source.provider, source.external_id, source.origin_id))
+        return cursor.rowcount == 1
 
     def list_sources(self) -> list[dict]:
         with self._connect() as db:
-            rows = db.execute(
-                "SELECT * FROM sources ORDER BY accessed_at DESC, source_id"
-            ).fetchall()
+            rows = db.execute("SELECT * FROM sources ORDER BY accessed_at DESC, source_id").fetchall()
         return [dict(row) for row in rows]
 
     def link_source(self, claim_id: str, source_id: str, relationship: str) -> None:
         if relationship not in {"supports", "contradicts", "context"}:
             raise ValueError("Relationship must be supports, contradicts, or context")
         with self._connect() as db:
-            db.execute(
-                "INSERT INTO claim_sources (claim_id, source_id, relationship) VALUES (?, ?, ?)",
-                (claim_id, source_id, relationship),
-            )
+            db.execute("INSERT INTO claim_sources (claim_id, source_id, relationship) VALUES (?, ?, ?)",
+                       (claim_id, source_id, relationship))
 
     def sources_for_claim(self, claim_id: str) -> list[dict]:
         with self._connect() as db:
-            rows = db.execute(
-                """SELECT s.*, cs.relationship FROM sources s
+            rows = db.execute("""SELECT s.*, cs.relationship FROM sources s
                 JOIN claim_sources cs ON cs.source_id = s.source_id
-                WHERE cs.claim_id = ? ORDER BY s.title""", (claim_id,)
-            ).fetchall()
+                WHERE cs.claim_id = ? ORDER BY s.title""", (claim_id,)).fetchall()
         return [dict(row) for row in rows]
+
+    def evidence_summary_for_claim(self, claim_id: str) -> dict:
+        sources = self.sources_for_claim(claim_id)
+        supporting = [s for s in sources if s["relationship"] == "supports"]
+        contradicting = [s for s in sources if s["relationship"] == "contradicts"]
+        # Reposts or articles from one origin chain count as one independent source.
+        independent_origins = {s.get("origin_id") or s["source_id"] for s in supporting}
+        return {"sources": sources, "supporting_source_count": len(supporting),
+                "independent_support_count": len(independent_origins),
+                "contradicting_source_count": len(contradicting)}
