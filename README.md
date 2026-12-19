@@ -31,8 +31,10 @@ The Python prototype provides:
 - Evidence-aware claims, source provenance, SQLite storage, and full-text claim search.
 - Metadata-only scholarly catalogue adapters for Crossref, OpenAlex, and arXiv.
 - Human-review prompts for missing support, contradictory evidence, and fiction/reality boundaries.
-- A provider-neutral model interface, bounded domain specialists, independent review, and citation allowlisting.
-- Retrieval recall and citation precision metrics.
+- A provider-neutral model interface plus an OpenAI-compatible adapter for hosted or local endpoints; credentials are read from environment variables.
+- Five canonical research divisions with domain-specific evidence checks.
+- Bounded domain specialists, independent review, and citation allowlisting.
+- Retrieval recall and citation precision metrics, plus a human-reviewed benchmark-corpus specification.
 - A separate deterministic simulation kernel with seeded actions, versioned rules, event hash chains, replay, and verified JSON save/load.
 
 ## Quick start
