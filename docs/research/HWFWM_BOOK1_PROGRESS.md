@@ -2,7 +2,7 @@
 
 **Book:** He Who Fights with Monsters, Book 1
 **Chapter count:** 113 numbered chapters in the recovered EPUB spine.
-**Current sequential reading frontier:** Chapter 78 reviewed; next chapter is 79.
+**Current sequential reading frontier:** Chapter 80 reviewed; next chapter is 81.
 **Source handling:** Chapter notes are paraphrases with EPUB spine locators. No raw chapter prose is committed.
 
 ## Coverage status
@@ -16,8 +16,8 @@
 | 29–37 | Research notes merged through PRs #34–#40 | Merged |
 | 38–45 | PR #41 | Open, unmerged |
 | 46–70 | PR #46 | Open, unmerged; Python tests passed |
-| 71–78 | PR #49 | Open, stacked on PR #46; additions after Chapter 74 await CI |
-| 79–113 | Not yet reviewed | Pending |
+| 71–80 | PR #49 | Open, stacked on PR #46; latest additions await CI |
+| 81–113 | Not yet reviewed | Pending |
 
 ## Reconciliation rules
 
