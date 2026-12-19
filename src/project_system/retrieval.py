@@ -41,7 +41,13 @@ def reciprocal_rank_fusion(rankings: Mapping[str, Sequence[str]], *, k: int = 60
 
 def evidence_requirement_coverage(requirements: Mapping[str, Sequence[str]],
                                   retrieved_ids: Sequence[str]) -> dict[str, object]:
-    """Report need-level coverage when any listed acceptable evidence ID is found.\n\n    ``expected_ids`` are alternatives that can satisfy one requirement, not a\n    checklist of IDs that must all be retrieved. Missing alternatives are still\n    reported for diagnostics; coverage measures whether each requirement has at\n    least one acceptable match.\n    """
+    """Report need-level coverage when any acceptable evidence ID is found.
+
+    Expected IDs are alternatives that can satisfy one requirement, not a
+    checklist of IDs that must all be retrieved. Missing alternatives are still
+    reported for diagnostics; coverage measures whether each requirement has at
+    least one acceptable match.
+    """
     retrieved = set(retrieved_ids)
     details: dict[str, dict[str, object]] = {}
     covered_count = known_count = 0
