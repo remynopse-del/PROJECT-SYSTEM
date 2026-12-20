@@ -3,43 +3,44 @@
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 68–69, `text/part0040_split_000.html` and `text/part0040_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## The Purity church and Builder cult
-- Anisa Lasalle brings the Builder cult foreman to a private meeting with Archbishop Nicolas Hendren.
-- The archbishop criticises the cultist for repeatedly failing its objectives, including losing the astral space and failing to summon a Clockwork King.
-- The cultist reveals that the Builder cult needs the intact star seed recovered by Jason. A skilled astral-magic specialist could use it to expose the cult's operations.
-- The archbishop and cultist argue over the church's role. The cultist says the church benefited from the arrangement and cannot now pretend it was uninvolved.
-- The church's cooperation is transactional and deeply distrustful; the archbishop would prefer to destroy the cult but is constrained by a wider accord between their organisations.
+## The towers and the dimensional threat
+- The team reaches all twelve towers without finding the Builder cultists.
+- Clive explains that the suspected cultists lack the expertise needed to perform the known astral-space operations. The team had assumed they carried an artefact or device, but the real objective may be different from what the authorities expect.
+- The towers and their giant golems may be essential to stabilising the astral space. Destroying a golem could trigger defences or destabilise the entire domain.
+- The cult is increasing the astral space's magical density. If it rises beyond what the dimensional wall can sustain, the wall may eventually fail. Clive estimates that this would take a decade or more, but late intervention could still make the damage irreversible.
+- If the dimensional wall fails, astral forces would wash through the space and destroy it. This would not necessarily damage the physical world, but it would destroy the astral space the Builder wants to claim.
 
-## The star seed and Landemere Vane
-- Jason, Clive, Rufus, Emir and Danielle examine the recovered star seed in a secure Magic Society vault.
-- The seed is a sphere of tiny cubes held in a cube-shaped metal frame, which Jason notices is the same size as an essence cube.
-- Jason refuses to keep it in his inventory because he fears the Builder might use it as a way to compromise him.
-- Jason realises that his looting ability identified Landemere Vane as a Builder cultist, not merely a human enemy.
-- The group reconstructs a possible conspiracy: the church may have used the blood-cult investigation as a pretext to seize the Vane estate, allowing the Builder cult to establish a hidden base.
-- Rufus recalls that the church's priestess killed a church contact who betrayed the expedition, preventing interrogation.
-- Emir and Danielle caution that the theory is plausible but unproven. Jason's ability message and Rufus's recollection are not sufficient to establish institutional guilt.
-- The group decides to investigate the Vane estate for independent evidence.
-- Anisa arrives with church militants and a legal document signed by Lucian Lamprey. The document gives the church custody of the star seed.
-- Danielle allows the church to take it because the group now knows more than the church realises. Keeping the church unaware of their suspicions is strategically more valuable than openly resisting.
+## Fighting flesh abominations
+- The soul compass leads the team toward flesh abominations. They outnumber the suspected cultists by more than fifty to one and are scattered throughout the city.
+- The abominations are upper-tier bronze-rank monsters with two main strengths: adaptive bodies and raw power. Their weaknesses are low intelligence and the fact that they remain living flesh.
+- The team develops a rotation strategy. Jason applies afflictions first, then Humphrey uses power and armour to force a defensive adaptation, and Sophie uses speed and resonating-force attacks to exploit the slower form.
+- The abomination begins as a soft, slow mass, then grows many flexible tentacles to catch Jason. When Humphrey attacks, it consolidates into a chitin-armoured form with fewer, stronger limbs. Sophie then forces it to adapt again.
+- The creature gradually finds a more balanced form, becoming fast and armoured enough to threaten both Sophie and Humphrey.
+- Neil provides shields and healing. Clive and Belinda wait until the creature is committed to its adaptations, then unleash multiple variants of Wrath of the Magister.
+- Clive uses resistance reduction, poisonous blood, increased damage taken, frost-burn effects and a localised annihilating void sphere. Belinda copies the spell and adds a second void sphere.
+- The abomination collapses under the combined damage and the accumulated afflictions. Its death releases the person trapped inside from centuries of suffering.
+- Shade thanks the team for freeing one of the former Reaper acolytes. Hundreds remain.
 
 ## Canon mechanics and world observations
-- A star seed's cube-like frame resembles an essence cube in size and may have a connection to essence absorption.
-- An intact seed can expose the Builder cult if used by a sufficiently skilled astral-magic specialist.
-- The church of Purity and Builder cult have an ongoing arrangement, but their interests and trust are limited.
-- A legal document can transfer custody of an artefact between institutions.
-- The chapter does not reveal the full function of the seed or the method by which it can expose the cult.
+- Flesh abominations adapt their physical forms to counter repeated attack patterns, but their adaptations can be manipulated by alternating attack styles.
+- They remain vulnerable to afflictions even when their physical bodies adapt.
+- Wrath of the Magister can select multiple colour-based effects with different mana costs; its alternate variant creates an annihilating void sphere at extreme cost.
+- Belinda can copy Clive's spell and use it at her own rank and attributes.
+- A flesh abomination's death releases the person trapped in its body.
+- Excessive magical density can eventually destabilise an astral space's dimensional wall.
+- The chapter does not establish the exact time-to-failure threshold or the number of abominations remaining.
 
 ## System-design implications — inference, not canon
-- **Inference:** High-risk artefacts should be isolated, inventoried and stored outside personal memory or equipment systems.
-- **Inference:** An investigation must separate confirmed evidence, plausible reconstruction and allegations.
-- **Inference:** Chain-of-custody and legal authority should be represented separately; lawful transfer does not prove the receiving institution's motives.
-- **Inference:** An adversarial institution can use formal procedures as cover, so provenance and conflicts of interest matter.
+- **Inference:** Adaptive enemies should track attack history and choose counter-forms, but the adaptation system should have exploitable trade-offs.
+- **Inference:** Team combat can deliberately alternate roles to prevent an enemy from settling on one optimal defence.
+- **Inference:** A world simulation should model environmental stability thresholds and the long delay between cause and catastrophic consequence.
+- **Inference:** Rescue objectives can be embedded in combat: defeating an enemy may release a trapped person rather than merely produce loot.
 
 ## Open questions
-1. What can a skilled astral-magic specialist learn from the intact star seed?
-2. What did the church learn from the Vane estate records?
-3. Who in the Purity church knows the full extent of the arrangement?
-4. Can the Vane estate produce independent proof of the church's involvement?
+1. What is the exact relationship between the twelve towers and the dimensional wall?
+2. How many flesh abominations remain?
+3. Can the abominations be restored without killing them?
+4. What is the precise threshold at which magical density destabilises the astral space?
