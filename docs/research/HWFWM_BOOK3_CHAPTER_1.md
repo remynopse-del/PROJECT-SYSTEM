@@ -3,42 +3,52 @@
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine position 5, `text/part0004.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Source SHA-256:** `51559cfb789790ce80f3344329e3fa3bf474bd14e618c136a12e84489d8c125b`.  
-**Review status:** Full chapter reviewed.  
+**Review status:** Full chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Jason's choices for Sophie and Belinda
-- Jason visits Sophie and Belinda in Emir's cloud palace after returning from the astral expedition.
-- He offers four possible paths:
-  1. Leave the palace and make their own way, accepting the risks of returning to a criminal environment.
-  2. Leave the city through Hester's portal to a distant location, with starting money but no further protection.
-  3. Ask Emir to protect them after he learns the origins of their unusual fighting style.
-  4. Continue with Jason's original plan: Sophie becomes his indenture, which removes her fugitive status and allows her to join the Adventure Society after acquiring enough essences.
-- Jason makes clear that the choice belongs to Sophie and Belinda. He offers a financial loan for essences and explains that the upcoming Adventure Society intake creates a time constraint.
-- Sophie distrusts Jason and questions whether his options are genuine. Belinda argues that their current situation is worse and that the offer may be more credible than a continuing life of crime.
-- Sophie decides that she and Belinda should take the chance to become adventurers, while remaining wary of Jason's motives.
-- Jason explains that he is helping because Farrah once helped him when he was lost in the world. He wants to extend similar support to others.
+## The cloud house and post-trial training
+- Jason's team is living aboard the cloud houseboat won in the Reaper trials. The house can create amenities such as showers, ovens and telescope-like windows, but each function consumes specific quintessence resources.
+- Jason and Humphrey organise daily training. The team recognises that winning the trials relied partly on luck and circumstance and that their individual and team skills still need development.
+- The mirage chamber is heavily booked as other teams also train after the influx of Reaper-trial rewards.
+- Survivors have received Reaper awakening stones, making unusual abilities more common. These stones do not automatically produce stronger abilities, but unfamiliar powers can provide tactical surprises.
+- Clive is eager to catalogue the new abilities. He asks Belinda to copy Jason's interface-like power, but her shape-shifting produces Jason's map ability instead.
 
-## Jason's political position
-- Jason tells Sophie and Belinda that an inquiry into the failed expedition will bring a Continental Council audit to the Greenstone Adventure Society branch.
-- The audit should temporarily prevent Director Arella from interfering with the city's indenture agreement and allow the sentence-dispensation hearing to proceed under the Society's rules.
-- Jason plans to use the inquiry's scrutiny as leverage rather than relying on Emir's name or direct force.
-- He acknowledges that the plan is imperfect and that the women are free to reject it.
+## Knowledge's gift
+- Gabrielle Pellin, Humphrey's former partner and a priestess of Knowledge, visits to deliver a new gift from the goddess.
+- The gift is a collection of books containing knowledge from beyond the world, specifically advanced dimensional-transgression theory: portals, teleportation and the principles of travel between worlds.
+- Knowledge explains that the Builder cult has already brought this knowledge into the world, so she is now willing to share it with Jason despite her usual reluctance to introduce outside knowledge.
+- The books are a personal transcription by the goddess and are described as an answer to a question Jason does not yet know to ask.
+- Jason is wary because his previous dealings with Knowledge involved an offer that felt like a bribe. The gift is a major resource but also raises questions about the goddess's motives and the consequences of using the knowledge.
+- Clive is particularly excited because the material builds on Landemere Vane's research and may bring interdimensional travel theory much closer to a practical route.
+
+## Training rivals and the local aftermath
+- Jason's team has been repeatedly training against Valdis's team and Padma's team in the mirage chamber.
+- Padma's team initially dominates Jason's group, but the gap narrows as Jason's team improves. Natalie, a shape-shifter, becomes a useful mentor to Belinda.
+- Valdis and Lance develop a rivalry as sword specialists with similar essence combinations but very different combat styles.
+- The influx of essences and awakening stones after the Reaper trials causes a major drop in market prices and a surge in novice adventurers.
+- The Adventure Society inquiry continues with interviews and reassessments. Many demotions are confirmed and some memberships are revoked.
+- The Builder cult has been pushed out of Greenstone but remains active elsewhere. The church of Purity is under an international ecclesiastical inquiry; senior members, including Archbishop Nicolas Hedron and Anisa Lasalle, have disappeared.
+- Former Purity clergy freed from the astral space must rebuild their lives. Some seek new churches, some take ordinary essences and some struggle with the loss of powers their former god revoked.
+- Vincent informs Jason that his own Adventure Society reassessment interview has been scheduled.
 
 ## Canon mechanics and world observations
-- The Adventure Society can claim an indenture through a member who captures a fugitive, subject to a sentence-dispensation hearing and the Society's agreement with the city.
-- A Continental Council audit can restrict a branch director's ability to act outside the rules.
-- A portal specialist can send people to distant locations, with destination selection and a degree of financial support arranged in advance.
-- The chapter does not establish that every fugitive can be protected by indenture or that every branch director is subject to identical oversight.
+- Cloud-house amenities consume specific quintessence resources; the structure is not free to operate.
+- Reaper awakening stones are rare but now more common among trial survivors.
+- Ability descriptions and catalogue information are valuable to the Magic Society, but shape-shifting does not necessarily reproduce every aspect of another person's interface.
+- A large influx of essences and awakening stones can reshape the local market and increase the number of new adventurers.
+- Divine gifts can contain knowledge from outside the world; the goddess's motives and the gift's reliability remain separate questions.
+- Adventure Society reassessment can restore, confirm or worsen an adventurer's status.
+- The chapter does not provide the complete contents of Knowledge's books or prove that they are sufficient for interdimensional travel.
 
 ## System-design implications — inference, not canon
-- **Inference:** A system offering consequential options should present alternatives, costs, uncertainty and exit paths, and should preserve the person's right to refuse.
-- **Inference:** Legal protection, physical protection and financial support are separate resources and should not be conflated.
-- **Inference:** An oversight process should be triggered by evidence and institutional rules, not by the personal authority of a powerful individual.
-- **Inference:** Helping someone should not create hidden obligations; consent and the scope of any debt or contract must be explicit.
+- **Inference:** A persistent world should model resource upkeep for portable bases and make the cost of amenities visible.
+- **Inference:** Knowledge ingestion should preserve provenance, author/source, scope and uncertainty, especially when a source has incentives.
+- **Inference:** A market simulation should react to supply shocks, changing novice demand and institutional reforms.
+- **Inference:** Training benchmarks should track improvement over time rather than infer competence from a single victory.
+- **Inference:** Institutional recovery after a crisis should preserve the long-term consequences for displaced people and former members of dissolved organisations.
 
 ## Open questions
-1. What exact legal process governs sentence dispensation and Adventure Society indenture?
-2. What conditions allow a fugitive to join the Society?
-3. What are the limits and costs of Hester's long-distance portals?
-4. Will Sophie and Belinda trust the offer enough to commit?
+1. What is the full content and reliability of Knowledge's dimensional-transgression books?
+2. Can the knowledge produce a safe method of travel between worlds?
+3. How will Jason's Adventure Society reassessment conclude?
+4. What is the long-term fate of the former Purity clergy?
