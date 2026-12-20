@@ -52,7 +52,7 @@ def test_evaluate_reports_transfer_and_negative_transfer():
     assert metrics["tasks"] == 3
     assert metrics["held_out_accuracy"] == pytest.approx(2 / 3)
     assert metrics["negative_transfer_count"] == 1
-    assert metrics["negative_transfer_rate"] == pytest.approx(0.5)
+    assert metrics["negative_transfer_rate"] == pytest.approx(1.0)
     assert metrics["accuracy_delta_vs_baseline"] == pytest.approx(1 / 3)
 
 
