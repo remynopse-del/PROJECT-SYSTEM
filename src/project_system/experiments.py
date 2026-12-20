@@ -310,7 +310,7 @@ class ExperimentStore:
         role: str,
         locator: str = "",
     ) -> str:
-        """Link an experiment to an existing source ID and optional locator."""
+        """Link an experiment to a source identifier and optional locator."""
         source_id = _required_text(source_id, "Source ID")
         if role not in REFERENCE_ROLES:
             raise ValueError(f"Reference role must be one of: {', '.join(sorted(REFERENCE_ROLES))}")
