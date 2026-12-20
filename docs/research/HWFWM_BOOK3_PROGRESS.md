@@ -56,6 +56,10 @@
 | 42 | Trading Safety Today For Death Tomorrow | OPF spine 78–79, `text/part0045_split_000.html`, `text/part0045_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
 | 43 | Stalwart | OPF spine 80–81, `text/part0046_split_000.html`, `text/part0046_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
 | 44 | I’m Sick of Fighting Magic Rocks | OPF spine 82–83, `text/part0047_split_000.html`, `text/part0047_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 45 | Crossing the Threshold | OPF spine 84–85, `text/part0048_split_000.html`, `text/part0048_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 46 | Anyone Can Be Useful | OPF spine 86–87, `text/part0049_split_000.html`, `text/part0049_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 47 | A Series of Familiar Powers | OPF spine 88–89, `text/part0050_split_000.html`, `text/part0050_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 48 | It’s Not About Killing Monsters | OPF spine 90–91, `text/part0051_split_000.html`, `text/part0051_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 
 ## Epilogue ledger
 
@@ -75,4 +79,4 @@ During the first Book 3 note pass, a shared extraction helper read from the Book
 
 ## Next reading range
 
-Continue with Chapter 45, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 49, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
