@@ -111,6 +111,13 @@ During the first Book 3 note pass, a shared extraction helper read from the Book
 - **Non-narrative spine entries:** `thankyou.html` and `about_author.html` at OPF spine positions 150–151; checked as front/back matter, not story chapters.
 - **Coverage status:** First-pass chapter and epilogue coverage is complete. Cross-chapter reconciliation, mechanics consolidation, contradiction tracking and final completeness audit remain separate tasks.
 
+## Follow-up synthesis
+
+- [Provisional Book 3 System Mechanics Index](HWFWM_BOOK3_SYSTEM_MECHANICS_INDEX_PROVISIONAL.md)
+- [Book 3 Cross-Chapter Reconciliation](HWFWM_BOOK3_CROSS_CHAPTER_RECONCILIATION.md)
+
+First-pass chapter and epilogue coverage is complete. These synthesis documents are provisional and explicitly retain unresolved mechanics, terminology discrepancies and cross-chapter questions.
+
 ## Structural observations
 
 - Front matter includes title, copyright, contents and series-list pages.
