@@ -19,7 +19,7 @@ The experiment ledger stores hypotheses, baselines, candidate designs, dataset v
 - Metrics are unique by experiment, metric name and evaluation split.
 - Metric values must be finite numbers.
 - Notes are typed as observation, limitation, decision, failure or reproduction.
-- References preserve an existing source ID and locator.
+- References preserve a source identifier and locator. When sharing a database with KnowledgeStore, the identifier can point to a source record; referential integrity is not enforced by the experiment ledger.
 
 ## Minimal usage
 
