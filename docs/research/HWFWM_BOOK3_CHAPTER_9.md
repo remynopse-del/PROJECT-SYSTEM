@@ -1,62 +1,46 @@
-# He Who Fights with Monsters — Book 3, Chapter 9: Children
+# He Who Fights with Monsters — Book 3, Chapter 9: Trash Bonanza
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine position 13, `text/part0012.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full chapter reviewed.  
+**Review status:** Full chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Awakening stones for Sophie
-- Sophie has eleven unawakened essence abilities remaining before using three new awakening stones.
-- The Magic Society uses a five-star frequency scale for awakening stones. Jason's looting ability appears to classify rarity into five qualitative stages; the relationship is not a precise numerical mapping.
-- The stones selected are an uncommon **Awakening Stone of Focus**, an epic **Awakening Stone of the Sky** and an epic **Awakening Stone of Purgation**.
-- The Sky stone is highly valuable and has a strong association with flight abilities, but no specific result is guaranteed.
-- The Purgation stone is expected to produce a cleansing ability, but the exact essence and form are uncertain.
-- Clive explains that essence users are normally old enough around sixteen or seventeen, with observed variation from fourteen to nineteen or twenty. A readiness test determines whether the body can withstand the ritual; premature use can cause severe magical deformity.
+## Henrietta changes the team's training
+- Henrietta tells the team that defeating iron-rank monsters is no longer a meaningful test. A capable iron-rank team should handle most iron-rank enemies and be able to challenge bronze-rank monsters.
+- She says Neil is the team's most indispensable member because his healing and support powers make the group stronger than the sum of its individual members.
+- The main weakness is a lack of dynamism. The team uses rehearsed combinations but falls back on individual habits when those patterns break.
+- Henrietta begins deliberately pairing people who do not normally work together. The goal is to develop trust, improvisation and knowledge of each other's full ability sets.
+- Jason and Belinda are paired repeatedly because their early teamwork is poor. Belinda has been using her cooldown reset and spell-copying abilities mainly with Clive, while Jason's fast, low-impact spells require a different approach.
+- Other pairings include Humphrey with Clive, Neil with Jason, and Neil with Sophie. The team must discover combinations that are not immediately obvious.
 
-## New abilities
-**Avatar of Speed (Swift)**
-- Free special ability with no cooldown.
-- Increases the effect of movement abilities and reduces their stamina and mana costs.
+## Underwater combat and magical physiology
+- The team encounters an aquatic bronze-rank monster. They use water-breathing potions and the Necklace of the Deep, but underwater movement and spellcasting prove difficult.
+- Jason practises suppressing his breathing reflex. Clive explains that as his body becomes more magical, it will eventually produce sound through vibration rather than ordinary breathing.
+- The underwater battle is disorganised and nearly exhausts Neil's mana. Henrietta praises Neil's support but criticises the rest of the team for relying on him too heavily.
+- Henrietta says that recognising when not to fight is an important skill. The team should prepare for difficult environments with suitable items and practise before relying on them.
 
-**Free Runner (Swift)**
-- Free special ability with no cooldown.
-- Increases speed and allows the user to run on walls and water at low stamina and mana cost, provided momentum is maintained.
-- At bronze rank it adds enhanced balance and spatial awareness.
-
-**Cleansing Breeze (Swift)**
-- Free holy cleansing aura with no cooldown.
-- Increases allies' resistance to curses, diseases, magical afflictions, poisons and unholy afflictions.
-- Negates poisons in the air.
-
-**Leaf on the Wind (Swift)**
-- Movement/dimensional special ability with moderate mana-per-second cost and no cooldown.
-- Allows gliding and highly effective riding of wind.
-- Can reduce weight to slow a fall at lower mana cost and can ignore or ride strong wind even when not actively used.
-- Later ranks are expected to improve the degree of flight, but the full progression is not shown.
-
-## Training and mentorship
-- Jason plans to begin practical training after Sophie has experimented with her new abilities.
-- The Adventure Society field assessment evaluates both reliable monster-hunting skill and judgement about when not to fight.
-- Jason will not allow Sophie to take the assessment until Rufus considers her ready.
-- Jason has begun teaching Sophie and Belinda meditation, aura manipulation and mental exercises previously taught to him by Farrah.
+## Desert resources and trash gold
+- The team travels through remote villages and learns that some areas have been neglected during the recent crises.
+- They discover sun gold mines. Sun gold is a magical mineral found in arid regions, usually alongside large quantities of ordinary non-magical gold that miners treat as waste.
+- Jason buys ordinary gold bars because they are valuable in his original world, even though the local market considers them nearly worthless compared with magical materials.
 
 ## Canon mechanics and world observations
-- Awakening stones can be ranked by observed frequency and qualitative rarity.
-- High-rarity stones can make a particular ability category more likely without guaranteeing a result.
-- A character can have many unawakened ability slots; an essence set is not fully developed merely because it has been absorbed.
-- An aura ability enables aura manipulation training.
-- The Adventure Society assessment values judgement as well as combat effectiveness.
-- The text's description of Cleansing Breeze and Leaf on the Wind uses a Swift essence label even though the characters discuss them in the context of the Wind stone; preserve the displayed labels and the wording discrepancy until reconciled.
+- Team effectiveness depends on improvisation and trust, not just complementary ability sets.
+- Underwater combat can interfere with movement, weapon leverage, spell incantations and coordination.
+- A magical body can gradually stop relying on conventional breathing and may develop alternative means of producing sound.
+- The Necklace of the Deep provides water breathing and pressure resistance but imposes a weight penalty.
+- Sun gold is a magical mineral found with ordinary gold; the latter can be treated as waste in a world with magical equivalents.
+- The chapter does not specify the exact rank-up process that changes breathing and speech.
 
 ## System-design implications — inference, not canon
-- **Inference:** Rarity scales should record both observed frequency and qualitative value, without assuming the scales map one-to-one.
-- **Inference:** Awakening recommendations should report probability and uncertainty, not promise a specific ability.
-- **Inference:** Progression systems need an explicit readiness gate for high-impact transformations.
-- **Inference:** Training should combine ability practice with judgement, risk recognition and the option to decline an encounter.
+- **Inference:** Team training should deliberately test unfamiliar pairings and require adaptive coordination, not only repeat optimal combinations.
+- **Inference:** Environment simulation should include medium-specific penalties such as water resistance, pressure, movement and speech constraints.
+- **Inference:** Character physiology should support gradual transition from biological to magical functions.
+- **Inference:** An economy should distinguish local utility from external market value; an item considered waste in one world may be valuable in another.
 
 ## Open questions
-1. Why does the chapter label Cleansing Breeze and Leaf on the Wind as Swift abilities while discussing Wind-stone outcomes?
-2. How many abilities can each essence grant, and how many are unawakened at each stage?
-3. What is the exact readiness test for essence absorption?
-4. What are the later-rank effects of Leaf on the Wind?
+1. What is the exact mechanism by which high-rank bodies stop breathing?
+2. What are the full benefits and limitations of sun gold?
+3. How does Henrietta measure team dynamism and improvisation?
+4. What other environments will the team need to prepare for?
