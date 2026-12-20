@@ -35,7 +35,7 @@ Optional fields:
 - **Held-out accuracy:** exact-match success on tasks marked `held_out`.
 - **Memory application rate:** fraction of tasks where at least one prior episode was retrieved.
 - **Retrieval provenance rate:** fraction of retrieved IDs that were actually available to that task.
-- **Negative transfer:** baseline-correct tasks made incorrect by the candidate strategy.
+- **Negative transfer:** baseline-correct tasks made incorrect by the candidate strategy; the rate is the fraction of baseline-correct paired tasks that regress.
 - **Accuracy delta:** candidate accuracy minus baseline accuracy on paired tasks.
 - **Latency and token totals:** cost/efficiency measures.
 
