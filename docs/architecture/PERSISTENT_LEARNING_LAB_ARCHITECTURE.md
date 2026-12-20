@@ -301,3 +301,17 @@ This register is intentionally not yet a verdict on paranormal phenomena. For ea
 - well-matched null results and critical reviews.
 
 A positive meta-analysis is a reason to inspect the methods and replication record, not by itself proof of a supernatural mechanism. A failed replication is evidence against the tested effect under those conditions, not proof that every possible claim is impossible.
+
+
+### Paranormal research: an initial contested evidence map
+
+The Ganzfeld telepathy literature is a useful first case study because it contains both supportive meta-analyses and replication challenges.
+
+- **Supportive synthesis:** A registered-report meta-analysis of more than four decades of Ganzfeld studies reports a small, statistically robust average effect and argues that publication bias does not fully explain it. Its authors recommend preregistration and registered-report methods for future work. This is evidence claimed by the authors, not proof of telepathy or a known mechanism. https://f1000research.com/articles/10-234/v4
+- **Critical replication:** Milton and Wiseman's meta-analysis of 30 later Ganzfeld studies conducted under stricter methodological guidelines did not reproduce the claimed above-chance result. https://doi.org/10.1037/0033-2909.125.4.387
+- **Transparent Psi Project:** A large collaborative, preregistered replication of a prominent precognition paradigm reported that the original result was likely an artefact and urged the field to use the highest standards for controversial claims. https://pmc.ncbi.nlm.nih.gov/articles/PMC9890107/
+- **Continuing methodological dispute:** Researchers continue to debate whether proposed publication-bias and questionable-research-practice explanations adequately account for the reported Ganzfeld effects. The existence of this debate is a reason to inspect study-level data and analysis decisions, not to treat either camp's conclusion as settled by authority alone. https://doi.org/10.31156/jaex.27502
+
+**Current evidence classification:** contested and not established as a reliable, deployable capability. No current result demonstrates that an AI system can acquire telepathy, precognition, psychokinesis or another paranormal ability. These sources justify careful study of experimental methods and claims, not implementation of supernatural functions.
+
+**Required next step:** build a study-level evidence table with sample sizes, preregistration status, protocol, primary outcome, effect size, uncertainty interval, exclusions, independent laboratory, replication result and declared conflicts of interest. Compare prospective and retrospective meta-analyses separately.
