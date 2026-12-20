@@ -1,54 +1,55 @@
-# He Who Fights with Monsters — Book 3, Chapter 36: The Price We Pay Doesn’t Matter
+# He Who Fights with Monsters — Book 3, Chapter 36: Running Towards Something
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 66–67, `text/part0039_split_000.html` and `text/part0039_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## The five star-seed victims
-- The fifth and final known star-seed recipient is brought to the Purity temple for extraction.
-- The first victim, Jonah, died during the earlier extraction. Three subsequent victims survived extraction, although they required extensive healing.
-- The final victim has been seeded longer than the others. The wires retract before the seed is removed, but the damage to her body is too extensive. Even immediate silver-rank healing cannot save her.
-- The five known cases therefore result in three survivors and two deaths.
-- The three survivors remember early periods when they felt controlled but trapped inside their own minds. Their memories become increasingly fragmented as the seed takes stronger hold.
-- Thalia insists on a careful, non-leading interview process to avoid creating false memories.
+## The world-engineer golem
+- The hidden chamber contains a gigantic metallic construct identified by the system as a **World Engineer**, a diamond-rank construct.
+- The construct has immense dormant power and appears to be associated with the Builder.
+- Shade does not recognise the construct and says the Order of the Reaper did not know it existed.
+- The team suspects that the Builder may be trying to reclaim the astral space because it contains one or more of these constructs.
+- Clive cannot determine what the construct does or how to activate it. He recommends focusing on the cultists and the immediate mission.
 
-## The Builder cult's objective and response
-- Clive says the Magic Society has identified the cult's objective and developed new techniques for understanding the astral-space operation.
-- The cult must work from inside the astral space. The authorities still do not know how to identify every infiltrator; the Purity ritual can detect a star seed, but cannot determine a person's loyalty if no seed is present.
-- Rufus and Adris Dorgan continue tracing the cult's imported supplies to identify its stronghold.
-- Tabitha Gert broadens the Adventure Society inquiry beyond individual offenders, treating the local branch's culture as a systemic problem.
-- Arella is expected to regain full authority after the inquiry, with her decisions subject to scrutiny.
+## Tower reconnaissance and monster encounters
+- There are twelve towers around the city, each roughly eight kilometres apart. The team decides to investigate them methodically rather than teleport directly into unknown enemy positions.
+- Each tower appears to contain a hidden chamber and a giant construct.
+- Jason's stealth, Shade's multi-body scouting and Gordon's aura concealment make him the primary scout. Sophie uses mobility and aerial movement to range ahead.
+- The team carries a soul compass to locate cultists and flesh abominations, while recognising that it cannot detect ordinary monsters.
+- The group adopts a policy of fighting unknown monsters together first, then assigning specialised members to later encounters once their capabilities are understood.
+- The astral space's high magical saturation produces frequent encounters. The team fights bronze-rank monsters and groups of bark lurkers, which are more numerous than expected.
+- Humphrey insists on steady travel and regular training rather than rushing from tower to tower.
+- The cloud house is deployed in an adaptive form that blends into the ruined city. Night-time monsters occasionally attack it, but the structure repairs damage by consuming spirit coins.
+- The team conserves consumables and relies partly on spirit coins for sustenance.
 
-## The bait operation fails to attract the cult
-- Jason and Sophie spend time in the delta as visible bait, but no cult agents initially appear.
-- Anisa tells the Builder cult foreman that the operation was bait and that Jason was protected by a gold-ranker.
-- The foreman says the cult's objective matters more than the cost of individual agents. It has already lost a silver-ranker and several bronze-rankers in the failed attack.
-- The cultists self-destruct when defeated or captured, leaving crystalline star remains.
-- Jason and Sophie are attacked by one silver-rank and three bronze-rank cultists. A gold-rank protector, Callum, intervenes but cannot stop them from self-destructing.
-- Jason receives permission to loot the remains. The loot includes spirit coins, armour, an amulet and a Builder star seed.
-- Sophie accidentally loots bronze-rank armour that she does not meet the requirements to wear. It begins to injure her, demonstrating that inventory access does not imply equipment eligibility.
+## Vorger attack
+- The soul compass begins pointing toward a large concentration of souls.
+- Sophie spots a cloud of vorger, intangible astral entities that move toward the team.
+- Jason uses his aura as a soul attack, destroying the approaching vorger before they can reach the group.
+- The attack demonstrates that Jason's soul-based power is particularly effective against beings that are themselves fragments of soul.
+- The team continues toward the central area, where Shade expects the remains of the trial tower to be located.
 
 ## Canon mechanics and world observations
-- Star-seed extraction success depends on how deeply the seed has integrated with the host.
-- A divine ritual can detect a seed but cannot reveal loyalty in someone without one.
-- Memories from star-seed control can be fragmented and should be gathered without leading questions.
-- Cultists can self-destruct into crystalline remains to prevent interrogation.
-- Loot permissions can be granted by a gold-ranker; looting produces item and currency records.
-- Equipment can reject an ineligible wearer and cause harm if worn despite the warning.
-- The chapter does not reveal the complete Builder star-seed mechanism or the cult's final stronghold.
+- The World Engineer is a diamond-rank construct with an unknown purpose and a strong connection to the Builder.
+- Twelve towers are spaced around the city at approximately eight-kilometre intervals.
+- High magical saturation increases the frequency of monster encounters; the team experiences multiple encounters even over relatively short distances.
+- The adaptive cloud house can camouflage itself and repair damage by consuming spirit coins.
+- The soul compass detects souls but does not detect ordinary monsters.
+- Jason's soul attack can destroy vorger, which are incorporeal astral entities.
+- The chapter does not reveal the World Engineer's function or the full limits of Jason's soul attack.
 
 ## System-design implications — inference, not canon
-- **Inference:** Medical extraction should track exposure duration, degree of integration, survivability and post-extraction recovery as separate variables.
-- **Inference:** Interview systems should minimise leading questions and preserve uncertainty in recovered memories.
-- **Inference:** A security system must distinguish detection of a known implant from detection of allegiance or intent.
-- **Inference:** Loot access and equipment usability must be separate checks; inventory ownership should not bypass rank requirements.
-- **Inference:** A hostile agent's self-destruct routine is a data-loss mechanism; research should focus on safe containment and pre-trigger diagnosis.
+- **Inference:** A world simulation should model infrastructure with unknown function and preserve the distinction between identification and understanding.
+- **Inference:** Exploration planning should balance speed, stealth, reconnaissance and resource use.
+- **Inference:** A base should have explicit repair costs, camouflage behaviour and environmental vulnerability.
+- **Inference:** Soul-based detection should be a distinct sensor type from ordinary life detection, monster detection and aura perception.
+- **Inference:** Adaptive enemies and environmental encounter rates should be driven by independent density and saturation parameters.
 
 ## Open questions
-1. What is the Builder star seed's complete lifecycle and self-destruct trigger?
-2. How can cultists be captured without triggering their self-destruction?
-3. Where is the cult's supply stronghold?
-4. What are the full properties of the Builder star seed recovered by Jason?
-5. Can the three surviving victims recover memories reliably?
+1. What does a World Engineer construct do?
+2. Are all twelve towers hiding similar constructs?
+3. What is the Builder's relationship with the ancient astral-space infrastructure?
+4. How does the soul compass distinguish a cultist from a flesh abomination?
+5. What are the limits and costs of Jason's soul attack against vorger?
