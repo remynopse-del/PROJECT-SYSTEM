@@ -80,6 +80,7 @@
 | 66 | Here We Are | OPF spine 126–127, `text/part0072_split_000.html`, `text/part0072_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 67 | Outmatched | OPF spine 128–129, `text/part0073_split_000.html`, `text/part0073_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 68 | The Power of Friendship | OPF spine 130–131, `text/part0074_split_000.html`, `text/part0074_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 69 | A War of Stolen Moments | OPF spine 132–133, `text/part0072_split_000.html`, `text/part0072_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 
 ## Epilogue ledger
 
@@ -88,6 +89,26 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 ## Source-verification correction
 
 During the first Book 3 note pass, a shared extraction helper read from the Book 2 archive while following Book 3 spine paths. This was detected during a source audit before merge. The affected Book 3 notes for Chapters 1–44 were re-read from the verified Book 3 ZIP archive and corrected. Book 2 files and its research ledger were not affected. No Book 3 notes from the initial pass should be treated as valid; the current chapter notes are the corrected versions.
+
+## Epilogues
+
+| Epilogue | Title | OPF spine / source locator | Status |
+|---:|---|---|---|
+| 1 | Clive Takes Charge | 134–135, `text/part0073_split_000.html`, `text/part0073_split_001.html` | Full epilogue reviewed; note recorded |
+| 2 | Lessons | 136–137, `text/part0074_split_000.html`, `text/part0074_split_001.html` | Full epilogue reviewed; note recorded |
+| 3 | Recruitment | 138–139, `text/part0075_split_000.html`, `text/part0075_split_001.html` | Full epilogue reviewed; note recorded |
+| 4 | Ducking Responsibility | 140–141, `text/part0076_split_000.html`, `text/part0076_split_001.html` | Full epilogue reviewed; note recorded |
+| 5 | Show and Tell | 142–143, `text/part0077_split_000.html`, `text/part0077_split_001.html` | Full epilogue reviewed; note recorded |
+| 6 | Beyond Our Ability to Control | 144–145, `text/part0078_split_000.html`, `text/part0078_split_001.html` | Full epilogue reviewed; note recorded |
+| 7 | A Time For Parting | 146–147, `text/part0079_split_000.html`, `text/part0079_split_001.html` | Full epilogue reviewed; note recorded |
+| 8 | Old Secrets | 148–149, `text/part0080_split_000.html`, `text/part0080_split_001.html` | Full epilogue reviewed; note recorded |
+
+## Structural completion
+
+- **Numbered chapters:** 69 / 69 reviewed sequentially from the Book 3 EPUB.
+- **Epilogues:** 8 / 8 reviewed sequentially from the Book 3 EPUB.
+- **Non-narrative spine entries:** `thankyou.html` and `about_author.html` at OPF spine positions 150–151; checked as front/back matter, not story chapters.
+- **Coverage status:** First-pass chapter and epilogue coverage is complete. Cross-chapter reconciliation, mechanics consolidation, contradiction tracking and final completeness audit remain separate tasks.
 
 ## Structural observations
 
@@ -99,4 +120,4 @@ During the first Book 3 note pass, a shared extraction helper read from the Book
 
 ## Next reading range
 
-Continue with Chapter 69, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Numbered chapter review complete. Continue with cross-chapter reconciliation, mechanics index and contradiction audit. Do not skip ahead or mark the book complete based on metadata counts.
