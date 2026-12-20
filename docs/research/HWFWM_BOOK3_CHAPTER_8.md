@@ -1,50 +1,55 @@
-# He Who Fights with Monsters — Book 3, Chapter 8: Getting Stoned
+# He Who Fights with Monsters — Book 3, Chapter 8: Adequate
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine position 12, `text/part0011.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full chapter reviewed.  
+**Review status:** Full chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Awakening stones and Sophie's abilities
-Sophie uses five awakening stones to develop her Mystic and Balance abilities:
+## The adaptive cloud house and road route
+- Jason deploys the adaptive cloud house at a Magic Society outpost, creating five small buildings connected by covered walkways.
+- The team uses the cloud house as comfortable accommodation while travelling through remote villages.
+- Henrietta explains that the route will cover neglected settlements, and she may split the team into two groups to handle multiple notices while maintaining safety in numbers.
+- Jason recalls a previous solo fight against a bronze-rank tidal troll that destroyed a village. He had defeated it by using his afflictions and execute ability.
+- Henrietta explains that focused affliction specialists are unusual. Many affliction users specialise in wide-area effects, while Jason's build is designed to defeat one strong target over time.
+- Henrietta warns Jason that ordinary weapon attacks become less effective at higher ranks. He needs to build habits around his abilities rather than relying on knife strikes.
+- Jason's Shadow teleport will develop into a portal at bronze rank, while Humphrey and Clive also expect portal capabilities at bronze rank.
 
-- **Sight Beyond Sight (Mystic):** free perception ability that allows the user to perceive auras.
-- **Immortal Fist (Mystic):** free special ability. Unarmed attacks deal resonating-force damage, highly effective against physical defences. The user takes no damage from striking objects and can negate all damage from attacks actively intercepted, except when an attack is too powerful or higher-ranked.
-- **Radiant Fist (Mystic):** free special ability. Unarmed attacks deal disruptive-force damage, effective against magical defences and incorporeal targets. Unarmed attacks do not trigger retaliation effects. Actively intercepted attacks have their non-damage effects negated.
-- **Cloud Step (Balance):** movement special ability with low mana/stamina cost and a 20-second cooldown. The user can step on air as if it were solid ground and becomes briefly intangible. It can be used during cooldown at an extreme mana cost; in mist, fog or cloud it has no cooldown.
-- **Mirage Step (Mystic):** movement/dimensional/illusion special ability with low mana/stamina cost and a 40-second cooldown. It moves the user instantaneously along a path to a nearby location, leaving an afterimage.
+## Underwater work and team abilities
+- Coastal adventure notices often involve ocean monsters. The team purchases water-breathing potions but prefers to use Jason's magic umbrella and the Necklace of the Deep where possible.
+- The Necklace of the Deep provides pressure resistance, water breathing and increased weight, but prevents use of iron-rank weight-reduction effects.
+- Jason's umbrella creates a stable air bubble and allows free movement underwater, but Colin cannot function in salt water. Shade and Gordon can.
+- Henrietta explains that an adventurer's body becomes increasingly magical as rank increases. Jason's Outworlder body has already made this transition unusually early.
+- The team discusses the idea of being a magical body rather than a conventional biological one.
 
-The chapter notes that Sophie now has a strongly defensive, mobility-based ability set. Unlike a passive tank who withstands repeated attacks, she is an active defender who avoids or intercepts attacks and can be vulnerable to sustained barrages if she cannot reposition.
-
-## Ability interactions and testing
-- Jason tests Immortal Fist by striking Sophie with a weapon. She can intercept physical damage without injury.
-- A special attack can still apply a non-damage affliction even when the damage is negated.
-- When Radiant Fist is active, it can also prevent the non-damage effect of the same attack.
-- Jason's weapon Dread Salvation has a triggered effect that can be negated when the target prevents the relevant affliction effect.
-- Cloud Step's brief intangibility is tested with small projectiles and the ritual-room floor. The user can pass partly into solid material during the effect, then be pushed out when the effect ends.
-- The team identifies possible wall-crossing uses but recognises the danger of being trapped in solid material.
-- Repeated use of Cloud Step during cooldown is possible at extreme mana cost, spreading strain across the body rather than waiting for recovery.
-- Sophie experiences a low-mana headache after extended practice and takes a break.
+## Stone lurker encounter
+- The team reaches a remote village that has posted notices about a stone lurker in a rocky desert area.
+- The monster is tough, strong and good at hiding its aura. The team discovers there are two stone lurkers rather than one.
+- Sophie and Humphrey intercept the monsters while Jason applies afflictions. Neil provides shields, Clive and Belinda coordinate repeated high-cost spells, and summons help hold the line.
+- Sophie uses mobility and active defence to occupy one monster. Humphrey relies on shields and summons to withstand the other.
+- Jason's afflictions are initially resisted, but his resistance-reducing aura and Gordon's Vulnerable effect help them take hold.
+- Jason uses his Punition spell to deal damage based on the afflictions already applied, then finishes the monsters with transcendent execute damage.
+- The team wins but is exhausted. Henrietta says the fight was adequate and warns that future encounters will be harder.
 
 ## Canon mechanics and world observations
-- Cooldowns represent recovery time after using an ability. Repeated use of the same magic can over-stress the body.
-- Some abilities can bypass cooldowns by spending large amounts of mana, spreading the strain across the body.
-- Damage negation and secondary-effect negation are separate; one ability may block the damage while another blocks the status effect.
-- A defensive specialist can be built around active interception and mobility rather than passive durability.
-- An ability's interaction with terrain can create unusual movement options and risks.
-- The chapter does not provide exact intangibility duration, teleport range or full effect formulas.
+- The cloud house can adapt to the local environment and provide multiple buildings.
+- Focused affliction specialists are effective against durable targets but may struggle to apply their effects quickly.
+- Portal abilities can emerge at bronze rank from different essence or personal-space powers.
+- A water-breathing necklace can impose a weight penalty that blocks weight-reduction effects.
+- A stable air bubble can make underwater movement easier but may not support every familiar.
+- Stone lurkers hide their aura in rocky terrain and can use charging attacks.
+- Vulnerable reduces resistance and helps afflictions overcome the target's defences.
+- Punition deals damage based on existing afflictions; the chapter does not provide the complete formula.
 
 ## System-design implications — inference, not canon
-- **Inference:** Combat resolution must process damage and secondary effects separately, with explicit triggers for weapon effects.
-- **Inference:** Cooldowns should model recovery/strain, with an explicit resource-overdraw path if an ability can be forced early.
-- **Inference:** Intangibility and collision should have a deterministic re-materialisation rule to avoid trapping a character inside solid geometry.
-- **Inference:** Defensive roles should distinguish passive mitigation, active interception, evasion, mobility and counterattacks.
-- **Inference:** Ability testing should be incremental, controlled and supervised; a successful test does not establish safety under all conditions.
+- **Inference:** Enemy perception should include aura concealment and environmental camouflage as separate properties.
+- **Inference:** Team tactics should account for rank, role, resource costs and the endurance required to finish a durable target.
+- **Inference:** A body model should support magical physiology without assuming ordinary organs or breathing.
+- **Inference:** Equipment interactions need explicit incompatibility rules, such as increased weight disabling weight-reduction effects.
+- **Inference:** A combat system should reward applying setup effects and exploiting them with finishers, not only direct damage.
 
 ## Open questions
-1. What are the exact duration and range of Cloud Step and Mirage Step?
-2. What is the exact mana cost for using Cloud Step during cooldown?
-3. How does Radiant Fist determine which retaliation effects it suppresses?
-4. What is the full trigger logic for Dread Salvation?
-5. How do all five Mystic abilities progress with use?
+1. What are the exact conditions for the team's bronze-rank portal abilities?
+2. How does Punition calculate damage from afflictions?
+3. What are the full limits of stone lurker aura concealment?
+4. How do the team's tactics change after Henrietta's training?
