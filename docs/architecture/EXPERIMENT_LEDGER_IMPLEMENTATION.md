@@ -72,3 +72,16 @@ The environment field is JSON metadata. Do not store API keys, credentials, priv
 - No automatic policy adoption.
 
 The next milestone is a deterministic benchmark runner that reads registered experiment definitions, executes a small fixed suite, records results and produces a comparison report. Human review remains required before any candidate policy is adopted.
+
+## Deterministic benchmark runner
+
+Module: `project_system.benchmarks`
+
+- `BenchmarkCase` stores a stable case ID, category, prompt and expected answer.
+- `BenchmarkSuite` groups a versioned, non-empty set of unique cases.
+- `run_benchmark` runs a baseline and candidate callable against the same cases and reports accuracy and mean latency.
+- A custom evaluator can replace exact-match comparison.
+- Callable exceptions are captured as failed cases.
+- `record_benchmark_metrics` writes aggregate metrics to a running experiment.
+
+The runner is synchronous and in-process; only trusted callables should be supplied. Baseline and candidate implementations should use isolated state and equivalent resources. The runner does not enforce timeouts, sandbox code, calculate statistical significance or persist raw answer text. Use a separate experiment ID for each independent replicate because metric names are unique within an experiment and split.
