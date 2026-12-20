@@ -1,6 +1,8 @@
 """Property-based tests for high-value PROJECT-SYSTEM invariants."""
 
 import sqlite3
+import tempfile
+from pathlib import Path
 
 from hypothesis import given, settings, strategies as st
 
@@ -68,18 +70,22 @@ def test_source_url_identity_does_not_depend_on_title(title, replacement_title, 
 
 @given(note=st.text(max_size=500))
 @settings(max_examples=30, deadline=None)
-def test_backup_restore_preserves_arbitrary_sqlite_text(tmp_path, note):
-    database = tmp_path / "knowledge.db"
-    archive = tmp_path / "backup.zip"
-    restored = tmp_path / "restored.db"
+def test_backup_restore_preserves_arbitrary_sqlite_text(note):
+    # Hypothesis generates multiple examples per test invocation, so each
+    # example needs its own isolated filesystem rather than pytest tmp_path.
+    with tempfile.TemporaryDirectory() as temporary_directory:
+        tmp_path = Path(temporary_directory)
+        database = tmp_path / "knowledge.db"
+        archive = tmp_path / "backup.zip"
+        restored = tmp_path / "restored.db"
 
-    with sqlite3.connect(database) as db:
-        db.execute("CREATE TABLE notes (note TEXT NOT NULL)")
-        db.execute("INSERT INTO notes VALUES (?)", (note,))
+        with sqlite3.connect(database) as db:
+            db.execute("CREATE TABLE notes (note TEXT NOT NULL)")
+            db.execute("INSERT INTO notes VALUES (?)", (note,))
 
-    create_backup(database, archive)
-    assert verify_backup(archive)["valid"] is True
-    restore_backup(archive, restored)
+        create_backup(database, archive)
+        assert verify_backup(archive)["valid"] is True
+        restore_backup(archive, restored)
 
-    with sqlite3.connect(restored) as db:
-        assert db.execute("SELECT note FROM notes").fetchone()[0] == note
+        with sqlite3.connect(restored) as db:
+            assert db.execute("SELECT note FROM notes").fetchone()[0] == note
