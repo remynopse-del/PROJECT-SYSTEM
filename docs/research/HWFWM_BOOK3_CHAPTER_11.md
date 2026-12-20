@@ -1,4 +1,4 @@
-# He Who Fights with Monsters — Book 3, Chapter 11: It's About How You Use It
+# He Who Fights with Monsters — Book 3, Chapter 11: Full Circle
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 16–17, `text/part0014_split_000.html` and `text/part0014_split_001.html`.  
@@ -6,35 +6,41 @@
 **Review status:** Full logical chapter reviewed; split locators retained.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Jason and Cassandra
-- Jason and Cassandra spend time alone on the Mercer family boat after the expedition.
-- Cassandra explains that her family is considering moving Thadwick away while outsiders demand further examination.
-- She says Thadwick's personality has changed and people are spreading rumours that a magical parasite or other intervention may be responsible.
-- Jason says that danger and trauma can change a person and that he himself is not the same person he was before arriving in this world.
-- Cassandra confirms that the other four affected adventurers have also changed and have left their old teams to form a new one.
+## Jason and Belinda's desert horde lizard strategy
+- Henrietta identifies a large carpet of desert horde lizards. Individually they are not especially dangerous, but they are unusually numerous and resilient.
+- Jason and Belinda volunteer to demonstrate their new teamwork.
+- They use a ritual circle to contain aura leakage while casting from a distance. Their familiars draw the lizards' attention while Jason and Belinda repeatedly apply Castigate and Inexorable Doom.
+- Castigate brands a target with transcendent damage and applies Sin and Mark of Sin. Sin increases necrotic damage and stacks; Mark of Sin prevents aura retraction while Sin remains.
+- Mirror Magic allows Belinda to copy Jason's spells once each time he casts them, doubling the rate at which they apply afflictions.
+- The team uses Force Tether to pull the lizards together. The crystal rod is protected by a force field and explodes if the field is broken.
+- The pair use Shade to coordinate their familiars at a distance. The familiars herd the lizards while Jason and Belinda apply the afflictions.
+- Once the lizards are gathered, Jason uses his leech swarm Colin and Gordon's beams to finish them. His shadow teleport lets him reposition between Shade's bodies.
+- Henrietta praises the result, noting that Belinda's versatility makes her an excellent support and that Jason needs to integrate his abilities with the team rather than fight alone.
 
-## Jason's lessons about belief and social influence
-- Jason explains two observations from his original world:
-  - People instinctively fill gaps in a story using their existing beliefs; a manipulator can guide conclusions by choosing which facts to present.
-  - Once people believe something, they may reject strong contradictory evidence and accept weak supporting evidence.
-- Jason admits that he uses these techniques, but sees them as tools that can be used constructively or destructively.
-- He explains that his social style differs from his older brother Kaito, who is naturally charming and socially adaptive.
-- Jason describes growing up as an ethnic outsider in wealthy social circles, despite being local, and how this shaped his confrontational approach.
-- He says that his relationship with Amy ended when she married Kaito, which contributed to his withdrawal from his old life.
+## The Vane Estate investigation
+- Jason's team visits the abandoned Vane Estate, which has been damaged and vandalised after the blood-cult crimes were exposed.
+- The estate's artificial spring climate has begun to fail, leaving the grounds dry and autumnal.
+- The manor has been burned and partially collapsed. Graffiti condemns the Vane family for murder and blood-drinking.
+- The team finds that the main underground ritual-room entrance is blocked by debris. Henrietta decides not to risk collapsing the remaining structure and instead performs an aura sweep.
+- Jason explains that the estate had been used by the Builder cult and the Vane family. The team does not find a safe way into the ritual room.
+- The visit is also personal for Jason: he recalls the hedge maze where he first arrived in the world and the ritual chamber where he first chose to kill a person.
 
 ## Canon mechanics and world observations
-- The five altered adventurers' loss of tracking and changed behaviour continue to fuel rumours.
-- The chapter does not establish whether Thadwick's personality change is caused by the star seed, trauma, or both.
-- Social beliefs can be shaped by selective evidence, confirmation bias and narrative framing.
-- The chapter is primarily character and social context; it adds no new combat mechanics.
+- Desert horde lizards rely heavily on aura senses and can be distracted by incorporeal familiars.
+- Castigate and Inexorable Doom can be repeatedly applied without cooldown, while Mirror Magic can copy each spell once.
+- Force Tether can gather multiple enemies around a crystal rod; the rod has a protective field and an explosive failure state.
+- A character's familiar can coordinate other familiars through a communication link.
+- An abandoned magical estate can lose its artificially maintained climate when its energy source is depleted.
+- The chapter does not reveal what remains beneath the blocked Vane Estate ritual room.
 
 ## System-design implications — inference, not canon
-- **Inference:** A research agent should track missing information and avoid filling gaps with assumptions that match its current beliefs.
-- **Inference:** Evidence should be evaluated by reliability and independence, not by whether it supports an existing hypothesis.
-- **Inference:** Communication should avoid manipulative omission when the stakes affect another person's consent or safety.
-- **Inference:** A system should preserve personal history and context without treating a person's past as destiny.
+- **Inference:** Large-group combat should allow decoys, aura masking, remote status application, crowd control and coordinated finishing.
+- **Inference:** A world simulation should model infrastructure maintenance and environmental decay when magical resources are no longer supplied.
+- **Inference:** Hazardous ruins require structural assessment and safe-access decisions rather than automatic exploration.
+- **Inference:** Character memories and locations can carry emotional significance that affects later choices.
 
 ## Open questions
-1. How much of the five adventurers' behavioural change is due to star seeds versus trauma?
-2. What evidence will the inquiry obtain from the affected group?
-3. How will Cassandra's family respond if Thadwick's condition is confirmed?
+1. What is the full effect of Force Tether at higher ranks?
+2. Can the Vane Estate ritual room be accessed safely through another entrance?
+3. What happened to the estate's magical climate system?
+4. What are the limits of Shade's remote familiar coordination?
