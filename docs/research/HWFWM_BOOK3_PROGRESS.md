@@ -60,6 +60,10 @@
 | 46 | Anyone Can Be Useful | OPF spine 86–87, `text/part0049_split_000.html`, `text/part0049_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 47 | A Series of Familiar Powers | OPF spine 88–89, `text/part0050_split_000.html`, `text/part0050_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 48 | It’s Not About Killing Monsters | OPF spine 90–91, `text/part0051_split_000.html`, `text/part0051_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 49 | Sin Eater | OPF spine 92–93, `text/part0052_split_000.html`, `text/part0052_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 50 | The Most Dangerous Thing in the Dark | OPF spine 94–95, `text/part0053_split_000.html`, `text/part0053_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 51 | The Boss Comes to Town | OPF spine 96–97, `text/part0054_split_000.html`, `text/part0054_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 52 | It’s Very Complicated and You All Need to Go Away | OPF spine 98–99, `text/part0055_split_000.html`, `text/part0055_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 
 ## Epilogue ledger
 
@@ -79,4 +83,4 @@ During the first Book 3 note pass, a shared extraction helper read from the Book
 
 ## Next reading range
 
-Continue with Chapter 49, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 53, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
