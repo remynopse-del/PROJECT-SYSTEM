@@ -1,0 +1,41 @@
+name: Python type-checker comparison
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main", "research/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-type-checker-comparison-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    name: Compare mypy and Pyright (report-only)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project and comparison tools
+        run: |
+          python -m pip install -e ".[dev]"
+          python -m pip install mypy pyright
+      - name: Record tool versions
+        run: |
+          python -m mypy --version
+          pyright --version
+      - name: Run mypy report-only
+        continue-on-error: true
+        run: python -m mypy src/project_system --ignore-missing-imports --no-error-summary
+      - name: Run Pyright report-only
+        continue-on-error: true
+        run: pyright src/project_system
