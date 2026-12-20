@@ -56,6 +56,10 @@
 | 46 | Mixed Medication | OPF spine 86, `text/part0049_split_001.html` | Full chapter reviewed; note recorded |
 | 47 | Giving People Choices | OPF spine 88, `text/part0050_split_001.html` | Full chapter reviewed; note recorded |
 | 48 | A Well-Informed Man | OPF spine 90, `text/part0051_split_001.html` | Full chapter reviewed; note recorded |
+| 49 | The Danger is Us | OPF spine 92, `text/part0052_split_001.html` | Full chapter reviewed; note recorded |
+| 50 | Surplus to Requirements | OPF spine 94, `text/part0053_split_001.html` | Full chapter reviewed; note recorded |
+| 51 | A Worse Plan | OPF spine 96, `text/part0054_split_001.html` | Full chapter reviewed; note recorded |
+| 52 | No One Has That Coming | OPF spine 98, `text/part0055_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -84,4 +88,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 49, then proceed sequentially. Chapters 1–48 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 53, then proceed sequentially. Chapters 1–52 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
