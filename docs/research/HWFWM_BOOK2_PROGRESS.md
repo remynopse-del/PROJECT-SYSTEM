@@ -32,6 +32,10 @@
 | 22 | Fabulous Prizes | OPF spine 38, `text/part0025_split_001.html` | Full chapter reviewed; note recorded |
 | 23 | Any Team Except Yours | OPF spine 40–41, `text/part0026_split_000.html`, `text/part0026_split_001.html` | Full logical chapter reviewed; note recorded |
 | 24 | More Than One Clown | OPF spine 42–43, `text/part0027_split_000.html`, `text/part0027_split_001.html` | Full logical chapter reviewed; note recorded |
+| 25 | Resurrection | OPF spine 44–45, `text/part0028_split_000.html`, `text/part0028_split_001.html` | Full logical chapter reviewed; note recorded |
+| 26 | Manifestation | OPF spine 46, `text/part0029_split_001.html` | Full chapter reviewed; note recorded |
+| 27 | Potential | OPF spine 48–49, `text/part0030_split_000.html`, `text/part0030_split_001.html` | Full logical chapter reviewed; note recorded |
+| 28 | Weaponising a Barbecue | OPF spine 50, `text/part0031_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -60,4 +64,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 25, then proceed sequentially. Chapters 1–24 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 29, then proceed sequentially. Chapters 1–28 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
