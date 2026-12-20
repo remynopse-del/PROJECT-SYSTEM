@@ -81,6 +81,7 @@
 | 67 | Outmatched | OPF spine 128–129, `text/part0073_split_000.html`, `text/part0073_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 68 | The Power of Friendship | OPF spine 130–131, `text/part0074_split_000.html`, `text/part0074_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 69 | A War of Stolen Moments | OPF spine 132–133, `text/part0072_split_000.html`, `text/part0072_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 69 | A War of Stolen Moments | OPF spine 132–133, `text/part0072_split_000.html`, `text/part0072_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 
 ## Epilogue ledger
 
@@ -120,4 +121,4 @@ During the first Book 3 note pass, a shared extraction helper read from the Book
 
 ## Next reading range
 
-Numbered chapter review complete. Continue with cross-chapter reconciliation, mechanics index and contradiction audit. Do not skip ahead or mark the book complete based on metadata counts.
+Numbered chapter and epilogue review complete. Continue with cross-chapter reconciliation, mechanics index and contradiction audit. Do not skip ahead or mark the book complete based on metadata counts.
