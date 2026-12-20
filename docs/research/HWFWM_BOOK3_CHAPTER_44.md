@@ -3,56 +3,67 @@
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 82–83, `text/part0047_split_000.html` and `text/part0047_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Shade and the five Reaper trials
-- Jason and Sophie meet Shade, a shadow-like entity who identifies himself as the invigilator of the legacy trials.
-- Shade appears to every entrant and explains the trials. There are twelve gate towers and each entrant arrives at a random tower.
-- The five virtues tested are courage, intellect, resolve, capability and wisdom.
-- The first trial is a choice between entering the second trial with wisdom or courage.
-- Choosing wisdom grants a silver-rank uncommon **Medallion of Escape**, which can evacuate the bearer from the City of Fallen Echoes when their aura is projected into it, and an iron-rank legendary **Lesser Miracle Potion**, which fully restores health, mana and stamina. The potion works only on normal- and iron-rank individuals and temporarily prevents additional recovery items from being effective.
-- Choosing courage means entering without those items. The later wisdom test becomes a safe judgement test; failure removes the participant from the trials. Choosing wisdom makes the later courage test dangerous; failure means death.
-- After the city, the remaining trials are located in the heart of the city. Each later trial is explained before the participant chooses whether to continue or safely withdraw.
-- The second trial is the City of Fallen Echoes itself: reach the centre of the city. Its quest reward is a random magic item.
+## The Tartarian Brutes
+- The prison's cells open and release nearly fifty glass cases containing bronze-rank auras and a yellow poison fog.
+- The fog applies **Breath of Tartarus**, a poison affliction. Jason resists it and gains Resistant and Integrity stacks through **Sin Eater**.
+- Sophie's bronze-rank **Cleansing Breeze** periodically cleanses curses, diseases, magical afflictions, poisons and unholy afflictions from allies, while increasing mana and stamina recovery.
+- Jason's **Hegemony** aura increases allies' affliction resistance and reduces enemy resistance; at bronze rank, enemies that attack allies inside the aura receive an unavoidable Sin instance.
+- Jason uses **Feast of Absolution** on Neil to remove the poison, curse and other afflictions. At bronze rank, each cleansed condition applies Penance and Legacy of Sin to the enemy and restores Jason's mana and stamina.
+- The creatures emerging from the cells are broad, heavy, humanoid monsters with long arms, dark scales and stone-like teeth. They are identified as **Tartarian Brutes**.
+- Humphrey and Sophie hold the frontline while Neil supports with shields and healing. Jason attacks with his two shadow arms, which apply Creeping Death and Rigor Mortis.
+- Clive uses Enact Ritual to alter his Spell Lance to resonating-force damage, while keeping his wand's disruptive-force damage to counter the magical spheres.
+- Jason uses Dread Salvation to build Stone Cutter stacks when the brutes resist his afflictions. Gordon attacks with beams, and Shade masks Jason from the constructs' magical senses.
+- Belinda uses cooldown support to reset Humphrey's major attacks. Sophie dismantles brutes with mobility and precise strikes.
+- Neil's Chrysalis Golem is trapped inside a Sphere of Incarceration but emerges in a more advanced four-armed form, then destroys its opponent with vibration attacks.
+- Jason's **Punish** applies Sin and Price of Absolution. **Punition** deals damage for each curse, disease, poison and unholy affliction. **Feast of Absolution** cleanses eighteen conditions from a brute, applying thirty-six Penance instances and eighteen Legacy of Sin instances. **Verdict** then executes the heavily afflicted target.
+- The team clears the brutes, with Jason and Colin handling several enemies in the poison fog while the rest protect the support line.
 
-## History of the Order and the city's threats
-- The astral space began as a training ground for the Order of the Reaper, later used as a refuge after the churches attacked the Order's underground fortress.
-- The Order served as a hidden check on hereditary rulers: it assassinated tyrants and leaders whose rule threatened nations, and it hunted the undead.
-- The Order's work was accepted by many institutions, including the Adventure Society, Magic Society and some churches.
-- Two churches destroyed the Order: the church of the Unliving and the church of Purity, despite their otherwise opposing interests.
-- The churches could not reach the initiates after the astral space was anchored, so they made a bargain with entities of the deep astral called **vorger**.
-- Vorger are intangible, non-physical entities that can violate dimensional boundaries in astral spaces. Their touch warps living flesh.
-- The initiates were transformed into immortal flesh abominations: their souls remain trapped in bodies that cannot die, leaving them in perpetual rage and pain.
-- Shade was once a summoned familiar of the grandmaster who built the training ground. The grandmaster was an Outworlder with a Dark essence, but came from a world without humans. Many functions of the city are based on that grandmaster's abilities.
-- Shade is now bound to the trial grounds until the trials are completed and the legacy is claimed.
+## New ability mechanics
+**Sin Eater (Sin)**
+- Iron effect: increased affliction resistance and gains Resistant each time an affliction is resisted or cleansed.
+- Bronze effect: gains Integrity for each affliction resisted or removed.
 
-## Threat guidance
-- Vorger appear in swarms and are difficult to fight without specialised tools or abilities. Magical weapons have only limited effect.
-- Jason and Sophie have astral affinities that make them more resistant to vorger effects than most participants.
-- Flesh abominations are bronze-rank threats. Their bodies adapt to attacks and defences over time, so prolonged fights become increasingly disadvantageous.
-- Shade recommends avoiding or escaping them; if combat is unavoidable, isolate them and vary attack types to exploit changing weaknesses.
+**Cleansing Breeze (Swift)**
+- Bronze effect: periodically cleanses multiple categories of affliction from allies and improves mana/stamina recovery effects.
+
+**Hegemony (Sin)**
+- Bronze effect: enemies that physically or magically attack allies inside the aura receive an unavoidable Sin instance.
+
+**Feast of Absolution (Sin)**
+- Bronze effect: each condition cleansed from an enemy applies Penance and Legacy of Sin.
+
+**Hand of the Reaper (Dark)**
+- Bronze effect: Jason can conjure a second shadow arm. Special attacks made with the arms inflict Rigor Mortis in addition to Creeping Death.
+
+**Punish (Sin)**
+- Bronze effect: inflicts or refreshes Price of Absolution.
+
+**Punition (Doom)**
+- Bronze effect: inflicts or refreshes Penitence, which causes cleansed afflictions to generate Penance.
+
+**Verdict (Doom)**
+- Bronze effect: base execute damage increases for each Penance instance on the target.
 
 ## Canon mechanics and world observations
-- Trial paths can branch based on an initial virtue choice, changing both reward access and later risk.
-- A withdrawal item can require an aura projection, making aura control a prerequisite for using it.
-- A powerful recovery potion can restore three resources fully but has rank restrictions and a lingering effect that blocks further recovery items.
-- Astral entities can be intangible and affect physical bodies through dimensional interactions.
-- Flesh abominations can adapt to repeated attacks and defences.
-- The Reaper is associated with death, final rest and opposition to undeath.
-- The chapter does not specify the exact numerical effects of vorger touch or the abominations' adaptation.
+- Tartarian Brutes are bronze-rank enemies released from dimensional glass cases.
+- Breath of Tartarus is a poison-cloud affliction that can be resisted and cleansed.
+- Sin Eater, Cleansing Breeze and Hegemony form a layered affliction-resistance and cleansing defence.
+- Affliction cleansing can be converted into offensive holy damage and execute scaling.
+- Hand of the Reaper provides a second shadow arm at bronze rank.
+- Dread Salvation can gain damage-type stacks when a target is immune to the affliction applied by the attack.
+- The chapter does not reveal the total number of brutes or the full contents of the prison's sealed chamber.
 
 ## System-design implications — inference, not canon
-- **Inference:** Branching trials should encode choices, later consequences, failure conditions and withdrawal options explicitly.
-- **Inference:** A system should disclose the material risks of a choice before asking a participant to commit.
-- **Inference:** Healing items need rank restrictions, resource restoration rules and interaction locks with other recovery effects.
-- **Inference:** Enemies that adapt should track attack history and change resistances or vulnerabilities under bounded, testable rules.
-- **Inference:** Intangible entities need a separate interaction model for physical, magical, dimensional and astral damage.
-- **Inference:** A historical world model should preserve institutional alliances and betrayals even when the parties have conflicting ideologies.
+- **Inference:** Status-effect resolution needs a strict order: resistance, application, cleanse, stack generation, secondary effects and execute scaling.
+- **Inference:** A combat system should model aura-wide defensive effects and the way they interact with poison clouds and repeated applications.
+- **Inference:** A multi-arm ability requires explicit targeting, independent attack actions and movement constraints.
+- **Inference:** Boss encounters can be designed around layered status interactions rather than raw hit points alone.
 
 ## Open questions
-1. What are the exact five trial mechanisms and their order?
-2. What are the vorger's limits and how can they be permanently repelled?
-3. How do flesh abominations adapt, and can their souls be released?
-4. What is the grandmaster's full design for the city and its trial architecture?
-5. What are the precise aura-control requirements for the Medallion of Escape?
+1. What are the full abilities and rank progression of Tartarian Brutes?
+2. How many glass cases remain, and what other creatures are stored inside?
+3. What are the exact stack caps and decay rules for Penance, Legacy of Sin and Integrity?
+4. What lies beyond the large doors at the end of the cell block?
