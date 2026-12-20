@@ -68,6 +68,10 @@
 | 58 | Irreconcilable Ideals | OPF spine 110, `text/part0061_split_001.html` | Full chapter reviewed; note recorded |
 | 59 | Meanwhile, Two Weeks Ago in Greenstone… | OPF spine 112, `text/part0062_split_001.html` | Full chapter reviewed; note recorded |
 | 60 | Take the Loot and Go | OPF spine 114, `text/part0063_split_001.html` | Full chapter reviewed; note recorded |
+| 61 | Making an Exit | OPF spine 116, `text/part0064_split_001.html` | Full chapter reviewed; note recorded |
+| 62 | Shallow Earth | OPF spine 118, `text/part0065_split_001.html` | Full chapter reviewed; note recorded |
+| 63 | Relief | OPF spine 120, `text/part0066_split_001.html` | Full chapter reviewed; note recorded |
+| 64 | Glory | OPF spine 122, `text/part0067_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -96,4 +100,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 61, then proceed sequentially. Chapters 1–60 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 65, then proceed sequentially. Chapters 1–64 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
