@@ -76,6 +76,10 @@
 | 66 | The Person I Decided to Be | OPF spine 126, `text/part0069_split_001.html` | Full chapter reviewed; note recorded |
 | 67 | You Have Friends to Help You | OPF spine 128, `text/part0070_split_001.html` | Full chapter reviewed; note recorded |
 | 68 | Blob Body | OPF spine 130, `text/part0071_split_001.html` | Full chapter reviewed; note recorded |
+| 69 | Particular Appetites | OPF spine 132, `text/part0072_split_001.html` | Full chapter reviewed; note recorded |
+| 70 | Domineering, Territorial and Robust | OPF spine 134, `text/part0073_split_001.html` | Full chapter reviewed; note recorded |
+| 71 | More Shady as We Go Along | OPF spine 136, `text/part0074_split_001.html` | Full chapter reviewed; note recorded |
+| 72 | Magnificent Entity | OPF spine 138, `text/part0075_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -104,4 +108,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 69, then proceed sequentially. Chapters 1–68 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 73, then proceed sequentially. Chapters 1–72 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
