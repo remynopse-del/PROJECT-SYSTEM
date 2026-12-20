@@ -52,6 +52,10 @@
 | 42 | It’s A Good One | OPF spine 78, `text/part0045_split_001.html` | Full chapter reviewed; note recorded |
 | 43 | The City of Fallen Echoes | OPF spine 80, `text/part0046_split_001.html` | Full chapter reviewed; note recorded |
 | 44 | Shade | OPF spine 82, `text/part0047_split_001.html` | Full chapter reviewed; note recorded |
+| 45 | Seriously Hardcore | OPF spine 84, `text/part0048_split_001.html` | Full chapter reviewed; note recorded |
+| 46 | Mixed Medication | OPF spine 86, `text/part0049_split_001.html` | Full chapter reviewed; note recorded |
+| 47 | Giving People Choices | OPF spine 88, `text/part0050_split_001.html` | Full chapter reviewed; note recorded |
+| 48 | A Well-Informed Man | OPF spine 90, `text/part0051_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -80,4 +84,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 45, then proceed sequentially. Chapters 1–44 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 49, then proceed sequentially. Chapters 1–48 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
