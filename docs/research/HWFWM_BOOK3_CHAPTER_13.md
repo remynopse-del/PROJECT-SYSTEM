@@ -1,43 +1,38 @@
-# He Who Fights with Monsters — Book 3, Chapter 13: Poison Pill
+# He Who Fights with Monsters — Book 3, Chapter 13: Swat
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 20–21, `text/part0016_split_000.html` and `text/part0016_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Knowledge's offer
-- Gabrielle Pellin, an acolyte of Knowledge, waits for Jason to deliver a gift from her goddess.
-- Jason learns that astral-space incidents have occurred around the world, not only in Greenstone. Clive believes the cult's high-rank agents were allocated to more magically powerful regions.
-- Knowledge's gift contains two transcendent-rank divine awakening stones and a legendary Soul-Purgation Tablet.
-- **Divine Awakening Stone of Inevitability:** would awaken the Doom aura ability **Inevitable Demise**, which treats enemy affliction immunities as complete resistance that can be reduced by ordinary resistance-reduction effects. Jason cannot use it because he already has an aura essence ability.
-- **Soul-Purgation Tablet (aura):** removes an existing aura essence ability. It cannot be forcibly used on another person and has one use. The item description warns that its information comes from an outside source and cannot be verified.
-- **Divine Awakening Stone of Persistence:** awakens the Dark spell **Curse of Isolation**, which periodically applies stacking **Dark Descent**. Each instance reduces perception distance, perception-ability effectiveness and resistance to afflictions. Jason meets the requirements for this stone.
-- Jason refuses the gifts because he believes Knowledge chose a moment when he was emotionally vulnerable after Cassandra's breakup and Farrah's death.
-
-## Knowledge appears
-- Knowledge appears in person and explains that she wants Jason to join her church in faith and trust.
-- She offers to reveal the identities, locations and plans of Farrah's killers in exchange for worship and loyalty.
-- Jason objects that this is a demand for allegiance in return for information he could use to save lives. Knowledge says she does not want to control his actions but wants him to trust her.
-- Jason argues that a god with near-total knowledge may still misunderstand the choices and motives of short-lived mortals.
-- Knowledge says she will give him time to reconsider and leaves without forcing the decision.
-- Emir observes the encounter and warns that Knowledge may reveal the offer to Rufus, who is desperate for vengeance and could pressure Jason to accept.
+## The Oasis Tyrant manifestation
+- A huge rainbow manifestation forms above the lake at North East Quarry Village Four. Jason estimates that it will produce a silver-rank monster.
+- The villagers begin evacuating, but the village cannot be emptied before the monster appears. Jason realises that someone must delay it, even though he cannot defeat a silver-rank monster alone.
+- The manifestation produces the **Oasis Tyrant**, a silver-rank water-and-earth elemental shaped like an armoured woman with a massive whip of water and razor-sharp stones.
+- The system creates an **Evacuation** quest: delay the Oasis Tyrant until the villagers escape or help arrives. The reward is an Amulet of the Dark Guardian.
+- Jason orders Shade to provide multiple shadow destinations and uses Gordon as a distraction. He attacks the elemental's whip only to maintain its attention, then teleports and runs through the village to draw it away from the evacuation route.
+- The elemental destroys buildings and trees while pursuing Jason. It can move slowly but its whip strikes rapidly and can pass through or smash obstacles.
+- Jason loses one of Shade's bodies and then Gordon when the silver-rank elemental tears through their vessels. The remaining Shade bodies are also destroyed.
+- Jason uses a Lesser Miracle Potion to restore health, mana and stamina, but its lingering effect prevents other recovery items from working.
+- The potion lets Jason continue evading the monster, but he is eventually struck and knocked unconscious as the team arrives.
 
 ## Canon mechanics and world observations
-- A divine awakening stone can grant a specific ability rather than a random ability from a general pool.
-- A person can only have one aura essence ability; the Soul-Purgation Tablet can remove an existing aura ability to permit a replacement.
-- The tablet explicitly cannot be used coercively on another person.
-- A god can choose to reveal information to followers but withhold it from others.
-- The chapter does not establish whether the tablet's full description is independently verified or whether its effect has been tested.
+- A large manifestation can produce a single high-rank elemental rather than a swarm.
+- The Oasis Tyrant's whip is part of its body, but it can be manipulated like a separate weapon.
+- A silver-rank monster can destroy an iron-rank familiar even when the familiar is incorporeal.
+- A Lesser Miracle Potion fully restores health, mana and stamina but blocks further recovery items for an extended period.
+- Jason's shadow movement and familiars let him distract a much stronger enemy, but the strategy is a delaying action rather than a viable kill plan.
+- The chapter does not give the exact duration of the potion's recovery lock or the full limits of the Oasis Tyrant.
 
 ## System-design implications — inference, not canon
-- **Inference:** Capability replacement should require informed consent, irreversible-action warnings and a clear record of what is lost.
-- **Inference:** A powerful information provider may have incentives that differ from the recipient's; provenance and conditions of disclosure matter.
-- **Inference:** An agent should not exploit a person's grief or distress to obtain loyalty or consent.
-- **Inference:** A refusal should be respected, and an information relationship should not be framed as unconditional obedience.
+- **Inference:** Encounter planning should distinguish defeat objectives from delay, evacuation and containment objectives.
+- **Inference:** A combat system needs rank-based interaction rules for familiars and summons; incorporeality does not imply immunity to overwhelming force.
+- **Inference:** Recovery items need explicit lingering effects and interaction locks.
+- **Inference:** Civilian evacuation should be a first-class objective, with time, route safety and environmental destruction modelled.
 
 ## Open questions
-1. Is the Soul-Purgation Tablet's description accurate, and can its effect be reversed?
-2. Why does Knowledge want Jason specifically?
-3. What is the full effect of Inevitable Demise and Curse of Isolation at higher ranks?
-4. What other astral-space incidents are occurring around the world?
+1. How much damage can the Oasis Tyrant's whip inflict at different ranks?
+2. What is the exact duration of the Lesser Miracle Potion's recovery lock?
+3. How does the Amulet of the Dark Guardian reward work?
+4. How much of the village can be rebuilt after the attack?
