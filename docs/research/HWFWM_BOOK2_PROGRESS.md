@@ -48,6 +48,10 @@
 | 38 | Wake | OPF spine 70, `text/part0041_split_001.html` | Full chapter reviewed; note recorded |
 | 39 | I Can’t Trust Any of It | OPF spine 72, `text/part0042_split_001.html` | Full chapter reviewed; note recorded |
 | 40 | Legacy | OPF spine 74, `text/part0043_split_001.html` | Full chapter reviewed; note recorded |
+| 41 | A Rash Decision | OPF spine 76, `text/part0044_split_001.html` | Full chapter reviewed; note recorded |
+| 42 | It’s A Good One | OPF spine 78, `text/part0045_split_001.html` | Full chapter reviewed; note recorded |
+| 43 | The City of Fallen Echoes | OPF spine 80, `text/part0046_split_001.html` | Full chapter reviewed; note recorded |
+| 44 | Shade | OPF spine 82, `text/part0047_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -76,4 +80,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 41, then proceed sequentially. Chapters 1–40 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 45, then proceed sequentially. Chapters 1–44 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
