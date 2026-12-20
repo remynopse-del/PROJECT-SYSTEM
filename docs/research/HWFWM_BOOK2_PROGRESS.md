@@ -44,6 +44,46 @@
 | 34 | I Don’t Like This Plan | OPF spine 62, `text/part0037_split_001.html` | Full chapter reviewed; note recorded |
 | 35 | Impossible to Subdue | OPF spine 64, `text/part0038_split_001.html` | Full chapter reviewed; note recorded |
 | 36 | The Price We Pay Doesn’t Matter | OPF spine 66, `text/part0039_split_001.html` | Full chapter reviewed; note recorded |
+| 37 | Make the Most of It | OPF spine 68, `text/part0040_split_001.html` | Full chapter reviewed; note recorded |
+| 38 | Wake | OPF spine 70, `text/part0041_split_001.html` | Full chapter reviewed; note recorded |
+| 39 | I Can’t Trust Any of It | OPF spine 72, `text/part0042_split_001.html` | Full chapter reviewed; note recorded |
+| 40 | Legacy | OPF spine 74, `text/part0043_split_001.html` | Full chapter reviewed; note recorded |
+| 41 | A Rash Decision | OPF spine 76, `text/part0044_split_001.html` | Full chapter reviewed; note recorded |
+| 42 | It’s A Good One | OPF spine 78, `text/part0045_split_001.html` | Full chapter reviewed; note recorded |
+| 43 | The City of Fallen Echoes | OPF spine 80, `text/part0046_split_001.html` | Full chapter reviewed; note recorded |
+| 44 | Shade | OPF spine 82, `text/part0047_split_001.html` | Full chapter reviewed; note recorded |
+| 45 | Seriously Hardcore | OPF spine 84, `text/part0048_split_001.html` | Full chapter reviewed; note recorded |
+| 46 | Mixed Medication | OPF spine 86, `text/part0049_split_001.html` | Full chapter reviewed; note recorded |
+| 47 | Giving People Choices | OPF spine 88, `text/part0050_split_001.html` | Full chapter reviewed; note recorded |
+| 48 | A Well-Informed Man | OPF spine 90, `text/part0051_split_001.html` | Full chapter reviewed; note recorded |
+| 49 | The Danger is Us | OPF spine 92, `text/part0052_split_001.html` | Full chapter reviewed; note recorded |
+| 50 | Surplus to Requirements | OPF spine 94, `text/part0053_split_001.html` | Full chapter reviewed; note recorded |
+| 51 | A Worse Plan | OPF spine 96, `text/part0054_split_001.html` | Full chapter reviewed; note recorded |
+| 52 | No One Has That Coming | OPF spine 98, `text/part0055_split_001.html` | Full chapter reviewed; note recorded |
+| 53 | Part of Being a Team | OPF spine 100, `text/part0056_split_001.html` | Full chapter reviewed; note recorded |
+| 54 | Making a Spectacle of Himself | OPF spine 102, `text/part0057_split_001.html` | Full chapter reviewed; note recorded |
+| 55 | Team Change | OPF spine 104, `text/part0058_split_001.html` | Full chapter reviewed; note recorded |
+| 56 | Company Worth Keeping | OPF spine 106, `text/part0059_split_001.html` | Full chapter reviewed; note recorded |
+| 57 | He Who Fights With Monsters | OPF spine 108, `text/part0060_split_001.html` | Full chapter reviewed; note recorded |
+| 58 | Irreconcilable Ideals | OPF spine 110, `text/part0061_split_001.html` | Full chapter reviewed; note recorded |
+| 59 | Meanwhile, Two Weeks Ago in Greenstone… | OPF spine 112, `text/part0062_split_001.html` | Full chapter reviewed; note recorded |
+| 60 | Take the Loot and Go | OPF spine 114, `text/part0063_split_001.html` | Full chapter reviewed; note recorded |
+| 61 | Making an Exit | OPF spine 116, `text/part0064_split_001.html` | Full chapter reviewed; note recorded |
+| 62 | Shallow Earth | OPF spine 118, `text/part0065_split_001.html` | Full chapter reviewed; note recorded |
+| 63 | Relief | OPF spine 120, `text/part0066_split_001.html` | Full chapter reviewed; note recorded |
+| 64 | Glory | OPF spine 122, `text/part0067_split_001.html` | Full chapter reviewed; note recorded |
+| 65 | Display of Gratitude | OPF spine 124, `text/part0068_split_001.html` | Full chapter reviewed; note recorded |
+| 66 | The Person I Decided to Be | OPF spine 126, `text/part0069_split_001.html` | Full chapter reviewed; note recorded |
+| 67 | You Have Friends to Help You | OPF spine 128, `text/part0070_split_001.html` | Full chapter reviewed; note recorded |
+| 68 | Blob Body | OPF spine 130, `text/part0071_split_001.html` | Full chapter reviewed; note recorded |
+| 69 | Particular Appetites | OPF spine 132, `text/part0072_split_001.html` | Full chapter reviewed; note recorded |
+| 70 | Domineering, Territorial and Robust | OPF spine 134, `text/part0073_split_001.html` | Full chapter reviewed; note recorded |
+| 71 | More Shady as We Go Along | OPF spine 136, `text/part0074_split_001.html` | Full chapter reviewed; note recorded |
+| 72 | Magnificent Entity | OPF spine 138, `text/part0075_split_001.html` | Full chapter reviewed; note recorded |
+| 73 | I Try to Find the Truth, But That’s Your Hiding Place | OPF spine 140, `text/part0076_split_001.html` | Full chapter reviewed; note recorded |
+| 74 | The Last Reward | OPF spine 142, `text/part0077_split_001.html` | Full chapter reviewed; note recorded |
+| 75 | Impossible Wasn’t Enough | OPF spine 144, `text/part0078_split_001.html` | Full chapter reviewed; note recorded |
+| 76 | Eclipse | OPF spine 146, `text/part0079_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -72,4 +112,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 37, then proceed sequentially. Chapters 1–36 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Chapter reading is complete through Chapter 76. Next: reconcile all chapter mechanics, timeline, factions, contradictions and evidence locators; Book 2 is not yet canon-reconciled. Do not skip ahead or mark the book complete based on metadata counts.
