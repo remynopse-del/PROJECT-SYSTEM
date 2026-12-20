@@ -1,0 +1,34 @@
+# He Who Fights with Monsters — Book 3 Research Progress
+
+**Source:** Gmail EPUB attachment in message `1a28efcec391aedf`, part `1`.  
+**Source SHA-256:** `51559cfb789790ce80f3344329e3fa3bf474bd14e618c136a12e84489d8c125b`.  
+**EPUB ZIP integrity:** Passed.  
+**EPUB entries:** 170.  
+**EPUB spine entries:** 152.  
+**Structural count:** 69 numbered chapters plus 8 epilogue chapters; front matter and end matter are additional spine entries.  
+**Review rule:** Proceed sequentially. Preserve split XHTML fragments as one logical chapter. Do not mark the book complete until all chapters, epilogues, end matter and cross-chapter mechanics are reviewed.
+
+## Chapter ledger
+
+| Chapter | Title | Source locator | Status |
+|---:|---|---|---|
+| 1 | A Question You Don’t Yet Know to Ask | OPF spine 5, `text/part0004.html` | Full chapter reviewed; note recorded |
+| 2 | Nothing Can Hurt You Like Hope | OPF spine 6, `text/part0005.html` | Full chapter reviewed; note recorded |
+| 3 | See You in Court | OPF spine 7, `text/part0006.html` | Full chapter reviewed; note recorded |
+| 4 | Six-Month Lease | OPF spine 8, `text/part0007.html` | Full chapter reviewed; note recorded |
+
+## Epilogue ledger
+
+Eight epilogue chapters are present after the numbered chapters. They have not yet been reviewed.
+
+## Structural observations
+
+- Front matter includes title, copyright, contents and series-list pages.
+- Chapters 1–13 use one XHTML file each; later chapters may be split across multiple spine entries.
+- The EPUB has 69 numbered chapter headings and eight separately labelled epilogue chapters.
+- End matter includes a thank-you/reader note and author biography.
+- The structural count is based on EPUB spine headings and must be reconciled against the table of contents during the final audit.
+
+## Next reading range
+
+Continue with Chapter 5, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
