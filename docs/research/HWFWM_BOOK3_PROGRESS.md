@@ -72,6 +72,10 @@
 | 58 | The True Danger | OPF spine 110–111, `text/part0061_split_000.html`, `text/part0061_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 59 | Forsaken Place | OPF spine 112–113, `text/part0062_split_000.html`, `text/part0062_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 60 | Being What he Needs to Be | OPF spine 114–115, `text/part0063_split_000.html`, `text/part0063_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 61 | A Significantly More Dangerous Entity | OPF spine 116–117, `text/part0064_split_000.html`, `text/part0064_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 62 | Losing the Battle to Win the War | OPF spine 118–119, `text/part0065_split_000.html`, `text/part0065_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 63 | War of Adaptation | OPF spine 120–121, `text/part0066_split_000.html`, `text/part0066_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 64 | The Hero of This Story | OPF spine 122–123, `text/part0067_split_000.html`, `text/part0067_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 
 ## Epilogue ledger
 
@@ -91,4 +95,4 @@ During the first Book 3 note pass, a shared extraction helper read from the Book
 
 ## Next reading range
 
-Continue with Chapter 61, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 65, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
