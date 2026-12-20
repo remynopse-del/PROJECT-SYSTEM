@@ -68,6 +68,10 @@
 | 54 | A Valiant Death | OPF spine 102–103, `text/part0057_split_000.html`, `text/part0057_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 55 | Ambitions | OPF spine 104–105, `text/part0058_split_000.html`, `text/part0058_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 56 | Faith and Glory | OPF spine 106–107, `text/part0059_split_000.html`, `text/part0059_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 57 | Thadwick | OPF spine 108–109, `text/part0060_split_000.html`, `text/part0060_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 58 | The True Danger | OPF spine 110–111, `text/part0061_split_000.html`, `text/part0061_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 59 | Forsaken Place | OPF spine 112–113, `text/part0062_split_000.html`, `text/part0062_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 60 | Being What he Needs to Be | OPF spine 114–115, `text/part0063_split_000.html`, `text/part0063_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 
 ## Epilogue ledger
 
@@ -87,4 +91,4 @@ During the first Book 3 note pass, a shared extraction helper read from the Book
 
 ## Next reading range
 
-Continue with Chapter 57, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 61, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
