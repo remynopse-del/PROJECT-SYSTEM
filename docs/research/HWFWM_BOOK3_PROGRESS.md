@@ -40,6 +40,10 @@
 | 26 | Manifestation | OPF spine 46–47, `text/part0029_split_000.html`, `text/part0029_split_001.html` | Full logical chapter reviewed; note recorded |
 | 27 | My Name is Jason Asano | OPF spine 48–49, `text/part0030_split_000.html`, `text/part0030_split_001.html` | Full logical chapter reviewed; note recorded |
 | 28 | Weaponising a Barbecue | OPF spine 50–51, `text/part0031_split_000.html`, `text/part0031_split_001.html` | Full logical chapter reviewed; note recorded |
+| 29 | Inherently Corrupting | OPF spine 52–53, `text/part0032_split_000.html`, `text/part0032_split_001.html` | Full logical chapter reviewed; note recorded |
+| 30 | The Second-Best Iron Ranker | OPF spine 54–55, `text/part0033_split_000.html`, `text/part0033_split_001.html` | Full logical chapter reviewed; note recorded |
+| 31 | Arrival | OPF spine 56–57, `text/part0034_split_000.html`, `text/part0034_split_001.html` | Full logical chapter reviewed; note recorded |
+| 32 | Full Jason | OPF spine 58–59, `text/part0035_split_000.html`, `text/part0035_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Epilogue ledger
 
@@ -55,4 +59,4 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 
 ## Next reading range
 
-Continue with Chapter 29, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 33, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
