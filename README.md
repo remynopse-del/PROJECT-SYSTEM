@@ -20,11 +20,21 @@ An evidence-aware research and knowledge engine exploring LitRPG Systems, artifi
 ## Research divisions
 
 1. LitRPG and fictional Systems.
-2. Artificial intelligence and scientific research.
-3. Computing hardware and infrastructure.
-4. Supernatural, extraterrestrial, and unexplained claims.
-5. History, ancient civilizations, mythology, magic, and esoteric traditions.
-6. Python, computer science, software engineering, testing, security, and developer tooling.
+2. AI, machine learning, continual learning and agent architectures.
+3. Cognitive science, neuroscience and consciousness research.
+4. Computing hardware, infrastructure and systems engineering.
+5. Mathematics, information theory, physics and computation.
+6. Biology, evolution, ecology and complex adaptive systems.
+7. Philosophy of mind, identity, agency and ethics.
+8. Religion, theology and comparative spiritual traditions.
+9. Mythology, folklore and cultural history.
+10. History, archaeology and ancient technologies.
+11. Alchemy, historical magic and the history of experimental practice.
+12. Ritual, altered states and cognitive anthropology.
+13. Paranormal, supernatural and unexplained claims.
+14. Python, computer science, software engineering, testing, security and developer tooling.
+
+The [Intelligence Discovery Research Programme](docs/research/INTELLIGENCE_DISCOVERY_RESEARCH_PROGRAMME.md) defines the research method and evidence classes. The [Continual Learning Experimental Lab](docs/architecture/CONTINUAL_LEARNING_EXPERIMENTAL_LAB.md), [Consciousness and Identity Research Matrix](docs/research/CONSCIOUSNESS_AND_IDENTITY_RESEARCH_MATRIX.md), [Extraordinary Claims Protocol](docs/research/EXTRAORDINARY_CLAIMS_AND_HISTORICAL_PRACTICES_PROTOCOL.md), and [Safe Self-Improvement Policy](docs/architecture/SAFE_SELF_IMPROVEMENT_AND_CAPABILITY_EXPANSION.md) define how findings are evaluated and translated into upgrades.
 
 ## Initial prototype
 
