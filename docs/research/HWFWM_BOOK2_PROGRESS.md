@@ -36,6 +36,10 @@
 | 26 | Manifestation | OPF spine 46, `text/part0029_split_001.html` | Full chapter reviewed; note recorded |
 | 27 | Potential | OPF spine 48–49, `text/part0030_split_000.html`, `text/part0030_split_001.html` | Full logical chapter reviewed; note recorded |
 | 28 | Weaponising a Barbecue | OPF spine 50, `text/part0031_split_001.html` | Full chapter reviewed; note recorded |
+| 29 | This Town Ain’t Big Enough | OPF spine 52, `text/part0032_split_001.html` | Full chapter reviewed; note recorded |
+| 30 | The Second-Best Iron Ranker | OPF spine 54, `text/part0033_split_001.html` | Full chapter reviewed; note recorded |
+| 31 | Arrival | OPF spine 56, `text/part0034_split_001.html` | Full chapter reviewed; note recorded |
+| 32 | Full Jason | OPF spine 58, `text/part0035_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -64,4 +68,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 29, then proceed sequentially. Chapters 1–28 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 33, then proceed sequentially. Chapters 1–32 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
