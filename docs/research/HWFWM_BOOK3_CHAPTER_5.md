@@ -1,51 +1,49 @@
-# He Who Fights with Monsters — Book 3, Chapter 5: The Perks of Being an Essence User
+# He Who Fights with Monsters — Book 3, Chapter 5: Departures
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine position 9, `text/part0008.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full chapter reviewed.  
+**Review status:** Full chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Essence-selection panel
-- Jason assembles Emir, Clive and Rufus Remore to advise Sophie and Belinda on essence selection.
-- Rufus recounts Jason's first encounter with the group: Jason had an opportunity to escape captivity but instead returned to rescue three strangers in a blood-cult sacrifice chamber.
-- Jason disputes Rufus's altruistic framing, arguing that he also needed their help to survive. Rufus maintains that Jason chose to help people despite the risk.
-- Jason reiterates that Sophie and Belinda can still reject the offer and leave through a portal. Their indenture is not a tool he intends to use against them.
-- Jason presents catalogues of available essences and awakening stones, with prices and budget constraints.
+## The Mirror King visits
+- Danielle Geller shows the Mirror King the recording of Jason's team defeating Valdis's team. The king recognises that Jason exploited Valdis's social position and protective instincts.
+- Valdis and his team are preparing to leave Greenstone after a farewell party aboard Jason's cloud houseboat. Valdis is suffering from a severe hangover after drinking bronze-rank liquor.
+- The Mirror King arrives without Jason detecting him, demonstrating extraordinary aura concealment and control.
+- The king's protocol officer, Hastor, insists that Jason kneel. Jason refuses, explaining that the Mirror King is not his king and that forced kneeling is not genuine respect.
+- The Mirror King appreciates Jason's provocative style and compares him to Danielle when she was younger.
+- Valdis vomits over the side of the boat. The king uses the moment to tease his son and then departs through Hastor's portal.
+- Hastor thanks Jason for treating Valdis as a friend rather than as a prince. Sigrid also says she looks forward to meeting Jason's team again.
 
-## Simple versus skill-based abilities
-- Clive, Emir and Rufus explain that abilities vary in execution complexity.
-- **Simple abilities** are broadly useful and remain effective even with an inexperienced user.
-- **Skill-based abilities** can be exceptionally powerful when used with precise timing, anticipation, judgement and technique, but can be ineffective when used poorly.
-- A team should not consist entirely of specialists. Reliable simple abilities provide a foundation, while a smaller number of high-skill abilities can change a fight.
-- Each essence set is described as containing twenty abilities, five associated with each of four essences. Characters do not choose the exact abilities they awaken; randomness is inherent, though access to experts may sometimes influence selection with mixed results.
-- The advisers suggest that a person's natural inclinations may be reflected in their ability set, but they explicitly treat this as an observed theory rather than a proven rule.
-
-## Sophie's proposed essence combination
-- Sophie already has the Swift essence and one awakened ability.
-- The panel recommends adding Balance and Wind, producing the Mystic confluence.
-- Balance offers high-skill abilities involving timing and judgement. Wind is expected to add movement and elemental control, potentially including flight at higher rank.
-- Mystic is a common confluence that can provide utility abilities not easily found elsewhere.
-- The advisers recommend an Awakening Stone of the Eyes for perception, two Awakening Stones of the Hand for unarmed combat and two Awakening Stones of the Foot for movement or unarmed abilities.
-- Sophie and Belinda accept the combination and the associated loan/indenture arrangement.
+## Preparing for the road contract
+- Jason returns the cloud house to its flask and pours a large keg of crystal wash into it. The flask's dimensional storage accepts far more liquid than its apparent volume.
+- Gary and Rufus make separate plans: Gary returns to Emir at Sky Scar Lake, while Rufus resumes work on the Remore Academy annex.
+- Henrietta Geller is appointed as the bronze-rank supervisor for Jason's road contract. She is a minion specialist with three summoned familiars and a bonded phoenix.
+- The team uses different transport methods:
+  - Humphrey rides Stash in a pink heidel form.
+  - Jason, Sophie and Belinda ride Shade's three horse forms.
+  - Clive uses a floating disc that can operate in low-magic areas.
+  - Neil rides in a small floating trolley pulled by Clive.
+  - Henrietta rides a compact paper-like two-headed construct mount.
+- Henrietta criticises the team's previous use of familiars and summons as a static wall. She intends to train them in more sophisticated deployment and coordination.
 
 ## Canon mechanics and world observations
-- An essence combination has a confluence essence, and the confluence affects the available ability pool.
-- Essence abilities are not selected directly by the user; awakening outcomes are partly random.
-- The user’s skill and inclinations influence how useful a power set becomes, but do not guarantee particular abilities.
-- Some awakening stones are associated with body regions or ability categories, but the precise outcome remains uncertain.
-- A full essence user is described as having four essences and twenty abilities.
-- The chapter does not provide exact probability distributions for ability awakening or a proven personality-to-ability formula.
+- A high-rank aura can be so subtle that even an aura-aware character has difficulty identifying its boundary.
+- A portal user generally needs to have visited the destination before opening a portal there.
+- A cloud flask can accept a large quantity of a resource without changing its apparent physical volume.
+- Summoned familiars can be subsumed into a summoner, while bonded familiars can be sensed continuously even when not subsumed.
+- Shade can split into multiple bodies and transform those bodies into mounts through Jason's Dark Rider racial gift.
+- Transport tools have different environmental limits; some floating discs require a higher-magic environment, while others can operate in low-magic areas.
+- The chapter does not establish the full portal range or all familiar-bond variants.
 
 ## System-design implications — inference, not canon
-- **Inference:** Build recommendations should show ability pools, confluence outcomes, execution complexity, role fit and uncertainty.
-- **Inference:** A progression system should distinguish the power of an ability from the skill required to use it.
-- **Inference:** Team composition should balance reliable general-purpose abilities with specialised high-skill capabilities.
-- **Inference:** Users should be told when a progression outcome is random and should not be promised a specific ability.
-- **Inference:** Essence choice is a high-impact decision and should include costs, risks, constraints and future flexibility.
+- **Inference:** Familiar AI should distinguish bonded and summoned relationships, body count, subsumption, communication and persistent awareness.
+- **Inference:** Vehicle and mount systems should account for environment, resource density, carrying capacity and user compatibility.
+- **Inference:** A team-training system should evaluate familiar deployment and coordination, not simply whether a summon is present.
+- **Inference:** Social protocol should not be confused with consent; respect cannot be inferred from compelled gestures.
 
 ## Open questions
-1. Are twenty abilities and five per essence universal across all essence users?
-2. How do awakening stones influence the random ability pool?
-3. Can personality or inclination be measured reliably enough to improve recommendations?
-4. What are the full rules for essence replacement, confluence and rank progression?
+1. What are the Mirror King's aura and concealment capabilities?
+2. What are the full limits of Shade's mount transformation?
+3. How much crystal wash can the cloud flask store?
+4. What training methods will Henrietta use to improve familiar coordination?
