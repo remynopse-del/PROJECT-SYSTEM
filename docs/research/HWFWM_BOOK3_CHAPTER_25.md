@@ -3,49 +3,38 @@
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 44–45, `text/part0028_split_000.html` and `text/part0028_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Clockwork cores and the Builder's world
-- Russell Clouns shows Jason a clockwork core recovered from one of the construct creatures.
-- Jason's identification ability confirms it is an iron-rank rare crafting material that greatly simplifies the creation of construct creatures.
-- Russell explains that clockwork cores are produced by **Clockwork Kings**, powerful gold-rank entities native to the world the Builder is creating.
-- The construct army encountered in the expedition was made from simple materials arranged around these cores. More elaborate constructs may be built by Clockwork Kings themselves.
-- Clockwork Kings are intelligent and may occupy leadership positions in the Builder's world.
-- Clive explains that the Builder cannot easily transport beings directly into physical worlds. Crossing between realities is generally associated with diamond-rank capabilities, and the Builder's actions are constrained by the World-Phoenix's interest in preserving dimensional integrity.
-- The group concludes that the Builder's world contains both artificial and living entities, and the distinction is not always clear.
-
-## Death, souls and Outworlders
-- Clive explains that after death the soul remains with the body for a limited grace period, usually minutes but potentially shorter or longer depending on the cause.
-- A sufficiently powerful healer can repair the body during this period and reverse death.
-- Once the soul leaves the body, it becomes an untethered astral object and drifts into the astral.
-- An Outworlder is a soul that re-enters a physical reality and manifests a new body from raw magic.
-- Clive says the other great astral beings do not simply retrieve and reinsert souls because that would cross the Reaper, which insists on the finality of death.
-- The Builder similarly avoids directly destroying worlds because that would cross the World-Phoenix.
-
-## Research and team development
-- Russell and Gary agree to share construct-component findings with the Adventure Society and provide supply information to Rufus.
-- Emir asks Jason to return for Farrah's informal wake.
-- Jason removes Emir, Gary and Russell from his party interface after the meeting, demonstrating that party membership can be used for temporary information sharing and then revoked.
+## Resummoning Jason's familiars
+- Following Cole Silva's arrest, the Silva organisation descends into a violent leadership struggle. Killian Laurent's trail is found too late; he has left the city with a ship carrying a large portion of Silva's stolen holdings.
+- Jason feels ready to resummon his familiars. Gordon and Shade return as the same astral spirits, though Shade says he made enquiries in the Reaper's realm and is more confident about reopening the Order's astral space.
+- Resummoning Colin is harder because his new bronze-rank vessel requires a bronze-rank ritual.
+- Clive suggests that Jason use a bronze-rank spirit coin to briefly reach the power level required to activate a bronze-rank skill book. Jason does so under supervision from Clive and Neil.
+- The skill book's magic enters Jason's mind and triggers a traumatic flashback to the star-seed torture. Jason collapses and screams. Clive prevents Neil from interfering with the ritual magic because doing so could cause further harm.
+- Jason delays the resummoning while continuing therapy and training with Arabelle. His returning familiars provide comfort and a sense of continuity.
+- The team later gathers in a Magic Society ritual room. Jason uses bronze-rank blood quintessence and his own blood to begin Colin's ritual.
+- The ritual consumes the old leech swarm and drains Jason's health, mana and stamina. A new humanoid form emerges from the leeches, wrapped in dried blood-soaked cloth.
+- Colin's new bronze-rank vessel is a **Sanguine Horror**: a leech swarm with a hive mind, capable of biting, bleeding, draining, entangling with cloth strips and inflicting leech toxin and necrotoxin.
+- When subsumed into Jason, Colin accelerates healing and stamina recovery. The recovery rate increases with the amount of biomass absorbed and with Jason's level of injury.
+- Jason can now summon or subsume Colin directly through his skin without cutting himself.
 
 ## Canon mechanics and world observations
-- A clockwork core simplifies construct manufacture and is produced by a Clockwork King.
-- Clockwork Kings are gold-rank intelligent entities from the Builder's world.
-- The Reaper and World-Phoenix act as constraints on other great astral beings.
-- A soul's post-death grace period depends on circumstances; a sufficiently powerful healer may reverse death before the soul departs.
-- An Outworlder body is formed from raw magic when a soul re-enters a physical reality.
-- The chapter does not provide exact grace-period values or the full travel rules between realities.
+- A familiar's body can be resummoned while the astral spirit inhabiting it may differ; the original spirit can choose whether to return.
+- Bronze-rank familiars require bronze-rank summoning rituals.
+- A spirit coin can temporarily provide enough power to activate a higher-rank skill book, but the effect is brief and strains the user.
+- Skill-book magic can trigger trauma if it enters a mental context associated with a prior invasive experience.
+- Colin's new form has a hive mind and a biomass-based recovery mechanism.
+- The chapter does not provide exact ritual costs or the full progression path of the Sanguine Horror.
 
 ## System-design implications — inference, not canon
-- **Inference:** Construct manufacture should distinguish core, body materials, control logic and creator intelligence.
-- **Inference:** An entity taxonomy should allow artificial, biological and hybrid beings without forcing a simplistic living/non-living classification.
-- **Inference:** Death and recovery need separate states for bodily failure, soul tether, grace period, healing and irreversible departure.
-- **Inference:** A party system should support scoped temporary membership, explicit consent and revocation.
-- **Inference:** Cross-world travel and resurrection claims should be represented as fictional cosmology, not evidence of real soul transfer.
+- **Inference:** Familiar resummoning should preserve a distinction between the vessel template and the returning familiar's identity.
+- **Inference:** Temporary power boosts should be time-limited, resource-intensive and supervised when they enable higher-rank operations.
+- **Inference:** Knowledge ingestion can trigger distress when the material resembles a prior traumatic event; learning systems need interruption and recovery protocols.
+- **Inference:** Biomass-based healing should track stored mass, injury severity and recovery rate as separate variables.
 
 ## Open questions
-1. What are the exact capabilities and production requirements of Clockwork Kings?
-2. How do Clockwork Kings travel between worlds?
-3. What determines the soul's grace period after death?
-4. What are the Reaper's and World-Phoenix's precise limits?
-5. Can the Builder's world be reached without a diamond-rank traveller?
+1. What are the full limits of the Sanguine Horror's bronze-rank form?
+2. How much biomass can Colin store and use?
+3. Can skill-book activation be made safer for a traumatised user?
+4. What did Shade learn about reopening the Order's astral space?
