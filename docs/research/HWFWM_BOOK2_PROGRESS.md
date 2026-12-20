@@ -24,6 +24,10 @@
 | 14 | Let’s Just Fight Monsters | OPF spine 22–23, `text/part0017_split_000.html`, `text/part0017_split_001.html` | Full logical chapter reviewed; note recorded |
 | 15 | Damage You Shouldn’t Walk Away From | OPF spine 24–25, `text/part0018_split_000.html`, `text/part0018_split_001.html` | Full logical chapter reviewed; note recorded |
 | 16 | Picking Out the Good Ones | OPF spine 26–27, `text/part0019_split_000.html`, `text/part0019_split_001.html` | Full logical chapter reviewed; note recorded |
+| 17 | Events Loom Large | OPF spine 28–29, `text/part0020_split_000.html`, `text/part0020_split_001.html` | Full logical chapter reviewed; note recorded |
+| 18 | What the Geller Name is Worth | OPF spine 30–31, `text/part0021_split_000.html`, `text/part0021_split_001.html` | Full logical chapter reviewed; note recorded |
+| 19 | Cleansed | OPF spine 32–33, `text/part0022_split_000.html`, `text/part0022_split_001.html` | Full logical chapter reviewed; note recorded |
+| 20 | It Just Takes Practise | OPF spine 34–35, `text/part0023_split_000.html`, `text/part0023_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -52,4 +56,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 17, then proceed sequentially. Chapters 1–16 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 21, then proceed sequentially. Chapters 1–20 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
