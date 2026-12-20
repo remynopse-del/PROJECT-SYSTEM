@@ -1,4 +1,4 @@
-# He Who Fights with Monsters — Book 3, Chapter 12: We End Here
+# He Who Fights with Monsters — Book 3, Chapter 12: Regretting it Later
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 18–19, `text/part0015_split_000.html` and `text/part0015_split_001.html`.  
@@ -6,42 +6,49 @@
 **Review status:** Full logical chapter reviewed; split locators retained.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## The aftermath of the expedition
-- Memorial services continue for a week. The Adventure Society campus becomes quieter, with ordinary adventurers filling spaces previously dominated by powerful families.
-- Belinda begins work as Clive's research assistant. Clive prepares a reference library and theory primers on astral magic for her.
-- Jason begins teaching Sophie the meditation, observation, movement and physical-training methods that Farrah, Gary and Rufus taught him.
-- Sophie resists some of Jason's instruction, preferring to control mana directly rather than patiently map its flow. Jason ends the session rather than force a lesson that is not productive.
-- Clive intervenes and explains to Sophie that Jason selected her aura ability partly to make it harder for him to control or overpower her if they ever became enemies.
-- Clive tells Sophie that Jason has spent considerable money and political capital to give her tools for independence, and asks her to recognise his actions rather than interpreting every interaction as manipulation.
-- Belinda agrees that Jason may be helping because he wants to make a difference, while Sophie begins to reconsider her assumptions.
+## Jason reflects on violence and pride
+- On the way to the Vane Estate, Jason reflects on his first days in the world and the people who helped him: Rufus, Gary and Farrah.
+- He recognises that he has gained power, money, influence and friendships, but also that violence and killing have become easier for him.
+- Jason admits that some of his earlier killings were not strictly necessary. He had sometimes acted from pride and a desire to make an example of people who challenged him.
+- He compares himself with Thadwick, whose pride repeatedly leads him into destructive choices, and worries that his own success may make his pride more dangerous.
+- He recognises that he needs humility rather than treating every institutional request as something to manipulate.
 
-## Jason's demotion
-- The Adventure Society conducts a broad audit of the Greenstone branch and announces sweeping demotions and membership revocations.
-- Jason is demoted from three stars to one star. He expected to lose a star but is surprised by the full reduction.
-- Jason confirms the demotion in person by having the stars removed from his badge.
-- He is upset by the repudiation and leaves to complete adventure notices in the delta rather than return to the cloud palace.
+## The Vane Estate and hidden cult infrastructure
+- The estate's artificial spring climate is fading as its magical energy is depleted.
+- The manor has been burned and vandalised. The underground ritual room's main entrance is blocked by debris, and the team decides not to risk collapsing the remaining structure.
+- Jason shows the team the ritual chamber where the blood cult attempted to sacrifice him and his friends. The blood-like liquid was mostly water and alchemical material mixed with the blood of at least a dozen people.
+- The Adventure Society and Magic Society had previously investigated the site. The Vane family had been preying on nearby towns and disguising the deaths as monster attacks.
+- The team discusses the cultists' use of the estate and the way the Builder cult obtained advanced knowledge from outside the world.
 
-## Cassandra ends the relationship
-- Cassandra tells Jason that her family expects her to find a match that strengthens the Mercer family.
-- Jason's demotion has weakened his political and social value to the family, despite Cassandra's belief that he is reliable.
-- Cassandra says she argued against the decision but has to accept her family's requirements.
-- Jason accepts the breakup without escalating or retaliating, recognising that a public confrontation would hurt Cassandra without changing the decision.
+## Timos and Zato remain at the estate
+- Timos and Zato observe Jason's team leave. They had prepared the estate as a fallback location and used an aura-suppression system to remain hidden.
+- They believe the team has not discovered their underground infrastructure.
+- Timos says the cult needs months of work to complete its next operation. He had been careful to remain hidden in Greenstone for a long time.
+- Zato authorises Timos to take whatever security measures are needed, provided they do not compromise the work.
+
+## North East Quarry Village Four
+- The team travels to North East Quarry Village Four, where Jason previously fought a Shab after an aperture malfunction.
+- Jason is warmly welcomed by the mayor and villagers, many of whom remember him from his earlier visit.
+- The villagers recall Jason helping them during a monster attack and giving a child a spirit coin to run for safety.
+- Jason reconnects with Hiram, the caretaker of the local astral-space aperture.
+- During their conversation, a large rainbow manifestation begins forming in the village lake. Jason immediately orders the village to evacuate, estimating that a bronze- or silver-rank manifestation is about to appear.
+- The chapter ends before the manifestation resolves.
 
 ## Canon mechanics and world observations
-- Adventure Society branch audits can lead to demotions and full membership revocation.
-- Star ratings are attached to badges and can be removed by an official using a specialised magical stone.
-- Training can be ineffective when the teacher and learner disagree on the purpose or method; stopping and restarting later can be more productive.
-- The chapter reinforces that an aura ability can be selected to give another person more independence and protection.
-- The chapter does not specify the complete audit criteria or the rules for star-rating restoration.
+- Aura suppression can hide a group from aura-based detection, but the exact method and duration are not specified.
+- A large estate can maintain an artificial climate through a magical resource system; when the resource is depleted, the environment reverts toward the surrounding desert.
+- Blood-cult rituals can use large quantities of blood mixed with water and alchemical materials.
+- An aperture can malfunction and produce a manifestation in a nearby settlement.
+- The chapter does not reveal what the new manifestation will produce or whether the cult's hidden infrastructure is still intact.
 
 ## System-design implications — inference, not canon
-- **Inference:** A progression or reputation system should distinguish actual capability from institutional status; a demotion is not necessarily a loss of underlying skill.
-- **Inference:** Training agents should adapt to a learner's readiness and stop when continuing becomes counterproductive.
-- **Inference:** An agent can choose abilities and tools that reduce its own power over another person; safety can be designed into capability selection.
-- **Inference:** Social and legal relationships should preserve agency and context, not reduce a person to their rank or market value.
+- **Inference:** A persistent agent should track its own decision history and recognise when pride, status or retaliation may be distorting judgement.
+- **Inference:** Ruins and abandoned infrastructure should decay according to maintenance and resource depletion.
+- **Inference:** Aura concealment should be modelled as a specific detection countermeasure with limits, not as universal invisibility.
+- **Inference:** A manifestation event should trigger civilian-safety protocols before its exact output is known.
 
 ## Open questions
-1. What are the formal Adventure Society star-rating criteria?
-2. Can Jason regain his previous star rating, and under what conditions?
-3. How will Sophie and Jason rebuild trust?
-4. What will the full audit reveal about the Greenstone branch?
+1. What is the Vane Estate's hidden aura-suppression infrastructure?
+2. What is Timos's next operation and how long will it take?
+3. What is manifesting in North East Quarry Village Four?
+4. Can the aperture be stabilised or repaired?
