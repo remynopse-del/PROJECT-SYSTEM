@@ -16,6 +16,34 @@
 | 6 | This is the Moment | OPF spine 10, `text/part0009.html` | Full chapter reviewed; paraphrased note recorded |
 | 7 | Iron Rank | OPF spine 11, `text/part0010.html` | Full chapter reviewed; paraphrased note recorded |
 | 8 | Getting Stoned | OPF spine 12, `text/part0011.html` | Full chapter reviewed; paraphrased note recorded |
+| 9 | Children | OPF spine 13, `text/part0012.html` | Full chapter reviewed; paraphrased note recorded |
+| 10 | Star Seed | OPF spine 14–15, `text/part0013_split_000.html`, `text/part0013_split_001.html` | Full logical chapter reviewed; split locators retained |
+| 11 | It’s About How You Use It | OPF spine 16–17, `text/part0014_split_000.html`, `text/part0014_split_001.html` | Full logical chapter reviewed; split locators retained |
+| 12 | We End Here | OPF spine 18–19, `text/part0015_split_000.html`, `text/part0015_split_001.html` | Full logical chapter reviewed; split locators retained |
+| 13 | Poison Pill | OPF spine 20–21, `text/part0016_split_000.html`, `text/part0016_split_001.html` | Full logical chapter reviewed; note recorded |
+| 14 | Let’s Just Fight Monsters | OPF spine 22–23, `text/part0017_split_000.html`, `text/part0017_split_001.html` | Full logical chapter reviewed; note recorded |
+| 15 | Damage You Shouldn’t Walk Away From | OPF spine 24–25, `text/part0018_split_000.html`, `text/part0018_split_001.html` | Full logical chapter reviewed; note recorded |
+| 16 | Picking Out the Good Ones | OPF spine 26–27, `text/part0019_split_000.html`, `text/part0019_split_001.html` | Full logical chapter reviewed; note recorded |
+| 17 | Events Loom Large | OPF spine 28–29, `text/part0020_split_000.html`, `text/part0020_split_001.html` | Full logical chapter reviewed; note recorded |
+| 18 | What the Geller Name is Worth | OPF spine 30–31, `text/part0021_split_000.html`, `text/part0021_split_001.html` | Full logical chapter reviewed; note recorded |
+| 19 | Cleansed | OPF spine 32–33, `text/part0022_split_000.html`, `text/part0022_split_001.html` | Full logical chapter reviewed; note recorded |
+| 20 | It Just Takes Practise | OPF spine 34–35, `text/part0023_split_000.html`, `text/part0023_split_001.html` | Full logical chapter reviewed; note recorded |
+| 21 | World Building | OPF spine 36–37, `text/part0024_split_000.html`, `text/part0024_split_001.html` | Full logical chapter reviewed; note recorded |
+| 22 | Fabulous Prizes | OPF spine 38, `text/part0025_split_001.html` | Full chapter reviewed; note recorded |
+| 23 | Any Team Except Yours | OPF spine 40–41, `text/part0026_split_000.html`, `text/part0026_split_001.html` | Full logical chapter reviewed; note recorded |
+| 24 | More Than One Clown | OPF spine 42–43, `text/part0027_split_000.html`, `text/part0027_split_001.html` | Full logical chapter reviewed; note recorded |
+| 25 | Resurrection | OPF spine 44–45, `text/part0028_split_000.html`, `text/part0028_split_001.html` | Full logical chapter reviewed; note recorded |
+| 26 | Manifestation | OPF spine 46, `text/part0029_split_001.html` | Full chapter reviewed; note recorded |
+| 27 | Potential | OPF spine 48–49, `text/part0030_split_000.html`, `text/part0030_split_001.html` | Full logical chapter reviewed; note recorded |
+| 28 | Weaponising a Barbecue | OPF spine 50, `text/part0031_split_001.html` | Full chapter reviewed; note recorded |
+| 29 | This Town Ain’t Big Enough | OPF spine 52, `text/part0032_split_001.html` | Full chapter reviewed; note recorded |
+| 30 | The Second-Best Iron Ranker | OPF spine 54, `text/part0033_split_001.html` | Full chapter reviewed; note recorded |
+| 31 | Arrival | OPF spine 56, `text/part0034_split_001.html` | Full chapter reviewed; note recorded |
+| 32 | Full Jason | OPF spine 58, `text/part0035_split_001.html` | Full chapter reviewed; note recorded |
+| 33 | Versatile | OPF spine 60, `text/part0036_split_001.html` | Full chapter reviewed; note recorded |
+| 34 | I Don’t Like This Plan | OPF spine 62, `text/part0037_split_001.html` | Full chapter reviewed; note recorded |
+| 35 | Impossible to Subdue | OPF spine 64, `text/part0038_split_001.html` | Full chapter reviewed; note recorded |
+| 36 | The Price We Pay Doesn’t Matter | OPF spine 66, `text/part0039_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -44,4 +72,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 9, then proceed sequentially. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 37, then proceed sequentially. Chapters 1–36 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
