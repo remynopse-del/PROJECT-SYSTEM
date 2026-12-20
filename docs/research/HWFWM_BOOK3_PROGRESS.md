@@ -36,6 +36,10 @@
 | 22 | Fabulous Prizes | OPF spine 38–39, `text/part0025_split_000.html`, `text/part0025_split_001.html` | Full logical chapter reviewed; note recorded |
 | 23 | Any Team Except Yours | OPF spine 40–41, `text/part0026_split_000.html`, `text/part0026_split_001.html` | Full logical chapter reviewed; note recorded |
 | 24 | More Than One Clown | OPF spine 42–43, `text/part0027_split_000.html`, `text/part0027_split_001.html` | Full logical chapter reviewed; note recorded |
+| 25 | Putting the Band Back Together | OPF spine 44–45, `text/part0028_split_000.html`, `text/part0028_split_001.html` | Full logical chapter reviewed; note recorded |
+| 26 | Manifestation | OPF spine 46–47, `text/part0029_split_000.html`, `text/part0029_split_001.html` | Full logical chapter reviewed; note recorded |
+| 27 | My Name is Jason Asano | OPF spine 48–49, `text/part0030_split_000.html`, `text/part0030_split_001.html` | Full logical chapter reviewed; note recorded |
+| 28 | Weaponising a Barbecue | OPF spine 50–51, `text/part0031_split_000.html`, `text/part0031_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Epilogue ledger
 
@@ -51,4 +55,4 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 
 ## Next reading range
 
-Continue with Chapter 25, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 29, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
