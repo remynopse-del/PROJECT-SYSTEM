@@ -260,3 +260,44 @@ South African research deserves a dedicated workstream: indigenous knowledge sys
 4. Add episodic and procedural candidate memory as experimental strategies.
 5. Add regression, forgetting and provenance checks.
 6. Review all changes through branches and pull requests.
+
+
+## Additional cross-disciplinary source register
+
+### Memory, transfer and long-horizon learning
+- **PATH-Bench (2026):** evaluates path-dependent transfer, interference and forgetting in lifelong agents; useful for designing controlled helpful-history and harmful-history sequences. https://arxiv.org/abs/2608.01149
+- **DejaVuBench (2026 preprint):** reports instability in long-running task streams and cautions against assuming that retained experience guarantees self-improvement. https://arxiv.org/abs/2612.10884
+- **MemoryArena (ICML 2026):** evaluates memory and action in interdependent multi-session tasks. https://proceedings.mlr.press/v306/he26am.html
+
+### History of alchemy and experimental practice
+- **William R. Newman, “What Have We Learned from the Recent Historiography of Alchemy?”** reviews evidence that medieval and early-modern alchemists used laboratory experiment, analysis and synthesis; a useful corrective to the caricature that alchemy was only mystical gold-making. https://doi.org/10.1086/660140
+- **From Alchemy to “Chymistry” (Cambridge History of Science):** traces the overlap of alchemy, metallurgy, medicine and theories of matter before modern disciplinary boundaries hardened. https://doi.org/10.1017/CHOL9780521572446.022
+- **Alchemy, chemistry and metallurgy in Renaissance Europe:** examines fire assay as a practical intersection of metallurgical analysis and chemical knowledge. https://hmsjournal.org/index.php/home/article/view/241
+- **History of chemical laboratories:** provides a material history of workshops, apparatus and the emergence of laboratories. https://pmc.ncbi.nlm.nih.gov/articles/PMC8218977/
+
+The engineering value here is historical and methodological: careful observation, repeatable procedures, apparatus design, material transformation and record keeping. It is not evidence that historical transmutation claims were successful.
+
+### Southern African history and knowledge
+- **UCT San and Khoi Studies Unit:** a research entry point for San/Khoi studies and collaborative indigenous knowledge archives. https://humanities.uct.ac.za/african-studies/san-and-khoi-studies-unit
+- **South African History Online, “Constructing heritage and heritage resources”:** distinguishes oral testimony from oral tradition and explains why community narratives can preserve histories absent from official archives. https://sahistory.org.za/article/constructing-heritage-and-heritage-resources
+- **Smith and Ouzman, “Taking Stock: Identifying Khoekhoen Herder Rock Art in Southern Africa”:** illustrates how rock-art attribution depends on multiple lines of archaeological evidence and remains open to debate. https://doi.org/10.1086/422081
+- **“Decolonization of Indigenous Knowledge Systems in South Africa”:** discusses the preservation and protection of knowledge held and transmitted by communities. https://doi.org/10.4018/IJKM.310005
+- **Western Cape oral-history guidance:** emphasises narrator rights, intellectual property and the ethics of oral-history collection. https://www.westerncape.gov.za/health-wellness/files/wcg-blob-files?file=2023-08%2Foral_history_doc_0.pdf&type=file
+
+Treat these as starting points, not permission to ingest restricted cultural knowledge. Seek community protocols and rights-holder consent for sensitive or sacred material.
+
+### Magic, religion and ritual
+- **“Magic, Religion, and Science: Secularization Trends and Continued Coexistence” (2022):** studies cultural-evolutionary explanations of magical beliefs and distinguishes analytical categories without assuming that supernatural mechanisms are real. https://doi.org/10.1111/jssr.12813
+- **“The Archaeology of Religious Ritual” (Annual Review of Anthropology):** treats ritual as material and social practice that can be studied archaeologically, beyond doctrinal explanations alone. https://doi.org/10.1146/annurev.anthro.36.081406.094425
+- **“Witchcraft, Sorcery, and Magic: Intellectual History of a Concept”:** reviews changing anthropological theories and warns against treating “magic” as a universal, timeless category. https://onlinelibrary.wiley.com/doi/abs/10.1002/9781118924396.wbiea1915
+
+### Paranormal research protocol
+This register is intentionally not yet a verdict on paranormal phenomena. For each proposed effect, the research team should seek:
+- preregistered protocols and clearly defined primary outcomes;
+- adequate statistical power and correction for multiple comparisons;
+- independent, adversarial replication;
+- transparent data, analysis code and exclusion criteria;
+- plausible sensory leakage, experimenter effects and publication-bias checks;
+- well-matched null results and critical reviews.
+
+A positive meta-analysis is a reason to inspect the methods and replication record, not by itself proof of a supernatural mechanism. A failed replication is evidence against the tested effect under those conditions, not proof that every possible claim is impossible.
