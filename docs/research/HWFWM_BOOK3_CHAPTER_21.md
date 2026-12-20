@@ -1,55 +1,46 @@
-# He Who Fights with Monsters — Book 3, Chapter 21: What Doesn’t Kill You
+# He Who Fights with Monsters — Book 3, Chapter 21: Scars
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 36–37, `text/part0024_split_000.html` and `text/part0024_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Star-seed mechanics explained
-- Archbishop Herston explains that star seeds are creations of great astral beings from the deep astral.
-- The seeds must be implanted into a host. After germination, the body transforms, sometimes subtly and sometimes dramatically.
-- The seed's remaining power can be used by the host or cultist, including a self-destruct effect that produces a crystalline star.
-- Early influence is subtle: the host retains memories and personality but develops a drive to protect the seed from discovery.
-- Over time, the seed's influence grows and supplants the host's personality, turning the person into a puppet for the astral being.
-- Extraction can succeed without killing the host only if it occurs before the seed has taken root deeply enough to impinge on the soul.
-- Different great astral beings create different seeds, so the correct extraction ritual must be tailored to the source.
-- Jonah's extraction has already failed catastrophically; the remaining four may still be recoverable.
+## Rescue and aftermath
+- Jason's team arrives at the abandoned transfer station after Jerrick escapes and alerts them to the location.
+- Danielle, Rufus, Gary, Humphrey, Clive, Neil, Jory, Sophie and Belinda secure the site.
+- Jason explains what he remembers about the abduction and the star-seed ritual, but his recollections are fragmented because much of the ordeal occurred while his consciousness was reduced to a core of will inside his soul.
+- His apparent composure begins to crack once he is safe. Danielle recognises the signs of trauma and gives him time rather than forcing him to recount everything.
+- Clive records the remains of the ritual circle and collects the inert star-seed fragments for analysis.
+- Silva is found unconscious and injured. Neil and Jory assess him; he is expected to recover because he is bronze rank.
+- The group identifies Killian Laurent as the likely missing elf. He had been manipulating Silva and using the Builder cult's ritual knowledge.
 
-## Clive identifies the Builder
-- Clive explains that great astral beings differ in their relationship with physical reality.
-- The World-Phoenix protects dimensional integrity, the Celestial Book promotes understanding of magic, and the Reaper advocates the finality of death.
-- The Builder is different: it is obsessed with physical reality but cannot coexist with it directly.
-- Clive's theory is that the Builder is constructing a new physical world in the deep astral using stolen pieces of existing worlds.
-- Astral spaces normally depend on an attached physical world; without the anchor, they collapse.
-- The Builder's agents reinforce an astral space, sever it from the anchor world and allow it to persist long enough to be claimed and attached to the Builder's world.
-- Clive's simulation supports this explanation, and he warns that astral-space theft could cause civilisation-scale destruction around the world.
-- Clive's knowledge comes from the journals of a former Magic Society director and diamond-rank adventurers who travelled between worlds.
-
-## Institutional response
-- Arella proposes confirming Clive's account through the Adventure Society, church ritual records, the Magic Society and the Geller family's research resources.
-- The archbishop agrees to search the Purity church's records for seed-extraction information.
-- Danielle and Thalia will search their own sources; Arella will circulate information through the Adventure Society.
-- The chapter establishes an urgent, multi-institutional research effort, not a final proof of every detail.
+## Jason's evolution
+- Jason returns to the cloud houseboat and sleeps. The following day, his racial ability **Quest System** evolves into **Defiant**.
+- Defiant removes the enhanced resistance that higher-ranked enemies receive solely from rank disparity. It also removes rank-based aura suppression and resistance bonuses, without eliminating the inherent strength of higher-rank auras.
+- Looting abilities used on higher-rank monsters Jason defeats receive an increased effect.
+- Jason's familiar **Sanguine Horror** reaches bronze rank and gains a bronze-rank vessel with enhanced abilities.
+- Jason's **Hegemony** aura reaches bronze rank. In addition to its iron-rank effect—raising allies' affliction resistance and reducing enemies' resistance—it now applies an unavoidable instance of Sin to enemies that attack allies inside the aura.
+- Jason receives the title **Spirit Warrior**. It increases aura suppression and resistance to suppression, allows his aura to resist magical suppression beyond aura suppression, and lets him attack a target's soul directly after fully suppressing that target's aura.
+- The title also changes his aura signature, making his unyielding nature and echo of transcendent power detectable.
 
 ## Canon mechanics and world observations
-- Star seeds are transcendent-rank objects from great astral beings.
-- A star seed's influence progresses from subtle behavioural pressure to full personality replacement.
-- Extraction has a time window and requires identifying the source astral being.
-- An astral space is normally dependent on an anchor world.
-- The Builder's operation is designed to preserve a detached astral space long enough to claim it.
-- The chapter does not reveal the Builder's complete construction method or how many astral spaces have already been stolen.
+- A star seed can be defeated without surrendering the soul; the physical fragments can become inert and be expelled.
+- The familiar Colin helps purge the seed and keep Jason alive.
+- A star-seed implantation can leave profound trauma even when the seed is rejected.
+- Quest System can evolve into Defiant, replacing its previous effects with rank-disparity resistance and enhanced looting effects.
+- Hegemony gains an unavoidable Sin application when enemies attack allies within the aura.
+- A title can grant soul- and aura-related effects, including direct soul attacks after suppressing a target's aura.
+- The chapter does not provide the exact formulas for Defiant or Spirit Warrior.
 
 ## System-design implications — inference, not canon
-- **Inference:** Host-compromise models should use staged states: implanted, dormant, influence onset, progressive control, soul integration and extraction/terminal outcome.
-- **Inference:** Detection and treatment should depend on the specific agent or mechanism; a universal cleansing routine may fail.
-- **Inference:** A distributed investigation should combine independent institutional sources and preserve the provenance of each claim.
-- **Inference:** A world simulation should model dependencies between local domains and their parent environment; severing an anchor can create cascading failures.
-- **Inference:** High-impact threat analysis should include downstream effects at civilisation scale.
+- **Inference:** A system's core identity should be resilient against external control, but it should still preserve explicit limits and evidence for any claimed immunity.
+- **Inference:** Progression changes should record both replaced and newly acquired effects; an evolved ability may lose previous functionality.
+- **Inference:** Recovery after coercion needs both technical checks and psychological support.
+- **Inference:** Soul or identity attacks require separate safeguards from ordinary status effects and physical damage.
 
 ## Open questions
-1. How many stages does a star seed pass through, and how long does each take?
-2. Can a seed be detected before it changes the host's aura or personality?
-3. What exactly allows the Builder's astral spaces to persist after detachment?
-4. How many worlds are currently being targeted?
-5. Can a detached astral space be safely reattached to its original world?
+1. What are the full limits of Defiant's rank-disparity effect?
+2. How does Spirit Warrior's soul attack work, and what are its costs?
+3. What is the full bronze-rank effect of Sanguine Horror?
+4. How much of Jason's trauma is retained after the initial recovery?
