@@ -1,41 +1,42 @@
-# He Who Fights with Monsters — Book 3, Chapter 6: This is the Moment
+# He Who Fights with Monsters — Book 3, Chapter 6: No Pot of Gold
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine position 10, `text/part0009.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full chapter reviewed.  
+**Review status:** Full chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Memorials and the cost of adventuring
-- Greenstone holds repeated memorial services for the large number of adventurers killed in the expedition.
-- Jason, Emir, Rufus and Gary attend services for the Gellers and Mercers. Farrah's memorial is postponed until her body can be returned home.
-- Jason explains to Sophie and Belinda that adventuring offers wealth, power and freedom, but also exposes people to dangers that cannot be negotiated with or reasoned away.
-- He distinguishes human malice, which can sometimes be manipulated or negotiated with, from monsters whose basic objective is to kill.
-- Jason argues that the life is worthwhile only if the adventurer is willing to accept responsibility, make difficult choices and stand between danger and others.
-- He tells the women that they will receive the essences either way, but have six months to decide what kind of adventurers they want to become.
-
-## Double-essence ritual preparation
-- Clive prepares a double-essence ritual circle, which allows two essences to be absorbed at once.
-- The theory is that simultaneous absorption may improve inter-essence synergy, but the evidence is insufficient to prove this.
-- Research has found that simultaneous absorption reduces the severity of the purging effect compared with absorbing essences sequentially.
-- Sophie is told to go directly to a side room after absorption because the purging process may make her ill or cause her to lose consciousness.
-- The cloud palace has facilities to contain and clean the purged material. Jason provides crystal wash, a specialised cleaning material he is reluctant to share.
+## Wastewater manifestation
+- Jason's team reaches an Old City street where a rainbow magical manifestation is emerging from a damaged underground wastewater-treatment hub.
+- Jason predicts that the manifestation will take a form related to the environment and jokes that it may become a sewage monster.
+- Filthy water erupts from the ground, falls across the district and then animates into pools and water elementals.
+- The largest pool develops a silver-rank aura; smaller pools form bronze- and iron-rank elementals.
+- Henrietta directs the response, assigning crowd control and monster elimination roles. She warns that explosive and resonating-force attacks are effective, while water-based attacks may be absorbed.
+- Jason assigns Sophie to help evacuate civilians, while Humphrey, Clive and Belinda focus on destroying elementals and Neil provides healing and shields.
+- Belinda uses her force tether to gather elementals for area attacks. Clive uses his paired Magister weapons, and Gordon's beams destroy elementals.
+- Henrietta deploys multiple familiars and summons: a cinder creature, a flying eye, a healing lantern, a phoenix, a fire crow, an armoured winged centaur, a four-winged entity with healing/desiccating hands and a furnace golem.
+- Jason uses his evolved map to distinguish allies, enemies and neutral people, while Shade scouts through multiple bodies and drains magic from the elementals.
+- The fight produces civilian casualties. Jason keeps moving to rescue people and clear escape routes rather than remaining focused on damage.
+- When the giant silver-rank elemental forms, a silver-rank adventurer with a huge hammer arrives and helps turn the battle. The wastewater rain stops, allowing the remaining elementals to be eliminated.
+- The silver-ranker is Bertrand Bertinelli, who recognises Jason and knows of Sophie because a friend had secretly followed her during her earlier fugitive period.
 
 ## Canon mechanics and world observations
-- Essence rituals can be performed sequentially or with a double-essence circle.
-- Simultaneous absorption is believed to reduce the purging effect; improved synergy remains unproven.
-- The body undergoes magical refinement at iron rank, expelling incompatible or impure material.
-- An Outworlder who entered the world without essences can experience a much more severe purging process.
-- The chapter does not quantify the reduction in purging severity or the probability of synergy improvement.
+- A magical manifestation can take the form of an elemental based on nearby materials and infrastructure.
+- Elementals can form at multiple ranks from one large manifestation.
+- Elementals made from wastewater can absorb or resist some water-based effects; explosive and resonating-force attacks are more effective.
+- A familiar's mana-draining effect can destabilise a magical construct or elemental whose body is sustained by magic.
+- A healer/support character can provide battlefield-wide assistance while other team members perform rescue and combat roles.
+- The evolved map ability can distinguish allies, enemies and neutral entities.
+- The chapter does not provide the complete elemental creation formula or exact manifestation thresholds.
 
 ## System-design implications — inference, not canon
-- **Inference:** Multi-input progression should be modelled as an atomic transaction with clear prerequisites and a rollback/failure policy where possible.
-- **Inference:** A system should distinguish observed benefits from theoretical benefits and retain uncertainty.
-- **Inference:** Rank-up and transformation procedures need recovery facilities, warning signs and post-procedure monitoring.
-- **Inference:** A world simulation should preserve memorials, grief and community consequences after large losses.
+- **Inference:** Encounter generation should incorporate nearby infrastructure and material composition, not only biome or monster tables.
+- **Inference:** Disaster response should model civilian evacuation, casualty tracking, rescue priorities and environmental cleanup alongside combat.
+- **Inference:** Team AI should dynamically assign roles according to the threat, available abilities and civilian needs.
+- **Inference:** Familiars need distinct abilities and resource models; healing, scouting, damage and area control should not be collapsed into one generic summon role.
 
 ## Open questions
-1. What exact material is purged during rank-up?
-2. How much does simultaneous absorption reduce the purging effect?
-3. Does double-essence absorption ever change the resulting ability pool?
-4. What are the full risks of rank-up for Outworlders?
+1. What determines the number and rank of elementals produced by a manifestation?
+2. How does the wastewater treatment hub affect the manifestation?
+3. What are the full capabilities of Henrietta's familiars and summons?
+4. How much magic can Shade drain from an elemental?
