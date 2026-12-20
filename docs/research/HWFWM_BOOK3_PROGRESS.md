@@ -48,6 +48,10 @@
 | 34 | I Don’t Like This Plan | OPF spine 62–63, `text/part0037_split_000.html`, `text/part0037_split_001.html` | Full logical chapter reviewed; note recorded |
 | 35 | Impossible to Subdue | OPF spine 64–65, `text/part0038_split_000.html`, `text/part0038_split_001.html` | Full logical chapter reviewed; note recorded |
 | 36 | The Price We Pay Doesn’t Matter | OPF spine 66–67, `text/part0039_split_000.html`, `text/part0039_split_001.html` | Full logical chapter reviewed; note recorded |
+| 37 | Greenhouse Flowers | OPF spine 68–69, `text/part0040_split_000.html`, `text/part0040_split_001.html` | Full logical chapter reviewed; note recorded |
+| 38 | A Man Transformed | OPF spine 70–71, `text/part0041_split_000.html`, `text/part0041_split_001.html` | Full logical chapter reviewed; note recorded |
+| 39 | The Worst Possible Option | OPF spine 72–73, `text/part0042_split_000.html`, `text/part0042_split_001.html` | Full logical chapter reviewed; note recorded |
+| 40 | Brave Little Tailor | OPF spine 74–75, `text/part0043_split_000.html`, `text/part0043_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Epilogue ledger
 
@@ -63,4 +67,4 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 
 ## Next reading range
 
-Continue with Chapter 37, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 41, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
