@@ -12,54 +12,58 @@
 
 | Chapter | Title | Source locator | Status |
 |---:|---|---|---|
-| 1 | A Question You Don’t Yet Know to Ask | OPF spine 5, `text/part0004.html` | Full chapter reviewed; note recorded |
-| 2 | Nothing Can Hurt You Like Hope | OPF spine 6, `text/part0005.html` | Full chapter reviewed; note recorded |
-| 3 | See You in Court | OPF spine 7, `text/part0006.html` | Full chapter reviewed; note recorded |
-| 4 | Six-Month Lease | OPF spine 8, `text/part0007.html` | Full chapter reviewed; note recorded |
-| 5 | The Perks of Being an Essence User | OPF spine 9, `text/part0008.html` | Full chapter reviewed; note recorded |
-| 6 | This is the Moment | OPF spine 10, `text/part0009.html` | Full chapter reviewed; note recorded |
-| 7 | The Glory of Success or the Price of Failure | OPF spine 11, `text/part0010.html` | Full chapter reviewed; note recorded |
-| 8 | Getting Stoned | OPF spine 12, `text/part0011.html` | Full chapter reviewed; note recorded |
-| 9 | Children | OPF spine 13, `text/part0012.html` | Full chapter reviewed; note recorded |
-| 10 | Star Seed | OPF spine 14–15, `text/part0013_split_000.html`, `text/part0013_split_001.html` | Full logical chapter reviewed; note recorded |
-| 11 | It's About How You Use It | OPF spine 16–17, `text/part0014_split_000.html`, `text/part0014_split_001.html` | Full logical chapter reviewed; note recorded |
-| 12 | We End Here | OPF spine 18–19, `text/part0015_split_000.html`, `text/part0015_split_001.html` | Full logical chapter reviewed; note recorded |
-| 13 | Poison Pill | OPF spine 20–21, `text/part0016_split_000.html`, `text/part0016_split_001.html` | Full logical chapter reviewed; note recorded |
-| 14 | Let’s Just Fight Monsters | OPF spine 22–23, `text/part0017_split_000.html`, `text/part0017_split_001.html` | Full logical chapter reviewed; note recorded |
-| 15 | Damage You Shouldn’t Walk Away From | OPF spine 24–25, `text/part0018_split_000.html`, `text/part0018_split_001.html` | Full logical chapter reviewed; note recorded |
-| 16 | Picking Out the Good Ones | OPF spine 26–27, `text/part0019_split_000.html`, `text/part0019_split_001.html` | Full logical chapter reviewed; note recorded |
-| 17 | Events Loom Large | OPF spine 28–29, `text/part0020_split_000.html`, `text/part0020_split_001.html` | Full logical chapter reviewed; note recorded |
-| 18 | What the Geller Name is Worth | OPF spine 30–31, `text/part0021_split_000.html`, `text/part0021_split_001.html` | Full logical chapter reviewed; note recorded |
-| 19 | Cleansed | OPF spine 32–33, `text/part0022_split_000.html`, `text/part0022_split_001.html` | Full logical chapter reviewed; note recorded |
-| 20 | It Just Takes Practise | OPF spine 34–35, `text/part0023_split_000.html`, `text/part0023_split_001.html` | Full logical chapter reviewed; note recorded |
-| 21 | What Doesn’t Kill You | OPF spine 36–37, `text/part0024_split_000.html`, `text/part0024_split_001.html` | Full logical chapter reviewed; note recorded |
-| 22 | Fabulous Prizes | OPF spine 38–39, `text/part0025_split_000.html`, `text/part0025_split_001.html` | Full logical chapter reviewed; note recorded |
-| 23 | Any Team Except Yours | OPF spine 40–41, `text/part0026_split_000.html`, `text/part0026_split_001.html` | Full logical chapter reviewed; note recorded |
-| 24 | More Than One Clown | OPF spine 42–43, `text/part0027_split_000.html`, `text/part0027_split_001.html` | Full logical chapter reviewed; note recorded |
-| 25 | Putting the Band Back Together | OPF spine 44–45, `text/part0028_split_000.html`, `text/part0028_split_001.html` | Full logical chapter reviewed; note recorded |
-| 26 | Manifestation | OPF spine 46–47, `text/part0029_split_000.html`, `text/part0029_split_001.html` | Full logical chapter reviewed; note recorded |
-| 27 | My Name is Jason Asano | OPF spine 48–49, `text/part0030_split_000.html`, `text/part0030_split_001.html` | Full logical chapter reviewed; note recorded |
-| 28 | Weaponising a Barbecue | OPF spine 50–51, `text/part0031_split_000.html`, `text/part0031_split_001.html` | Full logical chapter reviewed; note recorded |
-| 29 | Inherently Corrupting | OPF spine 52–53, `text/part0032_split_000.html`, `text/part0032_split_001.html` | Full logical chapter reviewed; note recorded |
-| 30 | The Second-Best Iron Ranker | OPF spine 54–55, `text/part0033_split_000.html`, `text/part0033_split_001.html` | Full logical chapter reviewed; note recorded |
-| 31 | Arrival | OPF spine 56–57, `text/part0034_split_000.html`, `text/part0034_split_001.html` | Full logical chapter reviewed; note recorded |
-| 32 | Full Jason | OPF spine 58–59, `text/part0035_split_000.html`, `text/part0035_split_001.html` | Full logical chapter reviewed; note recorded |
-| 33 | Versatile | OPF spine 60–61, `text/part0036_split_000.html`, `text/part0036_split_001.html` | Full logical chapter reviewed; note recorded |
-| 34 | I Don’t Like This Plan | OPF spine 62–63, `text/part0037_split_000.html`, `text/part0037_split_001.html` | Full logical chapter reviewed; note recorded |
-| 35 | Impossible to Subdue | OPF spine 64–65, `text/part0038_split_000.html`, `text/part0038_split_001.html` | Full logical chapter reviewed; note recorded |
-| 36 | The Price We Pay Doesn’t Matter | OPF spine 66–67, `text/part0039_split_000.html`, `text/part0039_split_001.html` | Full logical chapter reviewed; note recorded |
-| 37 | Greenhouse Flowers | OPF spine 68–69, `text/part0040_split_000.html`, `text/part0040_split_001.html` | Full logical chapter reviewed; note recorded |
-| 38 | A Man Transformed | OPF spine 70–71, `text/part0041_split_000.html`, `text/part0041_split_001.html` | Full logical chapter reviewed; note recorded |
-| 39 | The Worst Possible Option | OPF spine 72–73, `text/part0042_split_000.html`, `text/part0042_split_001.html` | Full logical chapter reviewed; note recorded |
-| 40 | Brave Little Tailor | OPF spine 74–75, `text/part0043_split_000.html`, `text/part0043_split_001.html` | Full logical chapter reviewed; note recorded |
-| 41 | Terms of the Pact | OPF spine 76–77, `text/part0044_split_000.html`, `text/part0044_split_001.html` | Full logical chapter reviewed; note recorded |
-| 42 | Trading Safety Today For Death Tomorrow | OPF spine 78–79, `text/part0045_split_000.html`, `text/part0045_split_001.html` | Full logical chapter reviewed; note recorded |
-| 43 | Stalwart | OPF spine 80–81, `text/part0046_split_000.html`, `text/part0046_split_001.html` | Full logical chapter reviewed; note recorded |
-| 44 | I’m Sick of Fighting Magic Rocks | OPF spine 82–83, `text/part0047_split_000.html`, `text/part0047_split_001.html` | Full logical chapter reviewed; note recorded |
+| 1 | A Question You Don’t Yet Know to Ask | OPF spine 5, `text/part0004.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 2 | Nothing Can Hurt You Like Hope | OPF spine 6, `text/part0005.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 3 | See You in Court | OPF spine 7, `text/part0006.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 4 | Six-Month Lease | OPF spine 8, `text/part0007.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 5 | The Perks of Being an Essence User | OPF spine 9, `text/part0008.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 6 | This is the Moment | OPF spine 10, `text/part0009.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 7 | The Glory of Success or the Price of Failure | OPF spine 11, `text/part0010.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 8 | Getting Stoned | OPF spine 12, `text/part0011.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 9 | Children | OPF spine 13, `text/part0012.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 10 | Star Seed | OPF spine 14–15, `text/part0013_split_000.html`, `text/part0013_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 11 | It's About How You Use It | OPF spine 16–17, `text/part0014_split_000.html`, `text/part0014_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 12 | We End Here | OPF spine 18–19, `text/part0015_split_000.html`, `text/part0015_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 13 | Poison Pill | OPF spine 20–21, `text/part0016_split_000.html`, `text/part0016_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 14 | Let’s Just Fight Monsters | OPF spine 22–23, `text/part0017_split_000.html`, `text/part0017_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 15 | Damage You Shouldn’t Walk Away From | OPF spine 24–25, `text/part0018_split_000.html`, `text/part0018_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 16 | Picking Out the Good Ones | OPF spine 26–27, `text/part0019_split_000.html`, `text/part0019_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 17 | Events Loom Large | OPF spine 28–29, `text/part0020_split_000.html`, `text/part0020_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 18 | What the Geller Name is Worth | OPF spine 30–31, `text/part0021_split_000.html`, `text/part0021_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 19 | Cleansed | OPF spine 32–33, `text/part0022_split_000.html`, `text/part0022_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 20 | It Just Takes Practise | OPF spine 34–35, `text/part0023_split_000.html`, `text/part0023_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 21 | What Doesn’t Kill You | OPF spine 36–37, `text/part0024_split_000.html`, `text/part0024_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 22 | Fabulous Prizes | OPF spine 38–39, `text/part0025_split_000.html`, `text/part0025_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 23 | Any Team Except Yours | OPF spine 40–41, `text/part0026_split_000.html`, `text/part0026_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 24 | More Than One Clown | OPF spine 42–43, `text/part0027_split_000.html`, `text/part0027_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 25 | Putting the Band Back Together | OPF spine 44–45, `text/part0028_split_000.html`, `text/part0028_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 26 | Manifestation | OPF spine 46–47, `text/part0029_split_000.html`, `text/part0029_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 27 | My Name is Jason Asano | OPF spine 48–49, `text/part0030_split_000.html`, `text/part0030_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 28 | Weaponising a Barbecue | OPF spine 50–51, `text/part0031_split_000.html`, `text/part0031_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 29 | Inherently Corrupting | OPF spine 52–53, `text/part0032_split_000.html`, `text/part0032_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 30 | The Second-Best Iron Ranker | OPF spine 54–55, `text/part0033_split_000.html`, `text/part0033_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 31 | Arrival | OPF spine 56–57, `text/part0034_split_000.html`, `text/part0034_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 32 | Full Jason | OPF spine 58–59, `text/part0035_split_000.html`, `text/part0035_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 33 | Versatile | OPF spine 60–61, `text/part0036_split_000.html`, `text/part0036_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 34 | I Don’t Like This Plan | OPF spine 62–63, `text/part0037_split_000.html`, `text/part0037_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 35 | Impossible to Subdue | OPF spine 64–65, `text/part0038_split_000.html`, `text/part0038_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 36 | The Price We Pay Doesn’t Matter | OPF spine 66–67, `text/part0039_split_000.html`, `text/part0039_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 37 | Greenhouse Flowers | OPF spine 68–69, `text/part0040_split_000.html`, `text/part0040_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 38 | A Man Transformed | OPF spine 70–71, `text/part0041_split_000.html`, `text/part0041_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 39 | The Worst Possible Option | OPF spine 72–73, `text/part0042_split_000.html`, `text/part0042_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 40 | Brave Little Tailor | OPF spine 74–75, `text/part0043_split_000.html`, `text/part0043_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 41 | Terms of the Pact | OPF spine 76–77, `text/part0044_split_000.html`, `text/part0044_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 42 | Trading Safety Today For Death Tomorrow | OPF spine 78–79, `text/part0045_split_000.html`, `text/part0045_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 43 | Stalwart | OPF spine 80–81, `text/part0046_split_000.html`, `text/part0046_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
+| 44 | I’m Sick of Fighting Magic Rocks | OPF spine 82–83, `text/part0047_split_000.html`, `text/part0047_split_001.html` | Full logical chapter re-reviewed against Book 3 EPUB; corrected note recorded |
 
 ## Epilogue ledger
 
 Eight epilogue chapters are present after the numbered chapters. They have not yet been reviewed.
+
+## Source-verification correction
+
+During the first Book 3 note pass, a shared extraction helper read from the Book 2 archive while following Book 3 spine paths. This was detected during a source audit before merge. The affected Book 3 notes for Chapters 1–44 were re-read from the verified Book 3 ZIP archive and corrected. Book 2 files and its research ledger were not affected. No Book 3 notes from the initial pass should be treated as valid; the current chapter notes are the corrected versions.
 
 ## Structural observations
 
