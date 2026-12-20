@@ -1,7 +1,7 @@
 # HWFWM Book 2 research progress
 
 **Source edition:** EPUB recovered from Gmail message `1a28efcec391aedf`, attachment part `5`.  
-**Source hash:** To be recorded by the local intake manifest; not copied from an unverified earlier runtime.  
+**Source SHA-256:** Not yet recorded in the canonical intake manifest.  
 **Review policy:** Every chapter, interlude, epilogue, appendix and bonus section must be read and reconciled before this volume is marked complete. EPUB structure alone is not reading completion.
 
 ## Chapter ledger
@@ -9,6 +9,9 @@
 | Chapter | Title | Source locator | Status |
 |---:|---|---|---|
 | 1 | Climbing Mountains | OPF spine 5, `text/part0004.html` | Full chapter reviewed; paraphrased note recorded |
+| 2 | Nothing Can Hurt You Like Hope | OPF spine 6, `text/part0005.html` | Full chapter reviewed; paraphrased note recorded |
+| 3 | See You in Court | OPF spine 7, `text/part0006.html` | Full chapter reviewed; paraphrased note recorded |
+| 4 | Six-Month Lease | OPF spine 8, `text/part0007.html` | Full chapter reviewed; paraphrased note recorded |
 
 ## Structural index
 
@@ -37,4 +40,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapters 2–4, then proceed sequentially. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 5, then proceed sequentially. Do not skip ahead or mark the book complete based on metadata counts.
