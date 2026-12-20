@@ -16,6 +16,14 @@
 | 6 | This is the Moment | OPF spine 10, `text/part0009.html` | Full chapter reviewed; paraphrased note recorded |
 | 7 | Iron Rank | OPF spine 11, `text/part0010.html` | Full chapter reviewed; paraphrased note recorded |
 | 8 | Getting Stoned | OPF spine 12, `text/part0011.html` | Full chapter reviewed; paraphrased note recorded |
+| 9 | Children | OPF spine 13, `text/part0012.html` | Full chapter reviewed; paraphrased note recorded |
+| 10 | Star Seed | OPF spine 14–15, `text/part0013_split_000.html`, `text/part0013_split_001.html` | Full logical chapter reviewed; split locators retained |
+| 11 | It’s About How You Use It | OPF spine 16–17, `text/part0014_split_000.html`, `text/part0014_split_001.html` | Full logical chapter reviewed; split locators retained |
+| 12 | We End Here | OPF spine 18–19, `text/part0015_split_000.html`, `text/part0015_split_001.html` | Full logical chapter reviewed; split locators retained |
+| 13 | Poison Pill | OPF spine 20–21, `text/part0016_split_000.html`, `text/part0016_split_001.html` | Full logical chapter reviewed; note recorded |
+| 14 | Let’s Just Fight Monsters | OPF spine 22–23, `text/part0017_split_000.html`, `text/part0017_split_001.html` | Full logical chapter reviewed; note recorded |
+| 15 | Damage You Shouldn’t Walk Away From | OPF spine 24–25, `text/part0018_split_000.html`, `text/part0018_split_001.html` | Full logical chapter reviewed; note recorded |
+| 16 | Picking Out the Good Ones | OPF spine 26–27, `text/part0019_split_000.html`, `text/part0019_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -44,4 +52,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 9, then proceed sequentially. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 17, then proceed sequentially. Chapters 1–16 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
