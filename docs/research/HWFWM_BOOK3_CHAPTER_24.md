@@ -1,47 +1,50 @@
-# He Who Fights with Monsters — Book 3, Chapter 24: More Than One Clown
+# He Who Fights with Monsters — Book 3, Chapter 24: I Won’t Let Them Turn Me Into That
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 42–43, `text/part0027_split_000.html` and `text/part0027_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Phoebe visits the cloud palace
-- Phoebe Geller visits the cloud palace to meet Sophie and observe her training.
-- The palace allows registered visitors to access unrestricted areas using their aura signatures.
-- Sophie is practising in a training room filled with artificial terrain and endlessly replenishing training dummies.
-- Phoebe challenges Sophie to a duel after observing her speed, agility and unarmed attacks.
-- The two fight and recognise each other's strengths. Phoebe has powerful special attacks, while Sophie's mobility and defensive abilities make her difficult to pin down.
-- Phoebe explains that the Adventure Society assessment tests combat ability and judgement. Candidates should study monster catalogues and tell an invigilator when a proposed fight is unsafe.
-- Sophie asks Phoebe whether Jason is trustworthy. Phoebe describes Jason as a good person who thinks like a bad person, similar to Danielle Geller: he uses disruptive and strategic methods but is not motivated by cruelty.
+## Recovery and support
+- Jason spends the weeks after his ordeal training aura control and recovering rather than immediately returning to adventuring.
+- Carlos and Arabelle visit regularly. Arabelle helps Jason process the traumatic memories, while Carlos teaches him magical theory about the soul and uses guided meditation.
+- The team hunts for Killian Laurent, who may know valuable information about the Builder cult and the star seed.
+- Cole Silva is held in the Adventure Society prison tower and questioned. He provides some useful information but remains ignorant of Killian's full plans.
+- A group of experienced adventurers, including Arabelle's former team, visits Jason for a group therapy session. They share their own traumatic experiences, helping Jason feel that he belongs among adventurers rather than being an outsider.
 
-## Gary and Russell Clouns
-- Jason meets Gary and Russell Clouns, a Magic Society researcher, after they have spent a week examining the construct remains from the expedition.
-- Gary dismantles the constructs while Russell studies their mechanisms.
-- Russell says Clive's explanation of the Builder cult filled in important gaps and led to a breakthrough in their research.
-- Jason jokes about the Clouns family name and Russell's appearance, but the exchange establishes Russell as a useful research contact.
-- Russell is added to Jason's contact list.
+## Lamprey's escape attempt
+- Lucian Lamprey tries to arrange a portal out of Greenstone through an old contact in another city.
+- Danielle Geller intercepts him in the Magic Society building.
+- Lamprey attacks with a powerful area force effect, but Danielle's gold-rank speed and skill let her get behind him and wound him repeatedly.
+- The chapter does not resolve the full legal outcome of Lamprey's capture, but he is no longer free to leave without confrontation.
 
-## Jason and Thalia
-- Jason meets Thalia Mercer on the cloud bridge.
-- Thalia apologises for the way his relationship with Cassandra ended, but Jason says he does not care that she is sorry.
-- The exchange shows that the conflict between Jason and Cassandra's family remains unresolved.
+## Jason returns to the Adventure Society
+- Jason visits the Adventure Society campus after nearly two months away.
+- He explains to Albert at reception that Cole Silva and Lucian Lamprey used the Builder cult to target him.
+- Jason meets Director Arella and agrees to a fresh start after their contentious history.
+- Arella explains that the Adventure Society will handle the cases against Silva and Lamprey, while higher authorities will determine the Builder-cult-related charges.
+- Jason declines to seek revenge. He admits he wants it but says that vengeance would turn him into someone he does not want to become.
+- Arella confirms that Jason has fulfilled the road contract and his Adventure Society three-star rank is restored.
+- The Society will provide materials to resummon the familiars lost in the Oasis Tyrant fight and to support the bronze-rank familiar.
+- Jason's new aura and personal crest require a replacement badge.
 
 ## Canon mechanics and world observations
-- A cloud palace can register visitor aura signatures and use them to grant access to unrestricted areas.
-- Training rooms can generate artificial terrain and replenishing dummies for sustained practice.
-- Combat ability and judgement are separate assessment dimensions.
-- Construct remains can be dismantled and studied by a specialist with the right tools and expertise.
-- The chapter does not provide the full security model for visitor registration or the complete construct design.
+- Soul trauma can be treated through guided meditation, magical theory and peer support.
+- A speaking chamber can connect two distant locations by projecting water-based clones of the participants.
+- A gold-ranker can use speed and aura control to overwhelm a silver-ranker despite a powerful area attack.
+- The Adventure Society can restore a star rating after a satisfactory contract and provide resources as a reward.
+- A new aura signature or personal crest can require a new badge.
+- The chapter does not provide the full charges against Silva and Lamprey or the final disposition of their cases.
 
 ## System-design implications — inference, not canon
-- **Inference:** Access control should support identity registration, scoped permissions and revocation.
-- **Inference:** Training simulations should support endless practice targets but also measure fatigue, resource use and decision quality.
-- **Inference:** Construct analysis should preserve specimens and record each disassembly step so that findings are reproducible.
-- **Inference:** A system should distinguish a person's disruptive style from their underlying goals and evaluate conduct using evidence rather than reputation alone.
+- **Inference:** Recovery should combine individual reflection, specialist support and peer support rather than relying on a single intervention.
+- **Inference:** A persistent agent should distinguish the desire for revenge from the decision to act on it.
+- **Inference:** Institutional status should be recoverable through transparent criteria and verifiable performance.
+- **Inference:** Communication chambers should model identity, latency, projection and privacy separately.
 
 ## Open questions
-1. What did Gary and Russell discover in the construct remains?
-2. Will Phoebe and Sophie continue training together?
-3. What are the exact access and revocation rules for the cloud palace?
-4. How will Jason's relationship with Cassandra's family develop?
+1. What is the final disposition of Silva and Lamprey?
+2. Where is Killian Laurent, and what does he know?
+3. What are the full long-term effects of Jason's Spirit Warrior title?
+4. What new familiar vessels and bronze-rank abilities will Jason acquire?
