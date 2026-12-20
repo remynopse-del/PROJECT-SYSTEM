@@ -44,6 +44,8 @@ def score_record(record: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(split, str) or not split:
         raise ValueError("split must be a non-empty string")
 
+    if "available_episode_ids" not in record:
+        raise ValueError("available_episode_ids is required")
     available = set(_string_list(record, "available_episode_ids"))
     retrieved = _string_list(record, "retrieved_episode_ids")
     valid_retrievals = set(retrieved).intersection(available)
