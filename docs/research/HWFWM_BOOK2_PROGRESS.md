@@ -64,6 +64,10 @@
 | 54 | Making a Spectacle of Himself | OPF spine 102, `text/part0057_split_001.html` | Full chapter reviewed; note recorded |
 | 55 | Team Change | OPF spine 104, `text/part0058_split_001.html` | Full chapter reviewed; note recorded |
 | 56 | Company Worth Keeping | OPF spine 106, `text/part0059_split_001.html` | Full chapter reviewed; note recorded |
+| 57 | He Who Fights With Monsters | OPF spine 108, `text/part0060_split_001.html` | Full chapter reviewed; note recorded |
+| 58 | Irreconcilable Ideals | OPF spine 110, `text/part0061_split_001.html` | Full chapter reviewed; note recorded |
+| 59 | Meanwhile, Two Weeks Ago in Greenstone… | OPF spine 112, `text/part0062_split_001.html` | Full chapter reviewed; note recorded |
+| 60 | Take the Loot and Go | OPF spine 114, `text/part0063_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -92,4 +96,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 57, then proceed sequentially. Chapters 1–56 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 61, then proceed sequentially. Chapters 1–60 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
