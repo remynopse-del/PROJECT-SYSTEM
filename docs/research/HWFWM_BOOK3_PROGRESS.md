@@ -24,6 +24,10 @@
 | 10 | Star Seed | OPF spine 14–15, `text/part0013_split_000.html`, `text/part0013_split_001.html` | Full logical chapter reviewed; note recorded |
 | 11 | It's About How You Use It | OPF spine 16–17, `text/part0014_split_000.html`, `text/part0014_split_001.html` | Full logical chapter reviewed; note recorded |
 | 12 | We End Here | OPF spine 18–19, `text/part0015_split_000.html`, `text/part0015_split_001.html` | Full logical chapter reviewed; note recorded |
+| 13 | Poison Pill | OPF spine 20–21, `text/part0016_split_000.html`, `text/part0016_split_001.html` | Full logical chapter reviewed; note recorded |
+| 14 | Let’s Just Fight Monsters | OPF spine 22–23, `text/part0017_split_000.html`, `text/part0017_split_001.html` | Full logical chapter reviewed; note recorded |
+| 15 | Damage You Shouldn’t Walk Away From | OPF spine 24–25, `text/part0018_split_000.html`, `text/part0018_split_001.html` | Full logical chapter reviewed; note recorded |
+| 16 | Picking Out the Good Ones | OPF spine 26–27, `text/part0019_split_000.html`, `text/part0019_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Epilogue ledger
 
@@ -39,4 +43,4 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 
 ## Next reading range
 
-Continue with Chapter 13, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 17, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
