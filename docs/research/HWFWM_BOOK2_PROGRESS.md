@@ -40,6 +40,10 @@
 | 30 | The Second-Best Iron Ranker | OPF spine 54, `text/part0033_split_001.html` | Full chapter reviewed; note recorded |
 | 31 | Arrival | OPF spine 56, `text/part0034_split_001.html` | Full chapter reviewed; note recorded |
 | 32 | Full Jason | OPF spine 58, `text/part0035_split_001.html` | Full chapter reviewed; note recorded |
+| 33 | Versatile | OPF spine 60, `text/part0036_split_001.html` | Full chapter reviewed; note recorded |
+| 34 | I Don’t Like This Plan | OPF spine 62, `text/part0037_split_001.html` | Full chapter reviewed; note recorded |
+| 35 | Impossible to Subdue | OPF spine 64, `text/part0038_split_001.html` | Full chapter reviewed; note recorded |
+| 36 | The Price We Pay Doesn’t Matter | OPF spine 66, `text/part0039_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -68,4 +72,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 33, then proceed sequentially. Chapters 1–32 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 37, then proceed sequentially. Chapters 1–36 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
