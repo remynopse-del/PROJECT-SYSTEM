@@ -24,6 +24,7 @@ An evidence-aware research and knowledge engine exploring LitRPG Systems, artifi
 3. Computing hardware and infrastructure.
 4. Supernatural, extraterrestrial, and unexplained claims.
 5. History, ancient civilizations, mythology, magic, and esoteric traditions.
+6. Python, computer science, software engineering, testing, security, and developer tooling.
 
 ## Initial prototype
 
@@ -88,4 +89,4 @@ Run `project-system-web` after `project-system init`, then open `http://127.0.0.
 
 The simulation is offline and fictional. It cannot control devices, contact people, spend money, or grant itself permissions. Do not commit secrets, private research data, or copyrighted source text.
 
-See the `docs/` directory for architecture, evidence, ingestion, review, agent workflow, evaluation, model providers, and simulation policies.
+See the `docs/` directory for architecture, evidence, ingestion, review, agent workflow, evaluation, model providers, simulation policies, and the [Python engineering mastery roadmap](docs/architecture/PYTHON_ENGINEERING_MASTERY_ROADMAP.md). The progressive [Python learning curriculum](docs/research/PYTHON_LEARNING_CURRICULUM.md), [toolchain research](docs/research/PYTHON_TOOLCHAIN_AND_UPSTREAM_REPOSITORIES.md), and [quality gates](docs/architecture/PYTHON_CODE_QUALITY_GATES.md) are maintained alongside it.
