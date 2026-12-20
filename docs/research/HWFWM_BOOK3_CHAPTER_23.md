@@ -1,34 +1,45 @@
-# He Who Fights with Monsters — Book 3, Chapter 23: Any Team Except Yours
+# He Who Fights with Monsters — Book 3, Chapter 23: Soul Projection
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 40–41, `text/part0026_split_000.html` and `text/part0026_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Jason recruits Neil Davone
-- Jason visits Neil at the Davone family home and asks him to join the new team.
-- Jason's approach is deliberately awkward and irreverent. He jokes about Neil's appearance and then acknowledges that his honest manner may be off-putting.
-- Jason explains that the team wants Neil because he is a skilled healer and, more importantly, because he stood up to his own church to protect people who needed help.
-- Jason describes Humphrey's actions during the marsh-hydra encounter: Humphrey could have escaped but instead stayed with the group and fought alongside them.
-- Jason argues that a reliable teammate who stands beside others in danger is more valuable than an impressive name or rank.
-- Neil is sceptical of joining a team that includes a recently demoted adventurer, an inexperienced indentured servant and a magical researcher, but he recognises the sincerity of the invitation.
-- Neil challenges Jason's story about the hydra, pointing out that Jason had a shadow teleport and may have been able to reach the exit. Jason admits that he did not think of it because he was frightened.
-- Neil has not formally accepted by the chapter's end, but he is seriously considering the offer.
+## Damage echo ritual
+- Carlos performs a damage-echo ritual to reconstruct the history of physical damage to Jason's body.
+- The ritual projects a human-shaped image with coloured lines representing internal structures and displays Jason's scars.
+- Carlos says the results are consistent with people who rejected star seeds rather than those who accepted them and later had them removed.
+- The analogy is that a rejected seed leaves the body like disturbed soil that was turned over but never planted; an accepted seed takes root and changes the underlying structure.
+- The ritual is relatively straightforward because Jason's current body is less than a year old, making the damage history unusually clear.
+
+## Soul projection
+- Carlos requires a second examination: a projection of Jason's soul. The procedure is not invasive but makes the subject feel exposed.
+- Jason chooses to perform the ritual publicly on the roof deck rather than in a closed ritual room.
+- The ritual is gold rank, which normally exceeds what can be performed in Greenstone's low magical density.
+- Carlos uses mana condensers—charged devices that create an artificial high-density magic field—along with rare crystals and gold spirit coins.
+- The ritual produces a powerful aura projection that affects essence users across the marina and surrounding district.
+- Jason's soul appears as a dark cloak containing a bright blue sky and sun. Dark, alien shapes attack it; sunlight-like tendrils destroy them.
+- Carlos explains that the shapes are the aftermath of the battle against the Builder, not a living star seed. The soul itself does not scar like a physical body.
+- The projection confirms that Jason's soul has not been breached by the Builder.
 
 ## Canon mechanics and world observations
-- Shadow teleportation can use a shadow as a destination, but the user may not think of every possible application under pressure.
-- Team recruitment can be based on reliability, principles and willingness to share danger, not merely combat power.
-- A healer's value is affected by their moral reliability and compatibility with the team.
-- The chapter does not provide Neil's full ability list or his final decision.
+- A damage-echo ritual can reconstruct a body's injury history.
+- A soul-projection ritual can reveal whether a soul has been breached by an alien entity.
+- The ritual is gold rank and requires mana condensers to operate in a low-density magical region.
+- Mana condensers can create an artificial field of higher magical density when charged over time.
+- A soul's visible projection can resemble the person's personal crest and may contain imagery associated with their experiences.
+- The ritual's aura output can affect people across a broad area.
+- The chapter does not establish whether every soul has a stable visual form or how the imagery is generated.
 
 ## System-design implications — inference, not canon
-- **Inference:** Team selection should evaluate trustworthiness, decision-making under pressure and willingness to protect allies alongside ability coverage.
-- **Inference:** Tactical reviews should identify overlooked options without shaming the person who missed them.
-- **Inference:** A good agent should admit uncertainty and fear rather than inventing a more heroic explanation after the fact.
-- **Inference:** Social interactions should permit humour and awkwardness while preserving the other person's ability to decline.
+- **Inference:** A diagnostic system should separate body-state history from identity integrity and provide non-invasive verification methods.
+- **Inference:** High-cost diagnostics should declare their resource requirements, environmental dependencies and bystander effects.
+- **Inference:** A system should not equate a visible symbolic representation with proof of consciousness or a literal soul.
+- **Inference:** A research subject should have a choice about where and how a non-invasive but revealing examination is conducted.
 
 ## Open questions
-1. Will Neil join the team?
-2. What is the full extent of Neil's healing and support abilities?
-3. Can Jason use shadow teleportation to reach any visible shadow, or are there additional limits?
+1. What are the full limits of damage-echo and soul-projection rituals?
+2. Can the ritual detect partial or historical soul breaches?
+3. How are mana condensers charged and calibrated?
+4. What determines the visual form of a soul projection?
