@@ -1,47 +1,38 @@
-# He Who Fights with Monsters — Book 3, Chapter 17: Events Loom Large
+# He Who Fights with Monsters — Book 3, Chapter 17: The Man Behind the Mouth
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 28–29, `text/part0020_split_000.html` and `text/part0020_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Jonah is held for examination
-- Jonah Geller is returned to the Geller estate under guard after his family authorises a welfare examination.
-- Jonah treats his former allies as strangers and demands to be released, insisting that the authorities intend to cut him open.
-- Ernest Geller keeps him in a secure ritual room while Rick watches. Jonah's behaviour reinforces the concern that he is not acting like the person his friends knew.
-- The chapter does not reveal the result of the examination yet.
-
-## Clive upgrades the Geller mirage chamber
-- Clive and Belinda arrive at the Geller estate to use its mirage chamber for research into the astral-space operation.
-- Clive explains that the existing chamber has a durable stone-slab control system and a powerful dome. The control system is too basic for the new simulation.
-- He plans to replace the control components while leaving the dome intact.
-- Clive asks Rick to lift the heavy stone lid because the control block is too heavy for him to move alone.
-- Danielle Geller agrees to give Clive exclusive use of the chamber and considers him an unusually capable specialist. She suggests he join Humphrey's team, although Clive points out that team membership is not her decision.
-- The chamber requires 4,096 specially prepared crystal inputs for the planned simulation. These are artificial manifestations of raw magic, similar in some ways to spirit coins.
-
-## Rufus and Adris Dorgan
-- Rufus meets Dorgan to enlist his help in tracing rare materials smuggled through Greenstone or Hornis.
-- Dorgan explains that the city's less-documented trade is controlled by several powerful figures, including Clarissa Ventress and Cole Silva.
-- Dorgan says some criminal networks still maintain limits on what they will trade, while Silva is more impulsive and willing to associate with people his father would have rejected.
-- Rufus offers to support Elspeth Arella's career if Dorgan helps trace the materials. He argues that Arella can repair her standing by doing her job properly and helping the inquiry.
-- Dorgan agrees to make discreet enquiries.
+## Jason is abducted
+- Jason is captured and taken to an abandoned Magic Society spirit-coin transfer station near the edge of the delta.
+- The site has a secure holding room, a separate security building and a power-suppression collar. Jason is chained to the floor and stripped of his equipment, although his inventory remains inaccessible rather than emptied.
+- His captors include Cole Silva, Killian Laurent and an unnamed silver-rank specialist who uses the alias Mr Sparrow.
+- Sparrow claims to have abducted Jason cleanly. The site was chosen because it is isolated, abandoned and difficult to connect to Silva.
+- Jason's familiar Colin remains anchored within his blood and continues to heal him, although the suppression collar obstructs Jason's normal connection to the familiar.
+- Jason recognises Silva, who wants revenge for Jason interfering with his attempt to control Sophie. Silva intends to torture Jason rather than kill him immediately.
+- Killian uses conjured bone structures and has a far more capable aura and ability set than Silva. He restrains Silva when the crime lord tries to attack Jason prematurely.
+- Killian reveals the star seed recovered by Jason and taken by the church of Purity. He says the cult's assets were seized and the seed was recovered by his network.
+- Jason realises that Killian is connected to the Builder cult, despite his earlier denial.
 
 ## Canon mechanics and world observations
-- A mirage chamber has a dome, a control system, an input mechanism for magical crystals and a projected environment.
-- The control block can be upgraded independently of the dome.
-- Artificial manifestations of raw magic can be stored in specialised crystals and consumed by a magical device.
-- A large family estate can maintain complex security and ritual infrastructure across generations.
-- The chapter does not specify the full simulation's inputs or how much magical energy each crystal contains.
+- A suppression collar can disable magical abilities and block access to the system interface and inventory.
+- A familiar can remain partially active when the summoner's normal connection is suppressed, depending on how it is anchored.
+- A star seed can be physically transported and stored in a metal frame.
+- Conjured bone structures can restrain people and physically block attacks.
+- A hidden facility can use mundane abandoned infrastructure and a separate security building to reduce detection.
+- The chapter does not specify the collar's full suppression mechanism or the exact limits of Colin's continued healing.
 
 ## System-design implications — inference, not canon
-- **Inference:** A simulation platform should separate the environment engine from its control interface so that the interface can be upgraded without rebuilding the entire environment.
-- **Inference:** Simulation inputs should be versioned and reproducible; a large fixed input set should have integrity checks and provenance.
-- **Inference:** Research operations should identify supply-chain routes by tracing rare components rather than relying only on direct witnesses.
-- **Inference:** Institutional support and political influence should be recorded separately from technical capability.
+- **Inference:** A persistent agent should have secure recovery paths if its primary interface or tool access is disabled.
+- **Inference:** Companion systems need independent safety and communication states, not only a single owner-controlled channel.
+- **Inference:** Physical custody, digital inventory and access permissions are separate states.
+- **Inference:** Threat modelling should include insider knowledge, mundane infrastructure and the use of intermediaries.
 
 ## Open questions
-1. What is the exact simulation Clive intends to run?
-2. How much energy does each crystal contain?
-3. What is the full chain of suppliers for the cult's specialised equipment?
-4. What is Jonah's condition, and what is the result of the Purity examination?
+1. Who is Mr Sparrow, and what are his capabilities?
+2. How does the suppression collar interfere with Jason's system interface?
+3. How much can Colin do without Jason's normal familiar connection?
+4. How did Killian obtain the Builder star seed?
