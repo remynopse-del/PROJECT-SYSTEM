@@ -52,6 +52,10 @@
 | 38 | A Man Transformed | OPF spine 70–71, `text/part0041_split_000.html`, `text/part0041_split_001.html` | Full logical chapter reviewed; note recorded |
 | 39 | The Worst Possible Option | OPF spine 72–73, `text/part0042_split_000.html`, `text/part0042_split_001.html` | Full logical chapter reviewed; note recorded |
 | 40 | Brave Little Tailor | OPF spine 74–75, `text/part0043_split_000.html`, `text/part0043_split_001.html` | Full logical chapter reviewed; note recorded |
+| 41 | Terms of the Pact | OPF spine 76–77, `text/part0044_split_000.html`, `text/part0044_split_001.html` | Full logical chapter reviewed; note recorded |
+| 42 | Trading Safety Today For Death Tomorrow | OPF spine 78–79, `text/part0045_split_000.html`, `text/part0045_split_001.html` | Full logical chapter reviewed; note recorded |
+| 43 | Stalwart | OPF spine 80–81, `text/part0046_split_000.html`, `text/part0046_split_001.html` | Full logical chapter reviewed; note recorded |
+| 44 | I’m Sick of Fighting Magic Rocks | OPF spine 82–83, `text/part0047_split_000.html`, `text/part0047_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Epilogue ledger
 
@@ -67,4 +71,4 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 
 ## Next reading range
 
-Continue with Chapter 41, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 45, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
