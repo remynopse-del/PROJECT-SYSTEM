@@ -28,6 +28,10 @@
 | 18 | What the Geller Name is Worth | OPF spine 30–31, `text/part0021_split_000.html`, `text/part0021_split_001.html` | Full logical chapter reviewed; note recorded |
 | 19 | Cleansed | OPF spine 32–33, `text/part0022_split_000.html`, `text/part0022_split_001.html` | Full logical chapter reviewed; note recorded |
 | 20 | It Just Takes Practise | OPF spine 34–35, `text/part0023_split_000.html`, `text/part0023_split_001.html` | Full logical chapter reviewed; note recorded |
+| 21 | World Building | OPF spine 36–37, `text/part0024_split_000.html`, `text/part0024_split_001.html` | Full logical chapter reviewed; note recorded |
+| 22 | Fabulous Prizes | OPF spine 38, `text/part0025_split_001.html` | Full chapter reviewed; note recorded |
+| 23 | Any Team Except Yours | OPF spine 40–41, `text/part0026_split_000.html`, `text/part0026_split_001.html` | Full logical chapter reviewed; note recorded |
+| 24 | More Than One Clown | OPF spine 42–43, `text/part0027_split_000.html`, `text/part0027_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -56,4 +60,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 21, then proceed sequentially. Chapters 1–20 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 25, then proceed sequentially. Chapters 1–24 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
