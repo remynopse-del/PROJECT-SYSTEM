@@ -1,7 +1,7 @@
 # HWFWM Book 2 research progress
 
 **Source edition:** EPUB recovered from Gmail message `1a28efcec391aedf`, attachment part `5`.  
-**Source SHA-256:** Not yet recorded in the canonical intake manifest.  
+**Source SHA-256:** `e6ee452e8e1dd558ad71157c85f8ef27ae86938106e5079fe6df2befbb132200` (computed from the Gmail-retrieved EPUB bytes).  
 **Review policy:** Every chapter, interlude, epilogue, appendix and bonus section must be read and reconciled before this volume is marked complete. EPUB structure alone is not reading completion.
 
 ## Chapter ledger
