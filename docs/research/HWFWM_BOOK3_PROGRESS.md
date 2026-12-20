@@ -32,6 +32,10 @@
 | 18 | What the Geller Name is Worth | OPF spine 30–31, `text/part0021_split_000.html`, `text/part0021_split_001.html` | Full logical chapter reviewed; note recorded |
 | 19 | Cleansed | OPF spine 32–33, `text/part0022_split_000.html`, `text/part0022_split_001.html` | Full logical chapter reviewed; note recorded |
 | 20 | It Just Takes Practise | OPF spine 34–35, `text/part0023_split_000.html`, `text/part0023_split_001.html` | Full logical chapter reviewed; note recorded |
+| 21 | What Doesn’t Kill You | OPF spine 36–37, `text/part0024_split_000.html`, `text/part0024_split_001.html` | Full logical chapter reviewed; note recorded |
+| 22 | Fabulous Prizes | OPF spine 38–39, `text/part0025_split_000.html`, `text/part0025_split_001.html` | Full logical chapter reviewed; note recorded |
+| 23 | Any Team Except Yours | OPF spine 40–41, `text/part0026_split_000.html`, `text/part0026_split_001.html` | Full logical chapter reviewed; note recorded |
+| 24 | More Than One Clown | OPF spine 42–43, `text/part0027_split_000.html`, `text/part0027_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Epilogue ledger
 
@@ -47,4 +51,4 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 
 ## Next reading range
 
-Continue with Chapter 21, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 25, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
