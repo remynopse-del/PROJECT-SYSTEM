@@ -1,53 +1,49 @@
-# He Who Fights with Monsters — Book 3, Chapter 14: Let’s Just Fight Monsters
+# He Who Fights with Monsters — Book 3, Chapter 14: The Purpose of the Adventure Society
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 22–23, `text/part0017_split_000.html` and `text/part0017_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Clive's investigation
-- Clive gives Rufus a list of unusual materials and specialised techniques used in the astral-space operation.
-- Rather than trying to identify the purpose of every item, Clive focuses on their rarity and supply origins.
-- He narrows the possible routes to high-rank portal transport, a dangerous overland expedition or smuggling through the ports of Hornis or Greenstone.
-- Rufus accepts the list and agrees to investigate the supply routes.
+## Jason recovers
+- Jason wakes after four days unconscious. Neil diagnoses a soul scar and warns that Jason is still depleted despite being physically healed.
+- Neil prohibits recovery potions because Jason's body is still affected by the lingering effects of a Lesser Miracle Potion. Jason must use spirit coins and meditation to recover.
+- The Oasis Tyrant was defeated by Henrietta after Jason was incapacitated. Henrietta lost several familiars in the fight and had to resummon them.
+- The village was evacuated, but two elderly residents died because no one reached them in time. Jason feels responsible, while Hiram and Humphrey insist that he did more than any iron-ranker could reasonably be expected to do.
+- Jason receives gratitude from the villagers and is uncomfortable with being treated as a hero.
+- Henrietta explains that the purpose of the Adventure Society is to let people live without living in fear. Adventurers are meant to protect people, not simply accumulate money and power.
 
-## Jason returns to Sophie
-- Sophie has spent nearly two weeks training under Rufus and practising the meditation methods Jason introduced.
-- She gradually discovers that understanding mana flow before trying to control it produces better results.
-- Jason apologises for leaving without warning and admits that he tried to control Sophie while telling himself he was helping her.
-- Sophie acknowledges that she has been fighting everyone rather than choosing which conflicts matter.
-- They agree to restart their training relationship with a more collaborative approach: Jason will teach what he knows, and Sophie will help him improve where she has greater skill.
-- Jason explains that he has argued with Knowledge after she tried to recruit him through an offer of information about Farrah's killers.
+## Quest reward and new title
+- The completed Evacuation quest grants 100 silver spirit coins, 1,000 bronze spirit coins and 10,000 iron spirit coins.
+- Jason receives the **Amulet of the Dark Guardian**, an iron-rank legendary growth item bound to him.
+- For every instance of an affliction Jason applies to an enemy, the amulet grants a stack of **Guardian's Blessing**. Jason can transfer all stacks to another person by touch.
+- Guardian's Blessing absorbs damage from any source. Each consumed stack also grants a stack of **Blessing's Bounty**, a stacking holy heal-over-time effect.
+- The amulet's bronze growth conditions require bronze rank, barrier, renewal, balance and malign quintessence gems, spirit coins and a bronze ascension ritual.
+- Jason gains the title **Resolute**. His resistance to the suppressive force of higher-ranked auras increases, and his aura signature changes to reveal his unflinching resolve.
 
-## Humphrey joins the monster-hunting trip
-- Jason is too hung over to safely lead the first monster-hunting trip, so he asks Humphrey to accompany Sophie.
-- Humphrey learns that Sophie was formerly a thief and recognises her as the person who stole a necklace from his aunt.
-- Jason and Humphrey explain that the five altered adventurers have been found in Hornis and returned to Greenstone, but remain suspicious and refuse examination.
-- The five are suspected of being compromised, though the characters do not yet know exactly how.
-- Humphrey's mother appears to be encouraging him to form his own team rather than simply join Rick's existing group.
-- Jason suggests that Humphrey recruit Dustin Kettering to fill a defender role on Rick's team.
-
-## Rufus and Knowledge's priest
-- A priest of Knowledge approaches Rufus and says Jason has been offered information about Farrah's killers in exchange for worship.
-- Rufus realises that the goddess is asking Jason to pay with his principles and friendship.
-- The priest attempts to use Rufus's grief to pressure him into convincing Jason to accept.
-- Rufus strikes the priest and warns him not to use Farrah's death or their friendship as leverage.
+## Jason's progression
+- Jason's Dark essence abilities reach iron rank 3, and his Speed attribute increases to iron rank 3.
+- His character sheet shows all four essences complete, with his attributes at varying iron ranks and progress to bronze rank at 50%.
+- The fight has pushed his abilities forward, particularly Hand of the Reaper and Midnight Eyes.
+- Jason recognises that continued progress will require bronze-rank monsters as his older abilities approach their iron-rank limits.
 
 ## Canon mechanics and world observations
-- Specialised supply chains can be investigated through rarity and provenance even when the function of an item is unknown.
-- Meditation can improve mana awareness and control by understanding internal flow before exerting force.
-- Team composition and recruitment are separate decisions; a strong adventurer may be more useful forming a new team than filling a role in an existing one.
-- The chapter does not provide a complete list of the cult's materials or confirm the full status of the five altered adventurers.
+- A soul scar can remain after physical healing and can be reflected in a title and aura signature.
+- A title can grant a persistent resistance effect.
+- A growth amulet can convert affliction application into transferable defensive stacks and healing.
+- The quest reward is separate from monster loot and includes multiple currency denominations.
+- The Adventure Society's stated purpose is protection of ordinary people and reducing fear.
+- The chapter does not provide the full title-acquisition rules or the exact scaling of Guardian's Blessing.
 
 ## System-design implications — inference, not canon
-- **Inference:** A research agent should infer supply routes from rare-item provenance and keep multiple explanations alive until evidence distinguishes them.
-- **Inference:** A coaching system should adapt to the learner and avoid equating instruction with control.
-- **Inference:** Team planning should consider role fit, trust and long-term strategic purpose.
-- **Inference:** An agent should refuse attempts to use grief, loyalty or personal relationships as coercive leverage.
+- **Inference:** Character progression should record titles, permanent scars, aura changes and their gameplay effects as separate state changes.
+- **Inference:** A quest engine should support evacuation, survival and rescue objectives as legitimate success conditions.
+- **Inference:** Healing should distinguish physical recovery, resource recovery and soul-level injury.
+- **Inference:** A protection system can convert offensive actions into transferable defensive resources, but the stack rules must be explicit.
 
 ## Open questions
-1. Which ports and suppliers moved the cult's specialised materials?
-2. What exactly happened to the five altered adventurers?
-3. Who is the hidden third person trying to control Sophie?
-4. What does Knowledge know about the global astral-space incidents?
+1. What are the exact values and duration of Guardian's Blessing and Blessing's Bounty?
+2. How do soul scars heal, if at all?
+3. What is the full set of title effects and acquisition conditions?
+4. What is the bronze-rank growth path of the Amulet of the Dark Guardian?
