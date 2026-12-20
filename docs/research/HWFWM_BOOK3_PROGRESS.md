@@ -44,6 +44,10 @@
 | 30 | The Second-Best Iron Ranker | OPF spine 54–55, `text/part0033_split_000.html`, `text/part0033_split_001.html` | Full logical chapter reviewed; note recorded |
 | 31 | Arrival | OPF spine 56–57, `text/part0034_split_000.html`, `text/part0034_split_001.html` | Full logical chapter reviewed; note recorded |
 | 32 | Full Jason | OPF spine 58–59, `text/part0035_split_000.html`, `text/part0035_split_001.html` | Full logical chapter reviewed; note recorded |
+| 33 | Versatile | OPF spine 60–61, `text/part0036_split_000.html`, `text/part0036_split_001.html` | Full logical chapter reviewed; note recorded |
+| 34 | I Don’t Like This Plan | OPF spine 62–63, `text/part0037_split_000.html`, `text/part0037_split_001.html` | Full logical chapter reviewed; note recorded |
+| 35 | Impossible to Subdue | OPF spine 64–65, `text/part0038_split_000.html`, `text/part0038_split_001.html` | Full logical chapter reviewed; note recorded |
+| 36 | The Price We Pay Doesn’t Matter | OPF spine 66–67, `text/part0039_split_000.html`, `text/part0039_split_001.html` | Full logical chapter reviewed; note recorded |
 
 ## Epilogue ledger
 
@@ -59,4 +63,4 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 
 ## Next reading range
 
-Continue with Chapter 33, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 37, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
