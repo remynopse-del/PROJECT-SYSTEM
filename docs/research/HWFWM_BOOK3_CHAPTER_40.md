@@ -3,44 +3,50 @@
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 74–75, `text/part0043_split_000.html` and `text/part0043_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Emir announces the Reaper legacy
-- Emir explains that the Order of the Reaper left a hidden fortress and an astral space containing a series of trials.
-- The means of opening the astral aperture had been scattered around the world and have now been assembled.
-- Only iron-rankers can enter. The first team to pass every trial receives the legacy.
-- The trials remain open for eighteen days. Anyone still inside when the aperture closes will not return.
-- The primary objective is an ancient scythe, the symbol of the Order of the Reaper.
-- The winning team receives five legendary awakening stones of its choice and a second cloud-palace growth item. Other items recovered inside can be kept by the participants.
-- The fortress is beneath Sky Scar Lake. The adventurers have four hours to prepare for an underwater descent before the ship departs.
+## The blood weaver's nest
+- Clive examines thirteen web sacs in the clearing. Each contains a human-shaped mould, suggesting that the cultists have been converted into vampire servants.
+- Clive believes the blood weaver controls its minions as a hive mind. Fighting any one servant may draw the entire group into the battle.
+- The blood weaver is silver rank, heals rapidly and can restore itself by feeding on its own minions.
+- Clive estimates that Jason must reach bronze rank before the team can hope to defeat it. At iron rank, Jason is too slow and fragile to survive long enough to apply his escalating afflictions.
+- The team decides to retreat, focus on advancement and clear safer flesh abominations rather than charge into a fight they cannot win.
+- The group tries portal abilities to escape the jungle, but all long-range portals fail. They are forced to retrace their route on foot.
 
-## The cloud palace and the journey
-- Emir uses a flask to store the cloud palace, ship and other mist-like forms. The palace returns to the flask and the structure transforms into a cloud ship.
-- The ship travels down the coast. Sand barges transport the adventurers inland to Sky Scar Lake.
-- Emir redeploys the cloud palace on the lake as accommodation.
-- Participants must pass an aura check before boarding. Anyone whose aura no longer matches the Adventure Society record made before the expedition is excluded and taken for closer examination.
-- Jason's team has a water-breathing ritual available. Beth can also use a Water-essence ability to survive underwater.
+## The vampiric minions attack
+- The blood weaver's minions detect the team through web networks and attack from multiple directions.
+- The attackers include altered versions of monsters previously encountered in the city: ape-like creatures, two-headed cats, barbed snakes and spitting frogs. Their auras carry a shared blood-soaked thread controlled by the weaver.
+- Humphrey and Sophie hold the frontline. Sophie uses **Wind Wave**, **Eternal Moment** and **Wind Blade** to push, evade and rapidly cut down enemies.
+- Humphrey uses **Dragon Wing Sword**, **Unstoppable Force** and **Dragon Armour**. His attacks gain fire damage and Burning at bronze rank, while Unstoppable Force reduces its own cooldown and next-use cost for each enemy struck.
+- Belinda uses **Unexpected Allies** to disguise the team as nearby enemies and randomly switch-teleport allies and monsters. This disrupts the hive's control and gives the team time to regroup.
+- Gemini copies Humphrey's appearance and can switch-teleport with him through a mental link.
+- Neil uses **Absorbing Shield** and **Burst Shield**. The bronze Absorbing Shield drains health and mana from the attacker and transfers them to the protected ally; Burst Shield adds Vibrant Echo.
+- Clive uses **Eye of Karma**, creating a wide zone that returns disruptive-force damage to the source of enemy damage. At bronze rank, allies gain Good Karma and enemies gain Bad Karma, increasing the reflected damage.
+- Onslow, Shimmer and other familiars provide elemental and force attacks.
+- Jason attacks from the shadows and applies afflictions while the others keep the swarm occupied.
+- Neil activates **Reaper's Redoubt**, briefly moving the team into a dimensional space while flooding the surrounding area with death energy, necrotic damage and Creeping Death.
+- When the team re-emerges, the jungle is devastated and most of the vampire minions are dead. The survivors are quickly finished.
+- The team escapes the immediate threat but does not defeat the blood weaver itself.
 
 ## Canon mechanics and world observations
-- The Reaper legacy is a timed, rank-restricted, multi-stage challenge with a first-completion condition.
-- The astral aperture has a fixed eighteen-day open period and a severe failure consequence for anyone still inside when it closes.
-- The winning reward includes a choice among five legendary awakening stones and a growth item that can change form between palace and ship.
-- Aura records can be compared against earlier identity records to detect significant changes; mismatches trigger further examination, not automatic guilt.
-- A cloud palace can be stored in a flask and redeployed as a ship or palace.
-- Underwater access can be handled through either a ritual or an ability.
-- The chapter does not explain the internal rules of the Reaper trials.
+- A blood weaver can control a group of vampiric servants through a shared aura-like connection.
+- Its minions can include transformed versions of multiple monster species.
+- Unexpected Allies combines illusion and random short-range teleportation to disrupt enemy coordination.
+- Gemini can mimic an ally and switch-teleport with them through a mental link.
+- Eye of Karma reflects damage to the source and can apply stacking Good Karma and Bad Karma.
+- Reaper's Redoubt can protect allies in a dimensional space while inflicting area damage and a stacking disease.
+- The team can survive a much larger force through coordinated control, support, area damage and repositioning, but the silver-rank blood weaver remains beyond their current capability.
 
 ## System-design implications — inference, not canon
-- **Inference:** Timed dungeon events need explicit entry/exit windows, deadlines, failure states and recovery procedures.
-- **Inference:** Rank gates should be checked before entry, while a separate capability assessment determines readiness.
-- **Inference:** Identity screening should flag mismatches for review rather than assume wrongdoing; injury, transformation or other legitimate causes may change a signature.
-- **Inference:** Portable structures need explicit forms, storage costs, transformation rules and deployment constraints.
-- **Inference:** A multi-team event needs a shared objective, individual risk ownership and transparent reward allocation.
+- **Inference:** Hive-mind enemies should share sensory information and coordinate minions, but disruption effects should be able to degrade that network.
+- **Inference:** Team AI should coordinate frontline defence, support, area damage, deception and escape as distinct roles.
+- **Inference:** A high-rank boss should have explicit regeneration resources and minion-feeding mechanics, creating a strategic objective beyond direct damage.
+- **Inference:** Retreat should be a valid tactical outcome when the expected risk exceeds the team's capability.
 
 ## Open questions
-1. What are the exact rules and order of the Reaper trials?
-2. What happens if a participant is injured or incapacitated when the aperture closes?
-3. What are the limits of the cloud-palace growth item and its transformation flask?
-4. What is the exact aura-screening ritual and its false-positive rate?
-5. Are the five legendary awakening stones all freely selectable or subject to requirements?
+1. How does the blood weaver's hive mind transmit commands and sensory data?
+2. Can the web network be destroyed to disrupt the hive?
+3. How many vampire minions remain?
+4. What rank and abilities will Jason need to defeat the blood weaver?
+5. Can the team reopen long-range portals after the astral-space changes?
