@@ -76,6 +76,10 @@
 | 62 | Losing the Battle to Win the War | OPF spine 118–119, `text/part0065_split_000.html`, `text/part0065_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 63 | War of Adaptation | OPF spine 120–121, `text/part0066_split_000.html`, `text/part0066_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 | 64 | The Hero of This Story | OPF spine 122–123, `text/part0067_split_000.html`, `text/part0067_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 65 | Good News, Bad News | OPF spine 124–125, `text/part0071_split_000.html`, `text/part0071_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 66 | Here We Are | OPF spine 126–127, `text/part0072_split_000.html`, `text/part0072_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 67 | Outmatched | OPF spine 128–129, `text/part0073_split_000.html`, `text/part0073_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
+| 68 | The Power of Friendship | OPF spine 130–131, `text/part0074_split_000.html`, `text/part0074_split_001.html` | Full logical chapter reviewed from Book 3 EPUB; note recorded |
 
 ## Epilogue ledger
 
@@ -95,4 +99,4 @@ During the first Book 3 note pass, a shared extraction helper read from the Book
 
 ## Next reading range
 
-Continue with Chapter 65, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 69, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
