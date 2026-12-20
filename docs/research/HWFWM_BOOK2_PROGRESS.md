@@ -60,6 +60,10 @@
 | 50 | Surplus to Requirements | OPF spine 94, `text/part0053_split_001.html` | Full chapter reviewed; note recorded |
 | 51 | A Worse Plan | OPF spine 96, `text/part0054_split_001.html` | Full chapter reviewed; note recorded |
 | 52 | No One Has That Coming | OPF spine 98, `text/part0055_split_001.html` | Full chapter reviewed; note recorded |
+| 53 | Part of Being a Team | OPF spine 100, `text/part0056_split_001.html` | Full chapter reviewed; note recorded |
+| 54 | Making a Spectacle of Himself | OPF spine 102, `text/part0057_split_001.html` | Full chapter reviewed; note recorded |
+| 55 | Team Change | OPF spine 104, `text/part0058_split_001.html` | Full chapter reviewed; note recorded |
+| 56 | Company Worth Keeping | OPF spine 106, `text/part0059_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -88,4 +92,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 53, then proceed sequentially. Chapters 1–52 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 57, then proceed sequentially. Chapters 1–56 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
