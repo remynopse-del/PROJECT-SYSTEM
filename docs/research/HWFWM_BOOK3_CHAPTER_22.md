@@ -1,49 +1,43 @@
-# He Who Fights with Monsters — Book 3, Chapter 22: Fabulous Prizes
+# He Who Fights with Monsters — Book 3, Chapter 22: Lingering Doubts
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 38–39, `text/part0025_split_000.html` and `text/part0025_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Jason's tactical analysis
-- Jason tells Emir that the five star-seed recipients may be a deliberate distraction.
-- He reasons that the cult could have seeded five iron-rank adventurers in suspiciously obvious circumstances so that the authorities focus on retrieving and examining them.
-- If the four remaining recipients escape the watchers, it would confirm that they are not merely passive victims but part of a larger distraction plan.
-- Emir confirms that the four have escaped their watchers and that the Hornis Adventure Society branch has begun a large-scale search.
-- Jason recommends looking for the real agents and other astral spaces rather than allowing the five seeded adventurers to absorb all investigative resources.
+## Carlos and the Healer's examination
+- A little over a week after Jason's return, Carlos Quilido, a gold-rank priest of the Healer, visits the cloud houseboat.
+- Carlos specialises in soul trauma and the treatment of people who have been implanted with star seeds.
+- He explains that the Builder's star seed can only take control if the victim relinquishes access to the soul. The seed can cause terrible suffering and leave lasting changes, but the Builder cannot simply force its way through an intact soul.
+- Jason asks about people who have had star seeds removed. Carlos says many are deeply changed and some develop a compulsion to seek another seed, apparently craving the power it promised.
+- Jason worries about whether Colin's role in purging the seed will be examined. Carlos agrees to respect Jason's boundary and says his first duty is to help, not to exploit the opportunity for research.
+- Carlos explains that the church of the Healer has taken over star-seed extraction from the church of Purity. The extraction remains dangerous and often requires continuous healing.
+- The group discusses the case of Thadwick and the possibility that a previously implanted person may remain vulnerable to the Builder's influence.
 
-## The second astral space
-- Emir confirms that a smaller, older astral space exists near Greenstone.
-- He has spent two years finding its entrance and assembling the conditions needed to open it.
-- The space has a strict entry condition: only iron-rankers can enter. Attempts to bypass the restriction have failed.
-- Emir's event is designed to send a group of iron-rank adventurers into the space to retrieve an item for his client.
-- The winning team is promised five legendary awakening stones as a secondary reward, in addition to the undisclosed main prize.
-- Emir warns that the Builder cult may attempt to infiltrate the event. He is considering a Purity church examination as a condition of participation, but the method may be invasive and Jason is reluctant to submit to it.
-
-## Team formation and familiars
-- Jason, Humphrey, Sophie and Clive discuss forming a formal team.
-- Clive's rune tortoise familiar Onslow can merge into Clive's body and let him cast the runic powers inscribed on its shell as spells.
-- Humphrey's familiar Stash has a persistent, mischievous personality and can change forms, including puppy, bird and large frog.
-- Stash repeatedly tries to merge with Humphrey despite not having that type of familiar bond.
-- Jason suggests recruiting Neil Davone as the healer, because Neil previously served with Thadwick and demonstrated moral courage by opposing his own church.
-- The chapter establishes the intended core group as Jason, Humphrey, Clive, Sophie and a prospective healer.
+## Jason's aura and the soul
+- Jason has been meditating and practising aura control on the roof deck. Arabelle believes this is helping him re-establish his sense of self after the soul trauma.
+- Carlos explains that aura manipulation can help people recover from soul trauma because it re-establishes the relationship between the soul and the person's outward presence.
+- Jason has been using the suppression collar as a training tool, refining his ability to project his aura through a suppressive boundary.
+- Carlos is interested in examining Jason's soul but emphasises that the soul examination will be non-invasive and cannot force entry.
+- The chapter ends with the group preparing to conduct a more definitive examination.
 
 ## Canon mechanics and world observations
-- A strategic decoy can be used to absorb investigative attention while the actual agents remain hidden.
-- An astral space can have a rank-restricted entrance condition that is not easily bypassed.
-- A familiar may be able to merge with its summoner and provide access to its own ability set.
-- Familiar types differ; not all can merge into their summoner's body.
-- The chapter does not provide the exact entry condition or the identity of Emir's client.
+- A star seed does not automatically override the soul; the host must relinquish access for the Builder to claim it.
+- Star-seed survivors may experience a lingering compulsion to seek another seed.
+- Soul trauma can be treated through specialist healing and aura-control training.
+- The church of the Healer has assumed responsibility for star-seed extraction after the Purity church's involvement is exposed.
+- A soul examination can be performed through projection and scrutiny without direct invasion.
+- The chapter does not quantify how often survivors experience the compulsion or how long it lasts.
 
 ## System-design implications — inference, not canon
-- **Inference:** Investigative planning should allocate resources against decoys and hidden actors separately.
-- **Inference:** Rank-gated access should be explicit and should not be bypassed without evidence of a legitimate exception.
-- **Inference:** Familiar systems need distinct bond types and permitted interactions rather than one universal summon model.
-- **Inference:** Team formation should prioritise complementary roles, trust and demonstrated values, not only rank or reputation.
+- **Inference:** An agent's identity and permissions should not be overwritten by an external process without valid consent.
+- **Inference:** Recovery should include a period of monitoring for residual compulsions, behavioural changes and identity disruption.
+- **Inference:** A system should separate non-invasive inspection from invasive modification and disclose which is being performed.
+- **Inference:** Research access to a vulnerable subject must be subordinate to the subject's consent and welfare.
 
 ## Open questions
-1. What is the second astral space and what item is hidden inside?
-2. What test will the church of Purity use to identify seeded participants?
-3. What are the exact bond rules for familiars that merge with their summoners?
-4. Will Neil accept Jason's invitation?
+1. What are the exact long-term effects of star-seed rejection?
+2. How common is the compulsion to seek another seed?
+3. Can the compulsion be treated or removed?
+4. What will the soul examination reveal about Jason?
