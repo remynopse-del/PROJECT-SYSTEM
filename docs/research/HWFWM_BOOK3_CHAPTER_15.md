@@ -1,40 +1,45 @@
-# He Who Fights with Monsters — Book 3, Chapter 15: Damage You Shouldn’t Walk Away From
+# He Who Fights with Monsters — Book 3, Chapter 15: Elven Storage Solutions
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 24–25, `text/part0018_split_000.html` and `text/part0018_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## The five altered adventurers
-- Jason, Sophie and Humphrey travel into the delta by trade wagon.
-- Humphrey explains that the five affected adventurers had tracking stones lose contact during the expedition, were found close to death and later developed increasingly pronounced personality changes.
-- The five left their old teams, formed a new group and refused examination.
-- They were later found in Hornis aboard a boat bound for distant shores. Beaufort Mercer facilitated their movement, and his wife appears to have alerted the authorities.
-- The Adventure Society used a portal specialist associated with Emir to return them to Greenstone.
-- Jason and Humphrey discuss how the Geller family may want Humphrey to form his own team while helping Rick find a replacement defender.
+## Bronze-rank perception and dark hunters
+- Jason's team continues the road contract while Jason recovers from the Oasis Tyrant encounter.
+- Jason enters a large underground warren of dark hunters alone. The monsters are bronze-rank, conceal their auras and prefer darkness.
+- Henrietta warns that the warren is dangerous, but Jason insists that this is the right environment to push his Midnight Eyes ability to bronze rank.
+- The team waits outside and uses its improved aura senses to detect the fear and panic of the monsters as they flee.
+- Jason's new perception allows him to see through darkness. He kills the dark hunters within the warren using a powerful transcendent judgement effect.
+- The dark hunters flee into daylight, where they become sluggish and die. Henrietta is surprised because they are normally creatures that avoid sunlight.
+- Jason uses Blood Harvest on the dead monsters to restore his resources and gain ability progression.
 
-## Rufus and the Knowledge priest
-- A priest of Knowledge tells Rufus that Jason has refused an offer to learn the identities and plans of Farrah's killers in exchange for joining the church.
-- Rufus recognises that the offer is conditional on worship and loyalty, not merely the receipt of information.
-- The priest attempts to exploit Rufus's grief and friendship with Jason to pressure him.
-- Rufus strikes the priest and warns him not to manipulate his relationships or use Farrah's death as leverage.
+## Midnight Eyes reaches bronze
+- During meditation, Midnight Eyes reaches bronze rank.
+- The new bronze-rank effect is **Sense Magic**. Jason can perceive magic in the air, in items and in his own conjured objects.
+- The perception is multi-sensory: he can see, feel, smell and taste magical energy.
+- The new sensory input causes vertigo and requires time to adapt.
+- The ability cannot advance further until all of Jason's attributes reach bronze rank.
+- Jason's character sheet shows four completed essences, with Dark/Speed, Blood/Power, Sin/Recovery and Doom/Spirit, and five abilities per essence.
+- Jason's other abilities have progressed unevenly; regular monster hunts have been more effective for advancement than repeated training.
 
 ## Canon mechanics and world observations
-- Severe injury can alter an aura enough to break a tracking-stone imprint, although five simultaneous cases are considered extremely unlikely.
-- The five adventurers' changed behaviour becomes more pronounced over time rather than fading as ordinary trauma might.
-- The Adventure Society and Magic Society cannot forcibly examine them without additional legal authority.
-- Portal transport can be used to return a group from another city, though the willingness of the transported people is not established.
-- The chapter does not prove the exact cause of the five adventurers' changed behaviour.
+- Dark hunters are bronze-rank monsters that conceal their auras and are vulnerable to daylight.
+- Midnight Eyes at bronze rank senses magic as a distinct layer of the environment.
+- A perception ability can cause sensory overload when it gains a new information channel.
+- An ability can reach a rank cap until the user's linked or overall attributes meet a further threshold.
+- Ability advancement is uneven and depends on use, challenge and the user's current progression.
+- The chapter does not explain why the dark hunters flee into daylight or the complete limits of Sense Magic.
 
 ## System-design implications — inference, not canon
-- **Inference:** A tracking system should distinguish signal loss, identity change, injury and deliberate evasion.
-- **Inference:** A high-risk investigation should preserve legal process and consent while still allowing urgent protective action.
-- **Inference:** A system should not treat unusual behaviour as proof of possession, coercion or hostile intent without corroborating evidence.
-- **Inference:** Relationship and grief should not be used as tools to force another agent's decision.
+- **Inference:** Perception upgrades should have calibration and adaptation periods; adding new sensory channels can overwhelm the user.
+- **Inference:** Ability progression should support rank caps based on attributes and require explicit threshold conditions.
+- **Inference:** Monster ecology should model environmental vulnerabilities such as light exposure and aura concealment.
+- **Inference:** Progression benchmarks should distinguish repetitive practice from real encounters that demand adaptation.
 
 ## Open questions
-1. What caused the five tracking stones to lose contact?
-2. Why did the five adventurers form a new team and flee?
-3. What does the Adventure Society know about the hidden third party?
-4. What evidence can legally justify an examination?
+1. Why do dark hunters die in sunlight?
+2. What can Sense Magic detect, and what can it not distinguish?
+3. How do abilities advance once they reach iron rank 9?
+4. What exact attribute thresholds are required for bronze advancement?
