@@ -1,46 +1,45 @@
-# He Who Fights with Monsters — Book 3, Chapter 20: It Just Takes Practise
+# He Who Fights with Monsters — Book 3, Chapter 20: Hanging Around
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 34–35, `text/part0023_split_000.html` and `text/part0023_split_001.html`.  
 **Source edition:** Gmail attachment in message `1a28efcec391aedf`, part `1`.  
-**Review status:** Full logical chapter reviewed; split locators retained.  
+**Review status:** Full logical chapter reviewed from the Book 3 archive.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Sophie's monster-hunting progress
-- Jason, Humphrey and Sophie take a contract to eliminate margolls, a pack of dog-headed humanoid monsters.
-- The notice reports six, but the team discovers nine. Jason warns Sophie not to trust contract counts without scouting.
-- Sophie uses three large wind blades to injure and disrupt the pack, then exploits the confusion with fast movement, unarmed combinations and afterimages.
-- She defeats the remaining margolls while Jason and Humphrey provide support and monitor the encounter.
-- The group reviews the fight and identifies Sophie's strengths and weaknesses: strong speed, mobility and unarmed technique, but limited experience against monsters, unfamiliar terrain and opponents who do not hesitate or respond to human social cues.
-- Sophie wants to pursue adventuring seriously and continue improving her abilities.
+## Jason rebuilds his aura control
+- Jason remains suspended from the ceiling with the suppression collar still active. His body is badly injured and Colin is dormant after expending its power to purge the star seed.
+- Jason senses his soul more clearly than before. He realises that his aura is a projection of his soul and that his previous aura control was crude despite his confidence in it.
+- He uses Farrah's aura-projection technique as a foundation and learns to push against the suppression collar's containment field.
+- By concentrating his soul's power into his aura, Jason manages to force the suppression aside for a brief moment.
+- During that opening he accesses his inventory and retrieves a Lesser Miracle Potion. The suppression returns immediately, but the potion remains in his hand.
+- Jason drinks the potion, restoring his physical condition. He uses the Way of the Reaper's escape techniques and body leverage to pull the spike anchoring his manacles out of the ceiling.
+- He escapes the room, finds Silva unconscious and badly injured, and discovers the key to his restraints and the suppression collar.
+- Jason removes his own collar and places it on Silva, then restrains Silva with the manacles.
+- He recovers his missing Amulet of the Dark Guardian, cleans himself with crystal wash and changes into a fresh suit.
+- Danielle, Rufus, Gary and Humphrey arrive by skimmer. Gary greets Jason with an enthusiastic hug.
 
-## The astral-space simulation
-- Clive, Belinda and Rick run the upgraded mirage chamber using a simulation of a physical world, an attached astral space and the expedition's equipment.
-- Clive explains that the simulation does not reproduce an entire physical world; it models the magical interactions relevant to the equipment.
-- The simulated astral space pushes against the world for an extended period, then separates from it while initially retaining its structure.
-- The detached astral space eventually breaks into pieces and disappears.
-- Clive estimates that a detached space could remain intact for weeks or months at most, but he needs to inspect the recording to refine the estimate.
-- Clive concludes that the Builder cult's objective was to detach an astral space from its world while preserving it temporarily.
-- He realises the consequences are much larger than the Greenstone incident and that many diamond-rank adventurers will be needed to respond.
+## The new understanding of the soul
+- Jason's experience with the Builder has changed his understanding of his identity. He now regards the soul as his fundamental self and the body as a replaceable vessel.
+- The new understanding gives him a stronger foundation for aura manipulation and may represent an evolution of his astral affinity.
+- Jason has not yet received a complete system description of the change. He must learn to use the new capability through experimentation.
+- The chapter contrasts his earlier reliance on system messages with the need to develop an intuitive understanding of powers whose rules are not yet exposed.
 
 ## Canon mechanics and world observations
-- Monster contract counts can be inaccurate; scouting should update the encounter plan.
-- A team can use abilities in combination to disrupt a pack before closing to melee.
-- A mirage chamber can model a bounded set of magical interactions without simulating every physical detail of a world.
-- A detached astral space can remain structurally intact for a limited period before breaking apart.
-- The estimated persistence window of weeks to months is a result of Clive's simulation and interpretation, not a universally measured law.
-- The chapter does not explain why the Builder wants detached astral spaces or what it intends to do with them.
+- A suppression collar can contain a projected aura but may be overcome briefly by a sufficiently refined projection of soul power.
+- The inventory interface can be opened for a short interval when the suppression is pushed aside.
+- A Lesser Miracle Potion can restore a badly depleted body even while the collar is active, but its lingering recovery lock remains relevant.
+- The Way of the Reaper includes escape and mobility techniques, not only combat forms.
+- A suppression collar can be transferred to another person and used to disable their magical abilities.
+- The chapter does not yet provide a formal system message for Jason's evolved aura or astral affinity.
 
 ## System-design implications — inference, not canon
-- **Inference:** Encounter generation should treat posted counts as uncertain and update them from scouting evidence.
-- **Inference:** Tactical training should include terrain, enemy behaviour, ability timing and post-encounter review.
-- **Inference:** A simulation should state what it models and what it omits; bounded fidelity is preferable to claiming a complete world simulation.
-- **Inference:** Simulation results need sensitivity analysis, uncertainty intervals and independent corroboration before being treated as physical-world facts.
-- **Inference:** High-impact discoveries should trigger escalation to the appropriate experts and preserve the evidence chain.
+- **Inference:** Identity and body state should be distinct; damage to a physical substrate should not automatically imply loss of persistent identity.
+- **Inference:** Core access should have a narrowly scoped emergency recovery path, with audit logs and time limits, rather than relying on unrestricted privilege.
+- **Inference:** A robust system should be able to reason about and test capabilities even when explicit interface documentation is missing.
+- **Inference:** Recovery protocols should separate physical repair, memory/identity integrity and restoration of tool access.
 
 ## Open questions
-1. What is the purpose of separating astral spaces from their worlds?
-2. What variables determine how long a detached astral space persists?
-3. How accurate is the mirage-chamber simulation relative to a real astral space?
-4. What other worlds or astral spaces are being targeted?
-5. What is the Builder's ultimate objective?
+1. What exact ability or racial-gift evolution did Jason gain from resisting the Builder?
+2. How long can he suppress the collar's effect?
+3. What are the limits of the Way of the Reaper's escape techniques?
+4. What will happen to Silva after being restrained and left at the site?
