@@ -1,4 +1,4 @@
-# He Who Fights with Monsters — Book 3, Chapter 10: Star Seed
+# He Who Fights with Monsters — Book 3, Chapter 10: Strangeness
 
 **Evidence class:** book_canon  
 **Source locator:** Book 3 EPUB, OPF spine positions 14–15, `text/part0013_split_000.html` and `text/part0013_split_001.html`.  
@@ -6,45 +6,45 @@
 **Review status:** Full logical chapter reviewed; split locators retained.  
 **Scope:** Paraphrase only; no raw chapter prose stored.
 
-## Sophie tests her new abilities
-- Sophie tests Leaf on the Wind by gliding over the ocean and returning to the cloud palace. She also tests Wind Blade, varying the size and speed of the cutting projectile through different gestures.
-- Clive explains that some abilities are intuitive while others require practice.
-- Jason says the Adventure Society assessment has two components: reliable monster hunting and judgement about when not to fight.
-- Sophie has never fought a monster, so Jason will not allow her to take the field assessment until Rufus has trained and assessed her.
+## Belinda and Jason learn to work together
+- Henrietta continues assigning unfamiliar team combinations. Jason and Belinda develop a new strategy using Jason's rapid affliction spells and Belinda's Mirror Magic.
+- Belinda can copy a nearby ally's spell once after the ally casts it. The copied spell's strength is determined by Belinda's own rank and attributes, not the original caster's.
+- Since Jason's affliction spells have no cooldown, Belinda can double the rate at which they are applied.
+- Jason and Belinda use aura suppression and a ritual circle to contain any aura leakage while casting from a distance.
+- Their familiars distract the enemy while the two apply afflictions, then Belinda uses Force Tether to gather the targets for a coordinated finishing effect.
 
-## The five altered adventurers
-- The Continental Council inquiry team arrives in Greenstone.
-- The five adventurers whose tracking stones lost contact during the expedition have withdrawn from their former teams and formed a new group.
-- They refuse examination and behave as though their former allies are threats.
-- Emir believes the political cost of acting and being wrong is preferable to leaving a possible threat unexamined.
-- The families of the affected adventurers provide formal authority for welfare examinations where possible.
-- The inquiry team decides to use the church of Purity for specialised examination and safe extraction, rather than rely on the local Magic Society.
-- The chapter establishes concern about implanted mechanisms and possible self-destruction if the affected adventurers are captured or forced.
+## Sand hulk encounter
+- Henrietta assigns Neil, Clive and Belinda to fight a bronze-rank sand hulk without Jason, Sophie or Humphrey.
+- The sand hulk is too powerful for direct confrontation. The team uses the Chrysalis Golem to absorb attacks, Onslow to provide elemental damage and Belinda/Clive to apply traps and spells.
+- Belinda uses **Pit of the Reaper**, an extra-dimensional pit that deals ongoing necrotic damage and has frictionless walls.
+- The sand hulk can transform into a cloud of sand and escape the pit, but the delay gives the team time to continue damaging it.
+- The Chrysalis Golem adapts into a gelatinous form, restraining the sand hulk and preventing its sand transformation from escaping.
+- The team eventually destroys the monster with repeated attacks and Clive's most powerful version of Wrath of the Magister.
+- Henrietta considers the performance acceptable and says Jason will be assigned the next sand hulk, because she wants to see how his afflictions interact with its sand form.
 
-## The Builder cult's next stage
-- Anisa Lasalle meets the apparent construction foreman in a sound-shielded office on church property.
-- The foreman confirms that the five seeded adventurers are a distraction. The cult has other agents who are intended to remain hidden.
-- The church of Purity and the Builder cult are cooperating on a second astral-space operation.
-- The next operation depends on another group being sent into an astral space. The foreman expects the secondary consequences of claiming it to cause substantial destruction.
-- The cult plans to implant additional star seeds into agents who might be exposed, so they cannot be interrogated.
-- Anisa says the church will not evacuate its own people because doing so would draw suspicion.
+## Jason's Midnight Eyes
+- Jason practises in the desert at night and reflects on how his Midnight Eyes ability has changed his perception.
+- The ability has progressed toward bronze rank and now allows him to see in darkness with near-daylight clarity while perceiving darkness as a distinct substance.
+- Jason feels that the power represents how much his perception and identity have changed since arriving in the new world.
+- Belinda and Stash both temporarily copy Jason's appearance, creating three versions of him. Stash asks for warm milk before bed.
 
 ## Canon mechanics and world observations
-- A high-rarity awakening stone can make a class of ability more likely without guaranteeing the result.
-- Aura abilities are important for aura manipulation and can affect team compatibility.
-- Tracking stones can lose contact with a person whose aura or status has changed.
-- Star-seed recipients can withdraw from their teams and become suspicious of former allies.
-- The Builder cult uses decoys, hidden agents and institutional collaborators.
-- The chapter does not establish the exact secondary effect of the next astral-space operation.
+- Mirror Magic copies a spell after a nearby ally uses it; the copied spell's rank and effect depend on the copier's attributes and ability rank.
+- Aura-suppression rituals can help hide spellcasting signatures.
+- Pit of the Reaper creates a dimensional pit with ongoing necrotic damage and frictionless walls.
+- A Chrysalis Golem can adapt its form to restrain a target and counter its escape method.
+- Some monsters can transform into elemental or environmental forms to escape containment.
+- Midnight Eyes can progress to perceive darkness as a distinct layer of the environment.
+- The chapter does not specify the complete transformation logic of the Chrysalis Golem or all ranks of Midnight Eyes.
 
 ## System-design implications — inference, not canon
-- **Inference:** Investigations should combine consent, legal authority, specialist diagnostics and safeguards against coercive examination.
-- **Inference:** A threat model should distinguish visible decoys, hidden agents, compromised insiders and institutional collaborators.
-- **Inference:** A system should preserve multiple hypotheses when a person's behaviour changes; unusual behaviour is not proof of hostile control.
-- **Inference:** Risk analysis should include downstream consequences of an operation, not only its immediate objective.
+- **Inference:** Ability-copying needs clear ownership, range, timing, rank scaling and restrictions.
+- **Inference:** Team tactics should support remote casting, decoys, containment and coordinated finishing effects.
+- **Inference:** Adaptive summons should record damage and escape attempts, then choose counter-forms within bounded limits.
+- **Inference:** Perception upgrades should reveal new information layers without making the environment omniscient.
 
 ## Open questions
-1. What is the second astral space and who is being sent into it?
-2. What secondary destruction does the Builder cult intend to cause?
-3. How many hidden agents and star seeds remain?
-4. Can the church's cooperation be proven independently?
+1. What are the exact range and duration of Mirror Magic?
+2. Can Pit of the Reaper hold any target, or are there size/rank restrictions?
+3. How does the Chrysalis Golem decide which form to adopt?
+4. What additional effects appear when Midnight Eyes reaches bronze rank?
