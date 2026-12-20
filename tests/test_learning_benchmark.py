@@ -39,13 +39,21 @@ def test_evaluate_reports_transfer_and_negative_transfer():
             available_episode_ids=["episode-2"],
             retrieved_episode_ids=["episode-2"],
         ),
+        row(
+            task_id="improvement",
+            expected="blue",
+            predicted="blue",
+            baseline_predicted="red",
+            available_episode_ids=["episode-3"],
+            retrieved_episode_ids=["episode-3"],
+        ),
     ])
     metrics = result["strategies"]["episodic"]
-    assert metrics["tasks"] == 2
-    assert metrics["held_out_accuracy"] == pytest.approx(0.5)
+    assert metrics["tasks"] == 3
+    assert metrics["held_out_accuracy"] == pytest.approx(2 / 3)
     assert metrics["negative_transfer_count"] == 1
     assert metrics["negative_transfer_rate"] == pytest.approx(0.5)
-    assert metrics["accuracy_delta_vs_baseline"] == pytest.approx(0.5)
+    assert metrics["accuracy_delta_vs_baseline"] == pytest.approx(1 / 3)
 
 
 def test_no_retrieval_does_not_claim_memory_application():
