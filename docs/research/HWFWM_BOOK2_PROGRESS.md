@@ -72,6 +72,10 @@
 | 62 | Shallow Earth | OPF spine 118, `text/part0065_split_001.html` | Full chapter reviewed; note recorded |
 | 63 | Relief | OPF spine 120, `text/part0066_split_001.html` | Full chapter reviewed; note recorded |
 | 64 | Glory | OPF spine 122, `text/part0067_split_001.html` | Full chapter reviewed; note recorded |
+| 65 | Display of Gratitude | OPF spine 124, `text/part0068_split_001.html` | Full chapter reviewed; note recorded |
+| 66 | The Person I Decided to Be | OPF spine 126, `text/part0069_split_001.html` | Full chapter reviewed; note recorded |
+| 67 | You Have Friends to Help You | OPF spine 128, `text/part0070_split_001.html` | Full chapter reviewed; note recorded |
+| 68 | Blob Body | OPF spine 130, `text/part0071_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -100,4 +104,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 65, then proceed sequentially. Chapters 1–64 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 69, then proceed sequentially. Chapters 1–68 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
