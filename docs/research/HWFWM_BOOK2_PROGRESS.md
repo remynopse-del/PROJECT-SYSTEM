@@ -80,6 +80,10 @@
 | 70 | Domineering, Territorial and Robust | OPF spine 134, `text/part0073_split_001.html` | Full chapter reviewed; note recorded |
 | 71 | More Shady as We Go Along | OPF spine 136, `text/part0074_split_001.html` | Full chapter reviewed; note recorded |
 | 72 | Magnificent Entity | OPF spine 138, `text/part0075_split_001.html` | Full chapter reviewed; note recorded |
+| 73 | I Try to Find the Truth, But That’s Your Hiding Place | OPF spine 140, `text/part0076_split_001.html` | Full chapter reviewed; note recorded |
+| 74 | The Last Reward | OPF spine 142, `text/part0077_split_001.html` | Full chapter reviewed; note recorded |
+| 75 | Impossible Wasn’t Enough | OPF spine 144, `text/part0078_split_001.html` | Full chapter reviewed; note recorded |
+| 76 | Eclipse | OPF spine 146, `text/part0079_split_001.html` | Full chapter reviewed; note recorded |
 
 ## Structural index
 
@@ -108,4 +112,4 @@ This is an initial package/spine observation. The navigation document, heading t
 
 ## Next reading range
 
-Continue with Chapter 73, then proceed sequentially. Chapters 1–72 are reviewed; Book 2 is not complete. Do not skip ahead or mark the book complete based on metadata counts.
+Chapter reading is complete through Chapter 76. Next: reconcile all chapter mechanics, timeline, factions, contradictions and evidence locators; Book 2 is not yet canon-reconciled. Do not skip ahead or mark the book complete based on metadata counts.
