@@ -16,6 +16,10 @@
 | 2 | Nothing Can Hurt You Like Hope | OPF spine 6, `text/part0005.html` | Full chapter reviewed; note recorded |
 | 3 | See You in Court | OPF spine 7, `text/part0006.html` | Full chapter reviewed; note recorded |
 | 4 | Six-Month Lease | OPF spine 8, `text/part0007.html` | Full chapter reviewed; note recorded |
+| 5 | The Perks of Being an Essence User | OPF spine 9, `text/part0008.html` | Full chapter reviewed; note recorded |
+| 6 | This is the Moment | OPF spine 10, `text/part0009.html` | Full chapter reviewed; note recorded |
+| 7 | The Glory of Success or the Price of Failure | OPF spine 11, `text/part0010.html` | Full chapter reviewed; note recorded |
+| 8 | Getting Stoned | OPF spine 12, `text/part0011.html` | Full chapter reviewed; note recorded |
 
 ## Epilogue ledger
 
@@ -31,4 +35,4 @@ Eight epilogue chapters are present after the numbered chapters. They have not y
 
 ## Next reading range
 
-Continue with Chapter 5, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
+Continue with Chapter 9, then proceed sequentially through Chapter 69 and Epilogue Chapters 1–8. Do not skip ahead or mark the book complete based on metadata counts.
