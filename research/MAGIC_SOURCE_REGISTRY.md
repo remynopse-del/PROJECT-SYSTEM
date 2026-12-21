@@ -33,12 +33,31 @@ Stable source ID; title; author/organization; year; edition/version; source type
 
 ## Next collection priorities
 
-1. South African community-led and practitioner-authored sources, with local terminology and consent; distinguish isiZulu, isiXhosa, Sesotho, Setswana, Afrikaans and other contexts.
-2. African regional scholarship and primary sources beyond English-language secondary summaries.
-3. Original-language manuscripts, catalogues and critical editions across South Asian, Chinese, Islamicate, Indigenous, Pacific, Latin American and diasporic traditions.
-4. Museum and archive collections for objects, manuscripts and provenance.
-5. Systematic reviews and preregistered studies for narrowly defined empirical claims, including null findings and critical replications.
+1. Global supernatural/anomalous case archives and scientific reviews: apparitions/hauntings, mediumship, psi claims, near-death/out-of-body experiences, UAP, cryptids, anomalous healing, reincarnation reports and unexplained physical events.
+2. Official and primary datasets: NASA UAP, AARO public records, aviation/weather/astronomy sources, historical archives, calibrated sensor datasets and case files with traceable provenance.
+3. Community-led and practitioner-authored sources across Africa, Europe, the Middle East, Asia, the Pacific, the Americas, Arctic communities and diasporas; preserve local languages and context.
+4. South African traditions remain one valuable strand, not the programme's geographic centre.
+5. Original-language manuscripts, catalogues, critical editions, museum and archive collections worldwide.
+6. Systematic reviews, registered reports, preregistered studies, critical reviews and independent replications, including null findings.
+7. Track source lineage and independent corroboration; copied reports are not independent evidence.
 
 ## Quality rules
 
 A source is not “read” because its metadata or abstract was found. Do not infer conclusions from titles. Record page/section locators. Track translations and editorial changes. Repeated reporting of one anecdote is one evidence chain. Keep practitioner testimony, historical documentation, measurable outcomes and extraordinary causal claims separate. Record access restrictions and copyright; do not scrape or reproduce protected texts wholesale.
+
+
+## Additional global anomalous-phenomena source leads
+
+These are research entry points, not proof that any extraordinary explanation is correct. Verify individual report provenance and read primary materials where possible.
+
+| ID | Source | Domain | Use and limitation |
+|---|---|---|---|
+| ANOM-001 | NASA UAP research hub, https://science.nasa.gov/uap/ | UAP | Scientific data-quality and investigation approach; unidentified is not synonymous with extraterrestrial. |
+| ANOM-002 | NASA UAP Independent Study Report, https://science.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf | UAP/sensors | Methodology, sensor calibration, data gaps and reporting recommendations. |
+| ANOM-003 | All-domain Anomaly Resolution Office, https://www.aaro.mil/ | UAP official records | Government case reports and historical reviews; evaluate methods and source limitations. |
+| ANOM-004 | Cardeña (2018), “The experimental evidence for parapsychological phenomena: A review”, https://doi.org/10.1037/amp0000236 | Psi/experimental parapsychology | Supportive review; pair with critical reviews, meta-analysis critiques and replication evidence. |
+| ANOM-005 | “Methodological guidelines to investigate altered states of consciousness and anomalous experiences” (2017), https://pubmed.ncbi.nlm.nih.gov/28587556/ | Altered states/anomalous experience | Guidance on cultural context, measurement and separating experience from interpretation. |
+| ANOM-006 | PubMed near-death experience review search, https://pubmed.ncbi.nlm.nih.gov/?term=near-death+experiences+systematic+review | NDE | Search gateway only; screen study quality and distinguish experience research from survival-after-death claims. |
+| ANOM-007 | PubMed sleep paralysis/sensed-presence review search, https://pubmed.ncbi.nlm.nih.gov/?term=sleep+paralysis+sensed+presence+review | Apparitions/hauntings | Ordinary mechanism and cross-cultural experience research; not a blanket explanation of every report. |
+
+The registry must grow across phenomenon types and regions, not merely add more sources under the heading “magic”.
