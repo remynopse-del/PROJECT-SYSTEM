@@ -124,3 +124,14 @@ PROJECT-SYSTEM already runs its GitHub runner at 08:05 UTC rather than exactly o
 - Upstream README/release notes and official GitHub documentation are primary sources for the stated project capabilities and release compatibility.
 - Reddit phone-performance numbers are anecdotal user reports and must not be used as expected performance guarantees.
 - No Android build, phone benchmark, DiscoveryWorld task, Science-Gym run, Docling conversion, Ragas judge run or scheduled Cloudflare cron was executed as part of this research update.
+
+
+### Direct check of the user's Llamatik fork
+
+The fork comparison was completed after the research note was drafted:
+
+- User fork `remynopse-del/Llamatik` main is at `3c631753a19352b1fafb8a7c6c73ec3303f4a98f`.
+- Upstream `llamatik/Llamatik` main is one commit ahead at `99f7c75bdda21918af9eeeaa2f89e340f1c01373`.
+- The upstream commit is signed and adds KV-cache reuse across chat turns plus context-window eviction, along with tests and chat lifecycle fixes.
+- I created a draft sync PR in the user's fork: https://github.com/remynopse-del/Llamatik/pull/1
+- The PR is not merged. Its 13-file patch must pass upstream tests and an Android arm64 build, then be exercised on the actual handset. Retained KV cache can improve repeated-turn processing but also keeps native context memory allocated, so memory and thermal measurements remain mandatory.
