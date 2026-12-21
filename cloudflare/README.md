@@ -6,7 +6,7 @@ This folder contains the first provider adapter scaffold for the free-first arch
 
 - Worker: lightweight authenticated API and queue coordinator.
 - D1: durable cloud-side job and control state.
-- GitHub Actions: bounded Python research runner, triggered by the Cloudflare schedule.
+- GitHub Actions: bounded Python research runner, triggered by the Cloudflare schedule and claiming work from the durable D1 queue.
 - Local SQLite: portable archive and contract-test adapter.
 
 ## Routes
@@ -21,14 +21,14 @@ This folder contains the first provider adapter scaffold for the free-first arch
 
 ## Scheduled offline research
 
-A Cloudflare Cron Trigger runs daily at 08:00 UTC and dispatches `scofox_research_tick` to GitHub Actions. The runner rotates through a 14-topic research list, queries Crossref, OpenAlex, and arXiv metadata APIs (five results per provider maximum), and posts bibliographic metadata to D1. It does not download article full text, call a paid model API, or execute discovered code. A small run report is retained as a GitHub Actions artifact for 30 days; durable source metadata is stored in D1.
+A Cloudflare Cron Trigger runs daily at 08:00 UTC. It first inserts an idempotent `research.metadata` job into D1, then dispatches `scofox_research_tick` to GitHub Actions. If GitHub dispatch is temporarily unavailable, the durable job remains queued for the next trigger. The runner claims a leased job, rotates through a 14-topic research list, queries Crossref, OpenAlex, and arXiv metadata APIs (five results per provider maximum), posts bibliographic metadata to D1, and completes or fails the job. Failed or interrupted jobs can be retried after lease expiry. It does not download article full text, call a paid model API, or execute discovered code. A small run report is retained as a GitHub Actions artifact for 30 days; durable source metadata is stored in D1.
 
 The scheduler needs a fine-grained GitHub personal access token scoped only to this repository with **Contents: write**, because GitHub's repository-dispatch endpoint requires that permission. Store it as the Cloudflare Worker secret `GITHUB_DISPATCH_TOKEN`. Store the same strong random API secret as `SYSTEM_API_TOKEN` in Cloudflare and `SCOFOX_API_TOKEN` in GitHub Actions repository secrets. Set `SCOFOX_CONTROL_URL` in GitHub Actions repository secrets to the deployed Worker HTTPS URL. Never paste either token into chat, source files, or workflow logs.
 
 ## Security and operational boundaries
 
 - Set `SYSTEM_API_TOKEN` as a Wrangler secret. Never place it in `wrangler.toml`, Git, Pages assets, or issue comments.
-- The scaffold is not deployed and has no live account, database ID, or token.
+- The scaffold is not deployed and has no live account, database ID, or token. The daily schedule does nothing until the owner creates the D1 database, configures both Worker secrets, adds the GitHub Actions secrets, and explicitly deploys.
 - Job types are allowlisted; payloads are data, never shell commands or code.
 - Keep the API token private and rotate it if it is exposed.
 - The first version uses one shared token for trusted automation. Before exposing a dashboard to browsers or multiple users, add user-specific authentication, scoped roles, CSRF protection, audit events, and rate limiting.
@@ -54,7 +54,7 @@ Do not create or upgrade a paid plan. If the account requires a paid plan, stop 
 
 ## Remaining work
 
-- Add adapter contract tests against D1 local mode.
+- Add adapter contract tests against D1 local mode and exercise the scheduler end to end.
 - Add lease heartbeat and owner-checked cancellation.
 - Add an audit trail and API rate limits.
 - Add dashboard-specific authentication before exposing private data.
