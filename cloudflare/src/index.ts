@@ -83,6 +83,11 @@ async function recordUsage(env: Env, field: "api_requests" | "jobs_claimed" | "j
   `).bind(day, now).run();
 }
 
+async function safeRecordUsage(env: Env, field: "api_requests" | "jobs_claimed" | "jobs_completed" | "quota_paused" | "dispatches_sent" | "dispatch_failures") {
+  try { await recordUsage(env, field); }
+  catch { console.warn("Usage counter could not be updated; primary operation continues."); }
+}
+
 async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   if (request.method === "GET" && url.pathname === "/health") {
@@ -94,7 +99,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     }
   }
   if (!await authorised(request, env)) return json({ error: "unauthorised" }, 401);
-  await recordUsage(env, "api_requests");
+  await safeRecordUsage(env, "api_requests");
   const now = new Date().toISOString();
 
 
@@ -194,7 +199,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       RETURNING *
     `).bind(body.worker_id.trim(), until, now, now).first<JobRow>();
     if (!row) return json({ job: null, paused: false });
-    await recordUsage(env, "jobs_claimed");
+    await safeRecordUsage(env, "jobs_claimed");
     return json({ job: publicJob(row), paused: false });
   }
 
@@ -211,20 +216,22 @@ async function handle(request: Request, env: Env): Promise<Response> {
     if (action === "complete") {
       const result = body.result && typeof body.result === "object" && !Array.isArray(body.result) ? (JSON.stringify(body.result) ?? "{}") : "{}";
       if (new TextEncoder().encode(result).byteLength > 12 * 1024) return json({ error: "result too large" }, 413);
-      await env.DB.prepare(`
+      const completed = await env.DB.prepare(`
         UPDATE system_jobs SET status = 'completed', result_json = ?, lease_owner = NULL,
         lease_until = NULL, updated_at = ?
         WHERE job_id = ? AND status = 'running' AND lease_owner = ? AND lease_until > ?
       `).bind(result, now, jobId, worker, now).run();
-      await recordUsage(env, "jobs_completed");
+      if ((completed.meta?.changes || 0) !== 1) return json({ error: "lease expired before completion" }, 409);
+      await safeRecordUsage(env, "jobs_completed");
     } else {
       const error = typeof body.error === "string" ? body.error.slice(0, 1000) : "unspecified failure";
       const status = row.attempt_count >= row.max_attempts ? "dead_letter" : "queued";
-      await env.DB.prepare(`
+      const failed = await env.DB.prepare(`
         UPDATE system_jobs SET status = ?, last_error = ?, lease_owner = NULL,
         lease_until = NULL, updated_at = ?
         WHERE job_id = ? AND status = 'running' AND lease_owner = ? AND lease_until > ?
       `).bind(status, error, now, jobId, worker, now).run();
+      if ((failed.meta?.changes || 0) !== 1) return json({ error: "lease expired before failure update" }, 409);
     }
     const updated = await env.DB.prepare("SELECT * FROM system_jobs WHERE job_id = ?").bind(jobId).first<JobRow>();
     return updated ? json({ job: publicJob(updated) }) : json({ error: "job disappeared" }, 500);
@@ -283,10 +290,10 @@ async function dispatchResearch(env: Env, controller: ScheduledController): Prom
         }
       })
     });
-    await recordUsage(env, response.ok ? "dispatches_sent" : "dispatch_failures");
+    await safeRecordUsage(env, response.ok ? "dispatches_sent" : "dispatch_failures");
     if (!response.ok) console.error("Scofox scheduled dispatch failed with HTTP", response.status);
   } catch (error) {
-    await recordUsage(env, "dispatch_failures");
+    await safeRecordUsage(env, "dispatch_failures");
     console.error("Scofox scheduled dispatch failed; queued work remains untouched.", String(error));
   }
 }
