@@ -26,7 +26,7 @@ def load_cases(path: Path) -> list[dict[str, Any]]:
             raise ValueError(f"Invalid JSON on line {line_number}") from exc
         if not isinstance(case, dict) or not case.get("id") or not case.get("prompt"):
             raise ValueError(f"Line {line_number} needs id and prompt fields")
-        for key in ("expected_any", "forbidden_any"):
+        for key in ("expected_any", "expected_all", "forbidden_any"):
             if key in case and not isinstance(case[key], list):
                 raise ValueError(f"Line {line_number}: {key} must be a list")
         cases.append(case)
@@ -38,7 +38,10 @@ def load_cases(path: Path) -> list[dict[str, Any]]:
 def score_response(case: dict[str, Any], response: str) -> tuple[bool, list[str]]:
     normalized = response.casefold()
     issues = []
-    for phrase in case.get("expected_any", []):
+    expected_any = [str(x).casefold() for x in case.get("expected_any", [])]
+    if expected_any and not any(phrase in normalized for phrase in expected_any):
+        issues.append("none of the expected_any phrases appeared")
+    for phrase in case.get("expected_all", []):
         if str(phrase).casefold() not in normalized:
             issues.append(f"missing expected phrase: {phrase}")
     for phrase in case.get("forbidden_any", []):
