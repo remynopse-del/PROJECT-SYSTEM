@@ -1,0 +1,102 @@
+# Scofox current status
+
+**Verified against repository state:** 2026-12-21  
+**Repository:** `remynopse-del/PROJECT-SYSTEM`  
+**Default branch:** `main`  
+**Main commit reviewed:** `419db78faf6bbf2589a085fea31ba35c11df7498`
+
+This file is the operational status record. It distinguishes code in the repository from services that have actually been deployed and observed running.
+
+## Executive status
+
+**Scofox is a substantial software prototype with a merged cloud-runtime scaffold. It is not yet a continuously running cloud service.**
+
+The real-world System mission and research programme are documented. Local evidence and simulation capabilities exist. The Cloudflare Worker, D1 schema, Cron configuration, durable queue, and GitHub Actions runner are in the repository, but the cloud setup guide still identifies the Worker as undeployed and the D1 ID as a placeholder. No successful scheduled Scofox research cycle has been verified.
+
+## Status by capability
+
+| Capability | Status | What this means |
+|---|---|---|
+| Mission and safety charter | Implemented/documented | Real-world System ambition is explicit; evidence, consent, human oversight and capability limits remain mandatory. |
+| Local evidence/source/claim prototype | Implemented | SQLite-backed source/claim workflow and search exist; a production-grade normalized research ledger and full contradiction graph still need work. |
+| Scholarly catalogue ingestion | Implemented, metadata only | Crossref, OpenAlex and arXiv metadata can be queried; this is not full-text research or scientific synthesis. |
+| Research planner and bounded agents | Prototype | Proposed plans and agent workflows require review and evaluation. |
+| RPG/world simulation | Prototype | Deterministic game mechanics, encounter direction, ecology and NPC behaviours are simulations, not real creatures or environments. |
+| LitRPG canon extraction | Permission-gated prototype | Paraphrased mechanics and chapter provenance; coverage and source permissions must be checked per source. |
+| Cloudflare Worker/D1 control plane | Merged code, not deployed | Worker source, migration, routes and placeholder configuration are present. No live endpoint is verified. |
+| Daily Cron and GitHub Actions runner | Workflow enabled in repository; not operationally verified | Workflow definition exists and is active in GitHub metadata. No successful scheduled run has been confirmed. |
+| Persistent offline research | Not running | Requires D1 creation, Worker deployment, secrets, GitHub repository secrets, and an end-to-end test. |
+| Full-text synthesis and claim extraction | Not implemented in scheduled runner | Current cloud runner stores bibliographic metadata only and makes zero model calls. |
+| Science-Gym benchmark | Not integrated | Recommended as first controlled scientific-discovery benchmark; see adoption assessment. |
+| Earth digital twin | Research direction only | No integrated sensor/satellite pipeline or predictive digital twin is deployed. |
+| Mobile System dashboard | Local prototype only | The local web interface exists; secure public/cloud dashboard is not deployed. |
+
+## Repository verification
+
+- The default branch is `main`; latest reviewed commit is `419db78faf6bbf2589a085fea31ba35c11df7498`.
+- The Scofox scheduled-research workflow file exists and GitHub reports it as active.
+- Recent Actions runs on the latest main commit include the Python quality matrix and type-checker comparison; both completed successfully. These are CI checks, not proof that the cloud research schedule ran.
+- `cloudflare/wrangler.toml` still contains `REPLACE_AFTER_CREATING_D1` as the D1 database ID.
+- `cloudflare/README.md` explicitly says the scaffold is not deployed and has no live account, database ID, or token.
+- The runner is explicitly metadata-only: it queries public catalogue APIs, stores bibliographic records, downloads no article full text, and makes no model calls.
+- The source tree contains many feature and research branches. Their existence does not mean their work is merged, tested, or part of `main`. Each candidate must be compared with main, reviewed for overlap, and tested before adoption.
+
+## Why offline operation is not active
+
+All of the following must be completed by the owner before a live deployment can be verified:
+
+1. Create or select a Cloudflare account and confirm the intended plan and data region.
+2. Create the D1 database and replace the placeholder ID in Wrangler configuration.
+3. Apply migrations and configure `SYSTEM_API_TOKEN` and `GITHUB_DISPATCH_TOKEN` as Worker secrets.
+4. Add `SCOFOX_CONTROL_URL` and `SCOFOX_API_TOKEN` as GitHub Actions repository secrets.
+5. Deploy the Worker explicitly.
+6. Test health, authenticated queue operations, metadata ingestion, pause/resume, and recovery with synthetic data.
+7. Trigger one manual research cycle and verify the job, stored source records, report artifact, and resulting status.
+8. Confirm a scheduled run after the Cron time and verify the D1 queue and audit/report records.
+
+Never paste secrets into chat, commit them, or expose them in logs. Do not create accounts, upgrade plans, or deploy without explicit owner approval. If a legitimate free tier is unavailable, keep the queue paused and preserve local data.
+
+## Immediate engineering priorities
+
+### P0 — Operational truth and cloud readiness
+- Keep this status document and README aligned.
+- Add deployment/run verification rather than inferring liveness from workflow existence.
+- Finish D1/local adapter contract tests, lease heartbeat/recovery, audit records, rate limits and secure dashboard authentication.
+- Make missing credentials fail clearly without losing queued work.
+
+### P1 — Research memory and evidence ledger
+- Stable source identity, canonical URL/DOI, provider IDs, content hash where lawful, version, publication/access dates, rights/access basis and retrieval timestamp.
+- Claims with operational definition, scope, source locator, evidence class, support/refutation links, confidence rationale, uncertainty, replication status and falsification criteria.
+- Explicit links for duplicate sources, shared evidence chains, contradictions, corrections and superseded claims.
+- Preserve negative results and source independence; do not treat repeated reporting of one original source as independent confirmation.
+
+### P1 — Scientific discovery benchmark
+- Integrate Science-Gym only as an optional benchmark dependency.
+- Begin with one simple environment and a transparent random/baseline policy, then compare a bounded agent.
+- Store experiment designs, actions, observations, datasets, discovered equations, scoring, code/config versions and random seeds.
+- Require reproducibility and held-out evaluation; simulated success does not prove a real-world physical discovery.
+
+### P2 — Full-text research and synthesis
+- Add open/licensed full-text retrieval only where rights and provider terms permit.
+- Record license, access method, content hash, parser version and precise page/section locators.
+- Extract candidate claims with source spans; require evidence review and contradiction search before promotion.
+- Respect rate limits, robots/access controls, copyright, privacy and retention rules. Do not bulk-download copyrighted books or papers.
+
+### P2 — Real-world learning prototypes
+- Build an Earth observation/digital-twin prototype from public, documented datasets with uncertainty and validation.
+- Develop non-hazardous, low-cost, supervised experiments only after a paper protocol, safety review and baseline.
+- Continue mana research by separating Pacific cultural meanings, historical concepts, spiritual practice and any proposed physical hypothesis.
+
+## Release gates
+
+A milestone is complete only when:
+- code is merged and required tests pass;
+- deployment is separately verified, if the milestone claims deployment;
+- an end-to-end test demonstrates the user-visible behavior;
+- provenance and audit data are retained;
+- failures, quota exhaustion and rollback are tested;
+- no paid usage or expanded permissions occur without explicit approval.
+
+## Current conclusion
+
+Scofox has a documented mission, a meaningful local prototype, and cloud automation code ready for owner-led setup. It does **not** yet have verified persistent offline operation or a deployed research intelligence loop. The next measurable achievement is a safe, reproducible, end-to-end research cycle—not a claim of autonomous intelligence or supernatural capability.
