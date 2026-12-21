@@ -20,6 +20,7 @@ langgraph = ["langgraph>=1.0,<2"]
 [project.scripts]
 project-system = "project_system.cli:main"
 project-system-web = "project_system.web:main"
+project-system-model-test = "project_system.model_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
