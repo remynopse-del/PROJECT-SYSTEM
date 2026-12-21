@@ -1,0 +1,60 @@
+# Scofox Cloudflare control plane (scaffold)
+
+This folder contains the first provider adapter scaffold for the free-first architecture.
+
+## Components
+
+- Worker: lightweight authenticated API and queue coordinator.
+- D1: durable cloud-side job and control state.
+- GitHub Actions: bounded Python research runner, triggered by the Cloudflare schedule and claiming work from the durable D1 queue.
+- Local SQLite: portable archive and contract-test adapter.
+
+## Routes
+
+- `GET /health`: public, non-sensitive liveness and D1 reachability.
+- `GET /v1/status`: authenticated queue pause state, daily usage and job counts.
+- `POST /v1/jobs`: authenticated enqueue with allowlisted job types and idempotency key.
+- `POST /v1/jobs/claim`: authenticated atomic claim with an expiring lease.
+- `POST /v1/jobs/:id/complete` and `/fail`: authenticated lease-owner completion/failure.
+- `POST /v1/queue/pause`: authenticated emergency pause/resume.
+- `POST /v1/sources/batch`: authenticated ingestion of up to 50 bibliographic metadata records; duplicates are ignored.
+
+## Scheduled offline research
+
+A Cloudflare Cron Trigger runs daily at 08:00 UTC. It first inserts an idempotent `research.metadata` job into D1, then dispatches `scofox_research_tick` to GitHub Actions. If GitHub dispatch is temporarily unavailable, the durable job remains queued for the next trigger. The runner claims a leased job, rotates through a 14-topic research list, queries Crossref, OpenAlex, and arXiv metadata APIs (five results per provider maximum), posts bibliographic metadata to D1, and completes or fails the job. Failed or interrupted jobs can be retried after lease expiry. It does not download article full text, call a paid model API, or execute discovered code. A small run report is retained as a GitHub Actions artifact for 30 days; durable source metadata is stored in D1.
+
+The scheduler needs a fine-grained GitHub personal access token scoped only to this repository with **Contents: write**, because GitHub's repository-dispatch endpoint requires that permission. Store it as the Cloudflare Worker secret `GITHUB_DISPATCH_TOKEN`. Store the same strong random API secret as `SYSTEM_API_TOKEN` in Cloudflare and `SCOFOX_API_TOKEN` in GitHub Actions repository secrets. Set `SCOFOX_CONTROL_URL` in GitHub Actions repository secrets to the deployed Worker HTTPS URL. Never paste either token into chat, source files, or workflow logs.
+
+## Security and operational boundaries
+
+- Set `SYSTEM_API_TOKEN` as a Wrangler secret. Never place it in `wrangler.toml`, Git, Pages assets, or issue comments.
+- The scaffold is not deployed and has no live account, database ID, or token. The daily schedule does nothing until the owner creates the D1 database, configures both Worker secrets, adds the GitHub Actions secrets, and explicitly deploys.
+- Job types are allowlisted; payloads are data, never shell commands or code.
+- Keep the API token private and rotate it if it is exposed.
+- The first version uses one shared token for trusted automation. Before exposing a dashboard to browsers or multiple users, add user-specific authentication, scoped roles, CSRF protection, audit events, and rate limiting.
+- The health endpoint intentionally reveals only whether D1 can answer a trivial query.
+- The queue pauses when instructed. Provider quota errors must be translated into a pause by the runner; this scaffold does not guess remaining quota.
+- D1 writes are deliberately compact. If the daily quota is exhausted, requests may fail; local SQLite backups remain the recovery source.
+
+## Local setup (only when the owner chooses to connect Cloudflare)
+
+1. Install Node.js and Wrangler locally.
+2. Authenticate with the owner's Cloudflare account.
+3. Create a D1 database named `scofox-system` and replace the placeholder database ID in `wrangler.toml`.
+4. Apply migrations with `npx wrangler d1 migrations apply scofox-system --remote`.
+5. Set a strong random token using `npx wrangler secret put SYSTEM_API_TOKEN`.
+6. Set the fine-grained, single-repository GitHub token using `npx wrangler secret put GITHUB_DISPATCH_TOKEN`.
+7. Add `SCOFOX_CONTROL_URL` and `SCOFOX_API_TOKEN` as GitHub Actions repository secrets. The API token value must match `SYSTEM_API_TOKEN`.
+8. Deploy only after reviewing the account's plan, region/data location, and usage controls with the owner.
+9. Test `GET /health`, then authenticated enqueue/claim/complete, metadata ingestion, and pause/resume using synthetic data.
+
+The GitHub token should have only repository `Contents: write` permission and an expiry date. It is used only to trigger a workflow; it does not modify repository files.
+
+Do not create or upgrade a paid plan. If the account requires a paid plan, stop and retain the local adapter.
+
+## Remaining work
+
+- Add adapter contract tests against D1 local mode and exercise the scheduler end to end.
+- Add lease heartbeat and owner-checked cancellation.
+- Add an audit trail and API rate limits.
+- Add dashboard-specific authentication before exposing private data.

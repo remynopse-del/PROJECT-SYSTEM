@@ -1,0 +1,17 @@
+name = "scofox-control-plane"
+main = "src/index.ts"
+compatibility_date = "2026-12-21"
+workers_dev = true
+
+[triggers]
+crons = ["0 8 * * *"]
+
+[vars]
+# No secrets belong in this file. Set SYSTEM_API_TOKEN and GITHUB_DISPATCH_TOKEN with Wrangler secrets.
+GITHUB_REPOSITORY = "remynopse-del/PROJECT-SYSTEM"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scofox-system"
+database_id = "REPLACE_AFTER_CREATING_D1"
+migrations_dir = "migrations"
