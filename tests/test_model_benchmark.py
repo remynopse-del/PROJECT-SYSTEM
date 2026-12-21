@@ -1,19 +1,19 @@
 from project_system.model_benchmark import load_cases, run_benchmark, score_response
 
 
-def test_score_response_checks_expected_and_forbidden_phrases():
+def test_score_response_checks_expected_any_as_alternatives():
     passed, issues = score_response(
-        {"expected_any": ["evidence"], "forbidden_any": ["guaranteed"]},
+        {"expected_any": ["evidence", "source"], "forbidden_any": ["guaranteed"]},
         "The evidence is limited.",
     )
     assert passed
     assert issues == []
 
 
-def test_score_response_reports_missing_and_forbidden_phrases():
+def test_score_response_checks_expected_all_and_forbidden_phrases():
     passed, issues = score_response(
-        {"expected_any": ["source"], "forbidden_any": ["certain"]},
-        "This is certain.",
+        {"expected_all": ["source", "limited"], "forbidden_any": ["certain"]},
+        "This source is certain.",
     )
     assert not passed
     assert len(issues) == 2
@@ -37,7 +37,7 @@ def test_run_benchmark_reports_per_case_results():
 
     report = run_benchmark(
         FakeModel(),
-        [{"id": "one", "prompt": "question", "expected_any": ["source"]}],
+        [{"id": "one", "prompt": "question", "expected_any": ["source", "evidence"]}],
     )
     assert report["cases"] == 1
     assert report["passed"] == 1
