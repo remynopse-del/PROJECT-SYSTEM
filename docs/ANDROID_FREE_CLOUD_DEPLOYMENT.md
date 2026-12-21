@@ -7,15 +7,20 @@ Use the Android phone as the only personal device. Run the interface in the phon
 ## Recommended initial topology
 
 1. **Android browser:** responsive web/PWA client. It sends requests only to the PROJECT-SYSTEM application API.
-2. **Application API:** authenticated server-side gateway. It validates user sessions, rate limits requests, selects model providers, and calls bounded research services. It never exposes provider credentials to the browser.
-3. **Inference provider A:** Cloudflare Workers AI through its OpenAI-compatible chat-completions endpoint.
-4. **Inference provider B:** another explicitly configured OpenAI-compatible endpoint, enabled only after its account and free quota are verified.
-5. **Durable project data:** keep the canonical evidence/provenance data in the existing SQLite-backed application until a deliberate database migration is designed. Do not treat ephemeral notebook or GPU disk as durable storage.
-6. **GitHub:** source of truth for code, issues, tests and deploy workflows.
+2. **Application API and scheduler:** reuse the existing Cloudflare Worker/D1 control plane in `cloudflare/`. It already handles the scheduled research queue and durable job state. PR #99 adds a bounded `/v1/chat/completions` route behind the existing shared server-to-server bearer token.
+3. **Inference provider A:** Cloudflare Workers AI through the Worker `AI` binding; the existing Python adapter can call the Worker chat route using an OpenAI-compatible base URL.
+4. **Inference provider B:** optional Google Gemini API or another explicitly configured OpenAI-compatible endpoint, only after account eligibility, privacy terms and quotas are checked.
+5. **Research runner:** GitHub Actions continues to execute the bounded Python metadata research job; it is not replaced by the chat endpoint.
+6. **Durable project data:** D1 remains the cloud queue/source-metadata store, while local SQLite remains the reference and portable archive. Do not treat ephemeral notebook or GPU disk as durable storage.
+7. **GitHub:** source of truth for code, issues, tests and deploy workflows.
 
-The existing Python API is not automatically deployable as a Cloudflare Worker. Treat Cloudflare Workers as a possible edge gateway/static frontend and Workers AI inference provider, not as a drop-in host for the whole Python/SQLite application. A separate compatible Python host or a deliberate API/data-layer port is required.
+The existing Worker is a lightweight control plane, not a full replacement for the Python research engine. The new chat route is inference-only and does not read or modify evidence. The current local mobile PWA is read-only and is not yet securely connected to the public Worker. Do not expose the shared automation token to a browser; add Cloudflare Access or user-specific sessions before mobile chat.
 
-## Provider A: Cloudflare Workers AI
+## Provider A: Cloudflare Workers AI through the existing Worker
+
+PR #99 adds an `AI` binding and authenticated `/v1/chat/completions` route to the existing `cloudflare/` Worker. It uses the configured `CHAT_MODEL` and returns an OpenAI-compatible response shape, so the existing Python model adapter can use the deployed Worker URL with `/v1` as its endpoint base. This route is server-to-server only until a separate user-session authentication layer is deployed.
+
+The existing control plane uses the `SYSTEM_API_TOKEN` secret for trusted automation. Do not put that token into the Android app or browser.
 
 The existing `OpenAICompatibleChatModel` can call Workers AI without a new SDK:
 
@@ -94,15 +99,17 @@ Do not rotate identities, create accounts, or evade quotas to obtain more free c
 - Provider failover composition with deterministic tests.
 
 ### Phase 2 — cloud provider account setup
-- Create/verify a Cloudflare account and Workers AI access.
-- Store the account ID and API token in the deployment secret manager.
-- Run one smoke test and the starter benchmark against the actual account/model.
-- Measure actual quota use and latency before selecting a default model.
+- Reuse the existing D1 database ID and Cloudflare Worker configuration; do not create a duplicate database.
+- Confirm the owner’s Cloudflare free plan and Workers AI access.
+- Configure the existing `SYSTEM_API_TOKEN` and `GITHUB_DISPATCH_TOKEN` Worker secrets and the matching GitHub Actions repository secrets through the documented manual deployment workflow.
+- Deploy the Worker only through the explicit `DEPLOY` confirmation workflow.
+- Verify `/health`, then authenticated queue operations and the new chat endpoint using a synthetic prompt.
+- Run the starter benchmark against the actual account/model; measure real quota use and latency before selecting a default.
 
 ### Phase 3 — Android interface
-- Make the existing web interface responsive and installable as a PWA.
-- Add authenticated API sessions and server-side provider routing.
-- Ensure the browser can never call a provider directly with a secret.
+- Reuse the existing responsive/installable PWA, but add a proper cloud-facing interface rather than exposing the read-only local database API.
+- Add Cloudflare Access or user-specific API sessions and scoped permissions before allowing browser access to chat or private data.
+- Ensure the browser can never call a provider directly with a secret or receive the shared automation token.
 
 ### Phase 4 — durable research service
 - Host the Python API on a free-compatible Python service only after verifying its current sleeping, storage, outbound-network and usage rules.
