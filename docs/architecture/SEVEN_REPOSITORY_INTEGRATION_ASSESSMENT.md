@@ -1,6 +1,6 @@
 # Seven-repository integration assessment
 
-**Status:** Architecture assessment; no third-party runtime dependency has been added yet.
+**Status:** Architecture assessment with isolated prototypes now present on `main`. The Graphiti projection has no Graphiti dependency or service connection; the LangGraph workflow adapter is optional (`.[langgraph]`) and is covered by CI. Docling and Ragas remain evaluation-only; Qdrant, Cognee and LlamaIndex remain deferred. No external graph/vector memory service is deployed.
 **Branch:** `research/seven-repo-integration-assessment`
 **Purpose:** Evaluate the seven user-forked repositories against the existing PROJECT-SYSTEM architecture and define a low-risk adoption sequence.
 
@@ -11,8 +11,8 @@ Do not combine all seven frameworks or replace the existing evidence-aware core.
 Recommended order:
 
 1. **Docling — pilot first for document parsing.** Evaluate it against the existing EPUB/email intake path, especially EPUB, PDF, DOCX and email formats. Preserve original file hashes, permission basis, book/chapter locators and parser-version metadata. The current EPUB indexer should remain the fallback until parity is demonstrated.
-2. **Graphiti — pilot temporal relationship memory.** Evaluate a graph projection of reviewed entities and claims, with source IDs and validity intervals. The existing SQLite claim/evidence store remains canonical; graph facts must link back to evidence and never replace source passages.
-3. **LangGraph — orchestration candidate.** Use only for durable multi-step workflows with explicit state, checkpoints, retries and human-review gates. Keep current bounded Python workflows as the baseline and do not let graph nodes grant tools, credentials or permissions.
+2. **Graphiti — portable projection prototype implemented.** The current adapter exports reviewed claim/source relationships to JSON, preserving source locators and leaving validity intervals unknown unless established. Evaluate import into an isolated Graphiti instance only after the service, model, embedding, privacy and cost requirements are reviewed.
+3. **LangGraph — optional workflow adapter implemented.** The adapter reuses existing specialist/reviewer interfaces and pauses for explicit human approval. Keep sequential Python orchestration as the baseline; production use still requires a durable checkpointer, restart/replay tests, retention controls and operational limits. Graph nodes cannot grant tools, credentials or permissions.
 4. **Ragas — evaluation candidate.** Compare its retrieval/answer metrics with the existing benchmark. Retain the project's reviewed held-out questions, expected evidence IDs, citation-support checks and regression gates as authoritative.
 5. **Qdrant — optional scale-out vector backend.** Do not deploy it until the current SQLite FTS plus optional semantic retriever is benchmarked and shown inadequate. Keep lexical retrieval and provenance filters even if a vector store is added.
 6. **Cognee — alternative memory-stack benchmark, not an immediate dependency.** It overlaps with Graphiti, vector storage and orchestration. Run a small comparative experiment against the existing layered-memory design before deciding whether any specific Cognee component is worth adopting.
@@ -29,6 +29,13 @@ Recommended order:
 | [Cognee](https://github.com/topoteretes/cognee) | Integrated graph/vector/relational memory and ingestion/recall pipelines | Benchmark as an alternative, not alongside Graphiti by default | Broad overlap with Graphiti, Qdrant and current SQLite memory; validate data export, deletion, permissions and provenance |
 | [Docling](https://github.com/docling-project/docling) | Local parsing of EPUB, PDF, Office documents, email and other formats into structured representations | Highest-priority parser pilot | Large dependency/model footprint; verify EPUB chapter boundaries, deterministic output, resource use and source locators |
 | [Ragas](https://github.com/vibrantlabsai/ragas) | RAG/LLM evaluation metrics and test-set generation | Compare against current evaluation suite | LLM-judge metrics can be noisy; preserve deterministic, human-reviewed evidence tests |
+
+## Implementation status update — 2026-12-21
+
+- `src/project_system/graphiti_projection.py` and its tests are on `main`. This is a local JSON projection only; it does not connect to a Graphiti service.
+- `src/project_system/langgraph_workflow.py` and its tests are on `main`; `langgraph` is an optional dependency and the Python test workflow installs it. A production durable checkpointer and restart-recovery validation remain outstanding.
+- `docs/architecture/DOCLING_PILOT_A.md` remains design-only; no Docling package or parser comparison has been run.
+- `docs/architecture/RAGAS_EVALUATION_AND_SCALEOUT_GATES.md` remains a protocol; no Ragas evaluation has been run. Qdrant, Cognee and LlamaIndex remain deferred pending measured need.
 
 ## Target architecture
 

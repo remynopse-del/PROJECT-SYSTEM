@@ -3,7 +3,7 @@
 **Verified against repository state:** 2026-12-21  
 **Repository:** `remynopse-del/PROJECT-SYSTEM`  
 **Default branch:** `main`  
-**Main commit reviewed:** `302e5e9d26915d36a8effd02ed90aefa9074df22`
+**Main commit reviewed:** `0d8d4d910ee01007b2438ca8d86eeab7afacfe2e`
 
 This file is the operational status record. It distinguishes code in the repository from services that have actually been deployed and observed running.
 
@@ -37,7 +37,7 @@ The real-world System mission and research programme are documented. Local evide
 - The Scofox scheduled-research workflow file exists and GitHub reports it as active.
 - On the current `main` commit, the Python tests, Python quality matrix, Python quality pilot, Python type-checker comparison, and Cloudflare Worker type-check completed successfully. These CI checks validate code only; they do not prove that the cloud research schedule ran.
 - `cloudflare/wrangler.toml` contains the owner-supplied D1 database ID `e9b044a4-04e7-450a-bec5-e9ce40e0c06d`. This is configuration evidence only; it does not prove the remote database exists, migrations were applied, or the Worker was deployed.
-- `cloudflare/README.md` still contains outdated setup text claiming the D1 ID is a placeholder and that no database ID exists; it needs to be aligned with the configured ID. The repository connector cannot reveal secret values or verify that required repository secrets are configured.
+- `cloudflare/README.md` now reflects the configured D1 ID and the corrected owner-led deployment sequence. The repository connector cannot reveal secret values or verify that required repository secrets are configured.
 - The runner is explicitly metadata-only: it queries public catalogue APIs, stores bibliographic records, downloads no article full text, and makes no model calls.
 - The user's Science-Gym fork is `https://github.com/remynopse-del/Science-gym`; GitHub identifies `Pibborn/Science-gym` as its parent. Its `main` branch was identical to upstream at review time (no fork-only commits). The benchmark source is available in the fork, but it is not yet wired into PROJECT-SYSTEM or executed as a reproducible benchmark.
 - The source tree contains many feature and research branches. Their existence does not mean their work is merged, tested, or part of `main`. Each candidate must be compared with main, reviewed for overlap, and tested before adoption.
@@ -112,7 +112,7 @@ Scofox has a documented mission, a meaningful local prototype, and cloud automat
 
 ## Review update — 2026-12-21
 
-- PR #93 is merged into `main`; the manual deployment workflow is present and requires the explicit `DEPLOY` confirmation input.
+- PR #93 and the status/setup correction PR #94 are merged into `main`; the manual deployment workflow is present and requires the explicit `DEPLOY` confirmation input.
 - All five latest main-branch checks after that merge completed successfully: Python tests, Python quality matrix, Python quality pilot, Python type-checker comparison, and Cloudflare Worker type-check.
 - The repository currently has one open pull request (#72) and 87 branches. Branch presence is not adoption; candidate work must be compared with current `main` and tested before merging.
 - The configured D1 ID is present in Wrangler configuration. No deployment workflow run or successful scheduled research run has been verified in the latest Actions history inspected.
