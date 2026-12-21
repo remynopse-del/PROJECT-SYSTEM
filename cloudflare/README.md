@@ -6,7 +6,7 @@ This folder contains the first provider adapter scaffold for the free-first arch
 
 - Worker: lightweight authenticated API and queue coordinator.
 - D1: durable cloud-side job and control state.
-- GitHub Actions: bounded Python research runner (a separate milestone).
+- GitHub Actions: bounded Python research runner, triggered by the Cloudflare schedule.
 - Local SQLite: portable archive and contract-test adapter.
 
 ## Routes
@@ -56,9 +56,5 @@ Do not create or upgrade a paid plan. If the account requires a paid plan, stop 
 
 - Add adapter contract tests against D1 local mode.
 - Add lease heartbeat and owner-checked cancellation.
-- Add audit trail and API rate limits.
-- Add D1 adapter contract tests in local D1 mode.
-- Add lease heartbeat and owner-checked cancellation.
-- Add audit trail and API rate limits.
+- Add an audit trail and API rate limits.
 - Add dashboard-specific authentication before exposing private data.
-- Add user-facing dashboard authentication before exposing private data.
