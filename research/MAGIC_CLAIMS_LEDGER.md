@@ -34,6 +34,23 @@
 | CLM-008 | A particular magical entity or metaphysical agent exists independently of human belief. | Metaphysical/extraordinary | Not testable as stated | Define a narrower observable prediction if one is claimed; keep theological/philosophical interpretation distinct. |
 | CLM-009 | A fictional spell, mana pool, class or System can be implemented as a consistent game mechanic. | Fictional mechanic | Design task | Formal rules, deterministic tests, balancing and simulation evaluation; no inference about real-world magic. |
 
+
+## Global supernatural case categories
+
+Use these as case families for future records; each specific event or claim needs its own stable ID and operational definition.
+
+- Apparition/haunting/poltergeist report: document witness experience, timing, environmental conditions, contemporaneous records and alternatives separately from a ghost interpretation.
+- Mediumship/spirit communication: distinguish subjective experience, historical practice, information claims and controlled blinded tests.
+- Telepathy/clairvoyance/remote viewing/precognition: preregister target selection, prevent information leakage, use blinded scoring and compare with base rates.
+- Psychokinesis/mind-matter: calibrated instruments, controls against vibration/static/heat/airflow/fraud, preregistered analysis and replication.
+- Near-death/out-of-body: record clinical context, timing, medication, memory formation and independently verifiable perception claims without assuming a metaphysical conclusion.
+- UAP/UFO: preserve original sensor files, metadata, calibration, time synchronization, viewing geometry and aviation/weather/astronomy context.
+- Cryptid/unknown animal: provenance of biological samples, chain of custody, genetic reference databases, expert taxonomy and ecological plausibility.
+- Reincarnation/past-life memory: interview timing, prior exposure, family/social information channels, independent records and cultural context.
+- Anomalous healing/miracle: defined clinical outcomes, appropriate ethics/clinical oversight, baseline rates and standard care; never delay treatment.
+- Mystical/religious/entity encounters: document the experience and cultural/theological interpretation without collapsing distinct traditions into one ontology.
+- Unexplained physical/environmental event: raw measurements, calibration, independent instruments, environmental controls and replication.
+
 ## Promotion rules
 
 1. A historical source is not proof of the effect it describes.
