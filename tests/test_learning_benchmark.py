@@ -77,3 +77,40 @@ def test_duplicate_task_for_same_strategy_is_rejected():
 def test_empty_benchmark_is_rejected():
     with pytest.raises(ValueError, match="no records"):
         evaluate([])
+
+
+
+def test_evaluate_reports_category_metrics():
+    metrics = evaluate([
+        row(task_id="a", category="temporal", split="held_out"),
+        row(task_id="b", category="abstention", expected="unknown", predicted="unknown"),
+    ])["strategies"]["episodic"]
+    assert metrics["category_metrics"]["temporal"]["tasks"] == 1
+    assert metrics["category_metrics"]["temporal"]["held_out_accuracy"] == 1.0
+    assert metrics["category_metrics"]["abstention"]["accuracy"] == 1.0
+
+
+def test_evaluate_reports_abstention_precision_recall():
+    metrics = evaluate([
+        row(task_id="a", should_abstain=True, abstained=True),
+        row(task_id="b", expected="south", predicted="south",
+            should_abstain=False, abstained=True),
+        row(task_id="c", expected="west", predicted="west",
+            should_abstain=True, abstained=False),
+    ])["strategies"]["episodic"]["abstention"]
+    assert metrics["tasks"] == 3
+    assert metrics["accuracy"] == pytest.approx(1 / 3)
+    assert metrics["precision"] == pytest.approx(1 / 2)
+    assert metrics["recall"] == pytest.approx(1 / 2)
+    assert metrics["false_abstentions"] == 1
+    assert metrics["missed_abstentions"] == 1
+
+
+def test_abstention_fields_must_be_supplied_together():
+    with pytest.raises(ValueError, match="supplied together"):
+        score_record(row(should_abstain=True))
+
+
+def test_abstention_fields_must_be_boolean():
+    with pytest.raises(ValueError, match="must be a boolean"):
+        score_record(row(should_abstain="yes", abstained=True))
