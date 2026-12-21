@@ -3,7 +3,7 @@
 **Verified against repository state:** 2026-12-21  
 **Repository:** `remynopse-del/PROJECT-SYSTEM`  
 **Default branch:** `main`  
-**Main commit reviewed:** `302e5e9d26915d36a8effd02ed90aefa9074df22`
+**Main commit reviewed:** `0d8d4d910ee01007b2438ca8d86eeab7afacfe2e`
 
 This file is the operational status record. It distinguishes code in the repository from services that have actually been deployed and observed running.
 
@@ -112,7 +112,7 @@ Scofox has a documented mission, a meaningful local prototype, and cloud automat
 
 ## Review update — 2026-12-21
 
-- PR #93 is merged into `main`; the manual deployment workflow is present and requires the explicit `DEPLOY` confirmation input.
+- PR #93 and the status/setup correction PR #94 are merged into `main`; the manual deployment workflow is present and requires the explicit `DEPLOY` confirmation input.
 - All five latest main-branch checks after that merge completed successfully: Python tests, Python quality matrix, Python quality pilot, Python type-checker comparison, and Cloudflare Worker type-check.
 - The repository currently has one open pull request (#72) and 87 branches. Branch presence is not adoption; candidate work must be compared with current `main` and tested before merging.
 - The configured D1 ID is present in Wrangler configuration. No deployment workflow run or successful scheduled research run has been verified in the latest Actions history inspected.
