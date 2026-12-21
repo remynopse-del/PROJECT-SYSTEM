@@ -1,4 +1,4 @@
-"""Run one bounded, metadata-only Scofox research cycle.
+"""Run one bounded, metadata-only Scofox research job from the durable queue.
 
 This runner never downloads article full text or executes discovered code. It
 uses public scholarly catalogue APIs and stores only bibliographic metadata.
@@ -39,10 +39,10 @@ def topic_for_day(day: datetime) -> str:
     return TOPICS[day.date().toordinal() % len(TOPICS)]
 
 
-def post_sources(base_url: str, token: str, items: list[dict]) -> dict:
+def api_request(base_url: str, token: str, path: str, payload: dict) -> dict:
     request = Request(
-        base_url.rstrip("/") + "/v1/sources/batch",
-        data=json.dumps({"items": items}).encode("utf-8"),
+        base_url.rstrip("/") + path,
+        data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": "Bearer " + token,
             "Content-Type": "application/json",
@@ -52,7 +52,8 @@ def post_sources(base_url: str, token: str, items: list[dict]) -> dict:
         method="POST",
     )
     with urlopen(request, timeout=30) as response:
-        return json.loads(response.read())
+        content = response.read()
+        return json.loads(content) if content else {}
 
 
 def run_cycle(now: datetime | None = None) -> dict:
@@ -64,55 +65,110 @@ def run_cycle(now: datetime | None = None) -> dict:
     if not base_url.startswith("https://"):
         raise RuntimeError("SCOFOX_CONTROL_URL must use HTTPS.")
 
-    topic = topic_for_day(now)
-    found: list[dict] = []
-    failures: list[dict] = []
-    counts: dict[str, int] = {}
-    for name, provider_type in PROVIDERS.items():
-        try:
-            results = provider_type().search(topic, limit=5)
-            counts[name] = len(results)
-            for result in results:
-                if not result.external_id:
-                    continue
-                found.append({
-                    "title": result.title,
-                    "url": result.url,
-                    "publisher": result.publisher,
-                    "published_at": result.published_at,
-                    "provider": result.provider,
-                    "external_id": result.external_id,
-                    "origin_id": result.external_id,
-                })
-        except (HTTPError, URLError, TimeoutError, ValueError, OSError) as exc:
-            failures.append({"provider": name, "error": type(exc).__name__})
-            counts[name] = 0
+    run_id = os.environ.get("GITHUB_RUN_ID", "local")
+    worker_id = "github-actions:" + run_id
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        api_request(base_url, token, "/v1/jobs", {
+            "job_type": "research.metadata",
+            "payload": {"scheduled_at": now.isoformat()},
+            "idempotency_key": "manual-research:" + run_id,
+            "max_attempts": 3,
+        })
 
-    report = {
-        "system": "Scofox",
-        "run_at": now.isoformat(),
-        "topic": topic,
-        "provider_counts": counts,
-        "candidate_records": len(found),
-        "provider_failures": failures,
-        "evidence_class": "bibliographic_metadata_only",
-        "full_text_downloaded": False,
-        "model_calls": 0,
-    }
+    claim = api_request(base_url, token, "/v1/jobs/claim", {
+        "worker_id": worker_id,
+        "lease_seconds": 900,
+    })
+    job = claim.get("job")
+    if job is None:
+        report = {
+            "system": "Scofox",
+            "run_at": now.isoformat(),
+            "status": "idle",
+            "paused": bool(claim.get("paused", False)),
+            "message": "No queued research job was available.",
+            "model_calls": 0,
+            "full_text_downloaded": False,
+        }
+        Path("scofox-research-report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8"
+        )
+        return report
+
+    job_id = job["job_id"]
+    try:
+        if job.get("job_type") != "research.metadata":
+            raise RuntimeError("Runner received a job type it is not authorised to execute.")
+        payload = job.get("payload") or {}
+        scheduled_at = payload.get("scheduled_at")
+        research_date = datetime.fromisoformat(scheduled_at.replace("Z", "+00:00")) if isinstance(scheduled_at, str) else now
+        topic = payload.get("topic") if isinstance(payload.get("topic"), str) else topic_for_day(research_date)
+
+        found: list[dict] = []
+        failures: list[dict] = []
+        counts: dict[str, int] = {}
+        for name, provider_type in PROVIDERS.items():
+            try:
+                results = provider_type().search(topic, limit=5)
+                counts[name] = len(results)
+                for result in results:
+                    if not result.external_id:
+                        continue
+                    found.append({
+                        "title": result.title,
+                        "url": result.url,
+                        "publisher": result.publisher,
+                        "published_at": result.published_at,
+                        "provider": result.provider,
+                        "external_id": result.external_id,
+                        "origin_id": result.external_id,
+                    })
+            except (HTTPError, URLError, TimeoutError, ValueError, OSError) as exc:
+                failures.append({"provider": name, "error": type(exc).__name__})
+                counts[name] = 0
+
+        if not found and failures:
+            raise RuntimeError("All catalogue providers failed; no records were submitted.")
+        storage = api_request(base_url, token, "/v1/sources/batch", {"items": found[:50]}) if found else {
+            "received": 0, "inserted": 0, "duplicates": 0
+        }
+        report = {
+            "system": "Scofox",
+            "run_at": now.isoformat(),
+            "job_id": job_id,
+            "topic": topic,
+            "provider_counts": counts,
+            "candidate_records": len(found),
+            "provider_failures": failures,
+            "storage_result": storage,
+            "evidence_class": "bibliographic_metadata_only",
+            "full_text_downloaded": False,
+            "model_calls": 0,
+        }
+        api_request(base_url, token, f"/v1/jobs/{job_id}/complete", {
+            "worker_id": worker_id,
+            "result": {
+                "topic": topic,
+                "candidate_records": len(found),
+                "storage_result": storage,
+                "provider_failures": failures,
+            },
+        })
+    except Exception as exc:
+        try:
+            api_request(base_url, token, f"/v1/jobs/{job_id}/fail", {
+                "worker_id": worker_id,
+                "error": type(exc).__name__ + ": " + str(exc)[:700],
+            })
+        except Exception:
+            # The lease expires and becomes reclaimable if the control plane is down.
+            pass
+        raise
+
     Path("scofox-research-report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    if not found and failures:
-        raise RuntimeError("All catalogue providers failed; no records were submitted.")
-    if found:
-        report["storage_result"] = post_sources(base_url, token, found[:50])
-        Path("scofox-research-report.json").write_text(
-            json.dumps(report, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-    else:
-        report["storage_result"] = {"received": 0, "inserted": 0, "duplicates": 0}
     return report
 
 
