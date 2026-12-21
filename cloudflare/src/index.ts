@@ -1,6 +1,8 @@
 interface Env {
   DB: D1Database;
   SYSTEM_API_TOKEN: string;
+  GITHUB_DISPATCH_TOKEN: string;
+  GITHUB_REPOSITORY: string;
 }
 
 interface D1Database {
@@ -72,7 +74,7 @@ function publicJob(row: JobRow) {
   };
 }
 
-async function recordUsage(env: Env, field: "api_requests" | "jobs_claimed" | "jobs_completed" | "quota_paused") {
+async function recordUsage(env: Env, field: "api_requests" | "jobs_claimed" | "jobs_completed" | "quota_paused" | "dispatches_sent" | "dispatch_failures") {
   const now = new Date().toISOString(), day = now.slice(0, 10);
   await env.DB.prepare(`
     INSERT INTO system_usage_daily (usage_day, ${field}, updated_at)
@@ -94,6 +96,46 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (!await authorised(request, env)) return json({ error: "unauthorised" }, 401);
   await recordUsage(env, "api_requests");
   const now = new Date().toISOString();
+
+
+  if (request.method === "POST" && url.pathname === "/v1/sources/batch") {
+    const body = await bodyObject(request);
+    if (!body || !Array.isArray(body.items) || body.items.length < 1 || body.items.length > 50) {
+      return json({ error: "items must be an array containing 1..50 source records" }, 400);
+    }
+    const rows: Array<{source_id:string;title:string;url:string|null;publisher:string;published_at:string|null;accessed_at:string;provider:string;external_id:string;origin_id:string}> = [];
+    for (const raw of body.items) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return json({ error: "each source must be an object" }, 400);
+      const item = raw as Record<string, unknown>;
+      const provider = item.provider;
+      const title = item.title;
+      const externalId = item.external_id;
+      if (typeof provider !== "string" || !["crossref", "openalex", "arxiv"].includes(provider)) return json({ error: "unsupported metadata provider" }, 400);
+      if (typeof title !== "string" || !title.trim() || title.length > 1000) return json({ error: "invalid source title" }, 400);
+      if (typeof externalId !== "string" || !externalId.trim() || externalId.length > 500) return json({ error: "invalid source external_id" }, 400);
+      const rawUrl = item.url;
+      if (rawUrl !== null && rawUrl !== undefined && typeof rawUrl !== "string") return json({ error: "invalid source URL" }, 400);
+      if (typeof rawUrl === "string") {
+        try { const parsed = new URL(rawUrl); if (!["http:", "https:"].includes(parsed.protocol)) return json({ error: "source URL must use HTTP(S)" }, 400); }
+        catch { return json({ error: "source URL must be absolute HTTP(S)" }, 400); }
+      }
+      const publisher = typeof item.publisher === "string" ? item.publisher.slice(0, 500) : "";
+      const publishedAt = typeof item.published_at === "string" ? item.published_at.slice(0, 50) : null;
+      const originId = typeof item.origin_id === "string" ? item.origin_id.slice(0, 500) : "";
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(provider + "|" + externalId.trim()));
+      const sourceId = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+      rows.push({ source_id: sourceId, title: title.trim(), url: typeof rawUrl === "string" ? rawUrl : null,
+        publisher, published_at: publishedAt, accessed_at: now, provider, external_id: externalId.trim(), origin_id: originId });
+    }
+    const statements = rows.map(row => env.DB.prepare(`
+      INSERT OR IGNORE INTO system_sources
+      (source_id, title, url, publisher, published_at, accessed_at, provider, external_id, origin_id)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).bind(row.source_id, row.title, row.url, row.publisher, row.published_at, row.accessed_at, row.provider, row.external_id, row.origin_id));
+    const results = await env.DB.batch(statements);
+    const inserted = results.reduce((sum, result) => sum + (result.meta?.changes || 0), 0);
+    return json({ received: rows.length, inserted, duplicates: rows.length - inserted });
+  }
 
   if (request.method === "GET" && url.pathname === "/v1/status") {
     const [control, usage, counts] = await Promise.all([
@@ -200,8 +242,50 @@ async function handle(request: Request, env: Env): Promise<Response> {
   return json({ error: "not found" }, 404);
 }
 
+
+interface ScheduledController {
+  cron: string;
+  scheduledTime: number;
+}
+interface ExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
+}
+
+async function dispatchResearch(env: Env, controller: ScheduledController): Promise<void> {
+  if (!env.GITHUB_DISPATCH_TOKEN || !env.GITHUB_REPOSITORY) {
+    console.warn("Scofox scheduler is not configured; no dispatch attempted.");
+    return;
+  }
+  try {
+    const response = await fetch(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/dispatches`, {
+      method: "POST",
+      headers: {
+        "authorization": `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+        "accept": "application/vnd.github+json",
+        "x-github-api-version": "2022-11-28",
+        "user-agent": "Scofox-Control-Plane"
+      },
+      body: JSON.stringify({
+        event_type: "scofox_research_tick",
+        client_payload: {
+          scheduled_at: new Date(controller.scheduledTime).toISOString(),
+          cron: controller.cron
+        }
+      })
+    });
+    await recordUsage(env, response.ok ? "dispatches_sent" : "dispatch_failures");
+    if (!response.ok) console.error("Scofox scheduled dispatch failed with HTTP", response.status);
+  } catch (error) {
+    await recordUsage(env, "dispatch_failures");
+    console.error("Scofox scheduled dispatch failed; queued work remains untouched.", String(error));
+  }
+}
+
 export default {
   fetch(request: Request, env: Env): Promise<Response> {
     return handle(request, env);
+  },
+  scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): void {
+    ctx.waitUntil(dispatchResearch(env, controller));
   }
 };
