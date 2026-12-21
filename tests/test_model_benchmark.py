@@ -30,6 +30,32 @@ def test_load_cases_rejects_invalid_case(tmp_path):
         raise AssertionError("Expected invalid case to fail")
 
 
+def test_load_cases_rejects_duplicate_ids_and_non_string_checks(tmp_path):
+    path = tmp_path / "cases.jsonl"
+    path.write_text(
+        '{"id":"same","prompt":"one"}\n'
+        '{"id":"same","prompt":"two"}\n',
+        encoding="utf-8",
+    )
+    try:
+        load_cases(path)
+    except ValueError as exc:
+        assert "duplicate case id" in str(exc)
+    else:
+        raise AssertionError("Expected duplicate ID to fail")
+
+    path.write_text(
+        '{"id":"bad-check","prompt":"question","expected_all":[3]}\n',
+        encoding="utf-8",
+    )
+    try:
+        load_cases(path)
+    except ValueError as exc:
+        assert "non-empty strings" in str(exc)
+    else:
+        raise AssertionError("Expected invalid check phrase to fail")
+
+
 def test_run_benchmark_reports_per_case_results():
     class FakeModel:
         def generate(self, *, system, prompt):
@@ -42,3 +68,28 @@ def test_run_benchmark_reports_per_case_results():
     assert report["cases"] == 1
     assert report["passed"] == 1
     assert report["pass_rate"] == 1.0
+
+
+def test_run_benchmark_uses_true_median_and_sanitizes_provider_errors(monkeypatch):
+    import project_system.model_benchmark as benchmark
+
+    ticks = iter([0.0, 0.001, 1.0, 1.004, 2.0, 2.002])
+    monkeypatch.setattr(benchmark.time, "perf_counter", lambda: next(ticks))
+
+    class FakeModel:
+        def generate(self, *, system, prompt):
+            if prompt == "fail":
+                raise RuntimeError("sensitive provider response with token=secret")
+            return "ok"
+
+    report = run_benchmark(
+        FakeModel(),
+        [
+            {"id": "a", "prompt": "pass"},
+            {"id": "b", "prompt": "fail"},
+            {"id": "c", "prompt": "pass"},
+        ],
+    )
+    assert report["median_latency_ms"] == 2.0
+    assert "secret" not in str(report)
+    assert report["results"][1]["passed"] is False
