@@ -8,6 +8,7 @@
 - User fork: https://github.com/remynopse-del/Science-gym
 - Upstream parent: https://github.com/Pibborn/Science-gym
 - Default branch: `main`
+- Fork comparison at review time: identical to upstream (`Pibborn/Science-gym`), with zero fork-only commits; therefore the fork currently serves as the user's own tracked copy rather than a modified implementation.
 - Fork metadata identifies the upstream repository as both `parent` and `source`.
 - The fork's `pyproject.toml` declares package version `0.3.0`, Python `>=3.9`, and `GPL-3.0-only`; `sciencegym/__init__.py` currently reports `0.1.0`. Resolve this version mismatch before pinning a release.
 - The package declares a large dependency set, including Gym/Gymnasium, NumPy, pandas, Weights & Biases, TensorBoard, Stable-Baselines3, PyTorch, Pygame, Box2D, OpenCV, SymPy and PySR. Most are not appropriate for PROJECT-SYSTEM's core install or a mobile-first lightweight setup.
