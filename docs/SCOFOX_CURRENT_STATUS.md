@@ -1,119 +1,132 @@
 # Scofox current status
 
-**Verified against repository state:** 2026-12-21  
+**Verified:** 2026-12-21 against GitHub, Cloudflare dashboard, Workers Builds, and a successful GitHub Actions research run.  
 **Repository:** `remynopse-del/PROJECT-SYSTEM`  
 **Default branch:** `main`  
-**Main commit reviewed:** `302e5e9d26915d36a8effd02ed90aefa9074df22`
+**Latest reviewed deployment commit:** `0279f202fd22997930097f92e05e0633b7182150`
 
-This file is the operational status record. It distinguishes code in the repository from services that have actually been deployed and observed running.
+This is the operational status record. It distinguishes code in the repository from services actually deployed and observed running.
 
 ## Executive status
 
-**Scofox is a substantial software prototype with a merged cloud-runtime scaffold. It is not yet a continuously running cloud service.**
+**Scofox now has a live Cloudflare control plane and a verified end-to-end metadata research cycle.** The production Worker is deployed at [scofox-control-plane.remynopse.workers.dev](https://scofox-control-plane.remynopse.workers.dev). Its public health endpoint returned HTTP 200 with D1 reachable. The D1 database exists, its initial migration is applied, runtime/API secrets are configured, and the GitHub Actions runner completed a manual research cycle that stored 15 bibliographic records.
 
-The real-world System mission and research programme are documented. Local evidence and simulation capabilities exist. The Cloudflare Worker, D1 schema, Cron configuration, durable queue, and GitHub Actions runner are in the repository, and the D1 database identifier is now configured in `cloudflare/wrangler.toml`. The Worker deployment, remote migration state, secrets, and live endpoint remain unverified. No successful scheduled Scofox research cycle has been verified.
+The daily schedule is configured but its first scheduled run has not yet been observed. The cloud runner remains metadata-only: it does not download full text, make model calls, synthesize research, or retrain a model.
+
+## Verified deployment
+
+| Component | Verified state |
+|---|---|
+| Cloudflare Worker | `scofox-control-plane` deployed; URL: https://scofox-control-plane.remynopse.workers.dev |
+| Latest Worker version | `09f58a89-cdc0-459e-a309-1743245fa36b` |
+| Worker health | `GET /health` returned HTTP 200: `{"status":"ok","service":"scofox-control-plane","storage":"reachable"}` |
+| D1 database | `scofox-system-db`, ID `54b9cd55-d839-4318-aa81-c3e75d91148a` |
+| D1 schema | `0001_initial.sql` applied successfully; latest deploy reports no pending migrations |
+| Worker bindings | `DB`, `AI`, `CHAT_MODEL`; repository configuration no longer needs a GitHub dispatch token |
+| Worker secret | Encrypted production secret `SYSTEM_API_TOKEN` configured |
+| GitHub repository secrets | `SCOFOX_CONTROL_URL` and `SCOFOX_API_TOKEN` configured; values remain masked |
+| Deployment | Cloudflare Workers Builds connected to only `remynopse-del/PROJECT-SYSTEM`, branch `main`, root `cloudflare` |
+| Build token | `PROJECT-SYSTEM-WORKERS-BUILDS`, narrowed to Account Settings Read, D1 Edit, Workers Scripts Edit, User Details Read, and Memberships Read; no Zone policy |
+| Preview exposure | `preview_urls = false`; Workers Builds preview builds disabled |
+| Monthly spend | No paid upgrade or paid service was initiated |
+
+## End-to-end research test
+
+GitHub Actions run [#50798230853](https://github.com/remynopse-del/PROJECT-SYSTEM/actions/runs/50798230853) completed successfully on 2026-12-21.
+
+- Trigger: manual `workflow_dispatch` on `main`.
+- Job: `research`, success.
+- Research topic: `agent reliability evaluation and tool use`.
+- Providers: Crossref 5, OpenAlex 5, arXiv 5.
+- Candidate records: 15.
+- Stored in D1: 15 inserted, 0 duplicates.
+- Provider failures: none.
+- Evidence class: bibliographic metadata only.
+- Full text downloaded: no.
+- Model calls: 0.
+- Artifact: `scofox-research-report-50798230853` (30-day retention).
+
+The runner authenticated to the Worker, created/claimed/completed a durable queue job, and ingested source metadata. This verifies the shared API secret and authenticated D1 write path.
+
+## Scheduled operation
+
+- Cloudflare Cron Trigger: daily at **08:00 UTC**; enqueues an idempotent `research.metadata` job in D1.
+- GitHub Actions schedule: daily at **08:05 UTC**; claims and processes the queued job.
+- The Worker no longer requires a GitHub personal access token or repository-dispatch credential. The GitHub runner uses its own schedule, so no `GITHUB_DISPATCH_TOKEN` is required.
+- The manual end-to-end run succeeded. The first naturally scheduled run is still pending verification.
 
 ## Status by capability
 
 | Capability | Status | What this means |
 |---|---|---|
-| Mission and safety charter | Implemented/documented | Real-world System ambition is explicit; evidence, consent, human oversight and capability limits remain mandatory. |
+| Mission and safety charter | Implemented/documented | Evidence, consent, human oversight and capability limits remain mandatory. |
 | Local evidence/source/claim prototype | Implemented | SQLite-backed source/claim workflow and search exist; a production-grade normalized research ledger and full contradiction graph still need work. |
-| Scholarly catalogue ingestion | Implemented, metadata only | Crossref, OpenAlex and arXiv metadata can be queried; this is not full-text research or scientific synthesis. |
-| Research planner and bounded agents | Prototype | Proposed plans and agent workflows require review and evaluation. |
-| RPG/world simulation | Prototype | Deterministic game mechanics, encounter direction, ecology and NPC behaviours are simulations, not real creatures or environments. |
-| LitRPG canon extraction | Permission-gated prototype | Paraphrased mechanics and chapter provenance; coverage and source permissions must be checked per source. |
-| Cloudflare Worker/D1 control plane | Merged code, deployment unverified | Worker source, migration, routes, Cron and the owner-supplied D1 database ID are present in `main`. No live endpoint or remote migration is verified. |
-| Daily Cron and GitHub Actions runner | Workflow enabled in repository; not operationally verified | Workflow definition exists and is active in GitHub metadata. No successful scheduled run has been confirmed. |
-| Persistent offline research | Not running | Requires D1 creation, Worker deployment, secrets, GitHub repository secrets, and an end-to-end test. |
+| Scholarly catalogue ingestion | Implemented, metadata only | Crossref, OpenAlex and arXiv metadata are queried by the scheduled runner. This is not full-text research or scientific synthesis. |
+| Research planner and bounded agents | Prototype | Plans and agent workflows require review and evaluation. |
+| RPG/world simulation | Prototype | Deterministic game mechanics, encounters, ecology and NPC behaviours are simulations. |
+| LitRPG canon extraction | Permission-gated prototype | Paraphrased mechanics and chapter provenance; source permissions and coverage must be checked. |
+| Cloudflare Worker/D1 control plane | Deployed and health-checked | Live Worker, D1 binding, schema migration, secrets and authenticated API path verified. |
+| GitHub Actions research runner | Manual end-to-end run successful | One manual run stored 15 records. The first scheduled run remains to be observed. |
+| Persistent offline research | Scheduled, pending first automatic run | Cloudflare queues work daily; GitHub Actions is scheduled five minutes later to process it. |
 | Full-text synthesis and claim extraction | Not implemented in scheduled runner | Current cloud runner stores bibliographic metadata only and makes zero model calls. |
-| Science-Gym benchmark | User-owned upstream fork located; not integrated into PROJECT-SYSTEM | The user's public fork is `remynopse-del/Science-gym`, forked from `Pibborn/Science-gym`. A GitHub comparison found the fork's `main` identical to upstream at review time (zero fork-only commits). It is a separate repository; no adapter, dependency, benchmark execution, or run record is present in PROJECT-SYSTEM main. See the adoption assessment. |
+| Science-Gym benchmark | User-owned upstream fork located; not integrated | No adapter, benchmark execution, or run record is present in PROJECT-SYSTEM main. |
 | Earth digital twin | Research direction only | No integrated sensor/satellite pipeline or predictive digital twin is deployed. |
 | Mobile System dashboard | Local prototype only | The local web interface exists; secure public/cloud dashboard is not deployed. |
 
 ## Repository verification
 
-- The default branch is `main`; this review is current through merge commit `302e5e9d26915d36a8effd02ed90aefa9074df22` (PR #93).
-- The Scofox scheduled-research workflow file exists and GitHub reports it as active.
-- On the current `main` commit, the Python tests, Python quality matrix, Python quality pilot, Python type-checker comparison, and Cloudflare Worker type-check completed successfully. These CI checks validate code only; they do not prove that the cloud research schedule ran.
-- `cloudflare/wrangler.toml` contains the owner-supplied D1 database ID `e9b044a4-04e7-450a-bec5-e9ce40e0c06d`. This is configuration evidence only; it does not prove the remote database exists, migrations were applied, or the Worker was deployed.
-- `cloudflare/README.md` still contains outdated setup text claiming the D1 ID is a placeholder and that no database ID exists; it needs to be aligned with the configured ID. The repository connector cannot reveal secret values or verify that required repository secrets are configured.
-- The runner is explicitly metadata-only: it queries public catalogue APIs, stores bibliographic records, downloads no article full text, and makes no model calls.
-- The user's Science-Gym fork is `https://github.com/remynopse-del/Science-gym`; GitHub identifies `Pibborn/Science-gym` as its parent. Its `main` branch was identical to upstream at review time (no fork-only commits). The benchmark source is available in the fork, but it is not yet wired into PROJECT-SYSTEM or executed as a reproducible benchmark.
-- The source tree contains many feature and research branches. Their existence does not mean their work is merged, tested, or part of `main`. Each candidate must be compared with main, reviewed for overlap, and tested before adoption.
+- The latest reviewed deployment commit is `0279f202fd22997930097f92e05e0633b7182150`; related commits schedule the GitHub runner at 08:05 UTC and remove the GitHub dispatch-token dependency.
+- Cloudflare Workers Builds deploys from `main`, root directory `cloudflare`; type-check and production deploy succeeded.
+- The deploy command applies D1 migrations remotely before deploying the Worker.
+- The narrowed build token was tested with a fresh production build; D1 migration and Worker deployment both succeeded without permission errors.
+- The current cloud research runner queries public scholarly catalogue APIs, stores bibliographic metadata, downloads no article full text, and makes no model calls.
+- The GitHub Actions artifact preserves the run report for 30 days; source metadata and queue state persist in D1.
+- Feature/research branches are not automatically adopted. Compare, review, and test candidate work before merging.
 
-## Why offline operation is not active
+## Security and credential status
 
-The following owner-side steps must be completed or independently verified before a live deployment can be claimed:
+- The active Cloudflare build token is scoped to the single account and has five permissions: Account Settings Read, D1 Edit, Workers Scripts Edit, User Details Read, Memberships Read. No Zone policy remains.
+- The exposed credential previously pasted in chat, ending `121c`, did **not** appear in the current Cloudflare account's token list. Its origin/revocation elsewhere could not be verified; treat it as compromised and revoke it wherever it was issued.
+- Never paste secrets into chat, commit them, or expose them in logs. The shared system API secret is stored only as a Cloudflare encrypted Worker secret and GitHub encrypted repository secret.
+- Never embed `SYSTEM_API_TOKEN` in Android JavaScript, local storage, a PWA bundle, or a URL. Before direct browser/mobile access, add Cloudflare Access or another user-specific authentication/session layer, scoped roles, CSRF protection, audit events, and rate limiting.
 
-1. Confirm the Cloudflare account and that the configured D1 database ID belongs to it; do not create a duplicate database.
-2. Apply the tracked migrations to the configured D1 database.
-3. Configure `SYSTEM_API_TOKEN` and `GITHUB_DISPATCH_TOKEN` as Worker secrets.
-4. Add `SCOFOX_CONTROL_URL` and `SCOFOX_API_TOKEN` as GitHub Actions repository secrets.
-5. Deploy the Worker explicitly.
-6. Test health, authenticated queue operations, metadata ingestion, pause/resume, and recovery with synthetic data.
-7. Trigger one manual research cycle and verify the job, stored source records, report artifact, and resulting status.
-8. Confirm a scheduled run after the Cron time and verify the D1 queue and audit/report records.
+## Remaining engineering priorities
 
-Never paste secrets into chat, commit them, or expose them in logs. Do not create accounts, upgrade plans, or deploy without explicit owner approval. If a legitimate free tier is unavailable, keep the queue paused and preserve local data.
-
-## Immediate engineering priorities
-
-### P0 — Cloud research runtime and persistent learning while owner is away
-- Treat cloud setup and end-to-end verification as the first operational milestone. See cloudflare/CLOUD_RESEARCH_RUNTIME_PRIORITY_PLAN.md.
-- Keep the Worker as a lightweight scheduler/control plane, D1 as durable memory, and GitHub Actions as the bounded research runner; do not attempt to host a large language model inside the free Worker runtime.
-- Extend the current metadata-only runner in stages: lawful open-access discovery, full-text ingestion where permitted, page/section extraction, candidate claim records, contradiction search, and source-grounded reports.
-- Add deployment/run verification rather than inferring liveness from workflow existence.
-- Finish D1/local adapter contract tests, lease heartbeat/recovery, audit records, rate limits and secure dashboard authentication.
-- Make missing credentials fail clearly without losing queued work; pause on quotas and never silently spend.
-- Keep model inference/retraining explicitly out of scope until a separate no-cost/privacy/permissions path is verified. Persistent knowledge-base updates are not model retraining.
+### P0 — Verify the first automatic daily run
+- Confirm Cloudflare enqueues the daily job at 08:00 UTC and GitHub Actions claims it at 08:05 UTC.
+- Verify queue completion, stored records, report artifact, and retry behaviour.
+- Keep the current free-tier limits visible; pause on quota exhaustion and never silently spend.
 
 ### P1 — Research memory and evidence ledger
 - Stable source identity, canonical URL/DOI, provider IDs, content hash where lawful, version, publication/access dates, rights/access basis and retrieval timestamp.
 - Claims with operational definition, scope, source locator, evidence class, support/refutation links, confidence rationale, uncertainty, replication status and falsification criteria.
-- Explicit links for duplicate sources, shared evidence chains, contradictions, corrections and superseded claims.
-- Preserve negative results and source independence; do not treat repeated reporting of one original source as independent confirmation.
+- Explicit links for duplicates, shared evidence chains, contradictions, corrections and superseded claims.
+- Preserve negative results and source independence; repeated reporting of one source is not independent confirmation.
 
 ### P1 — Scientific discovery benchmark
-- Use the user's existing Science-Gym fork at `https://github.com/remynopse-del/Science-gym` as the benchmark source, after isolated dependency and license review.
-- Begin with one simple environment and a transparent random/baseline policy, then compare a bounded agent.
+- Review the user's Science-Gym fork at `https://github.com/remynopse-del/Science-gym` for dependency isolation and license compatibility.
+- Start with one simple environment and a transparent random/baseline policy, then compare a bounded agent.
 - Store experiment designs, actions, observations, datasets, discovered equations, scoring, code/config versions and random seeds.
-- Require reproducibility and held-out evaluation; simulated success does not prove a real-world physical discovery.
+- Require reproducibility and held-out evaluation; simulated success does not prove a physical discovery.
 
 ### P2 — Full-text research and synthesis
 - Add open/licensed full-text retrieval only where rights and provider terms permit.
 - Record license, access method, content hash, parser version and precise page/section locators.
 - Extract candidate claims with source spans; require evidence review and contradiction search before promotion.
-- Respect rate limits, robots/access controls, copyright, privacy and retention rules. Do not bulk-download copyrighted books or papers.
+- Respect rate limits, robots/access controls, copyright, privacy and retention rules.
 
-### P1 — Global magic and supernatural-phenomena research
-- Expand the research programme worldwide across traditions and reported phenomena: apparitions/hauntings, mediumship, psi claims, near-death/out-of-body experiences, UAP, cryptids, anomalous healing, reincarnation reports, mystical experiences and unexplained physical events.
-- Treat South Africa as one region among many; include Africa, Europe, Middle East, Asia, Pacific/Oceania, the Americas, Arctic communities, Indigenous nations and diasporas.
-- Preserve local terminology, primary sources, witness/source provenance, sensor data, cultural context, ordinary explanations, contradictory evidence and unresolved data gaps.
+### P1 — Global magic and extraordinary-claims research
+- Study reports across cultures and regions while preserving local terminology, primary sources, provenance, cultural context, ordinary explanations, contradictory evidence and data gaps.
 - Keep experience reports, historical documentation, cultural interpretation, measurable outcomes and extraordinary causal claims distinct.
 
 ### P2 — Real-world learning prototypes
-- Build an Earth observation/digital-twin prototype from public, documented datasets with uncertainty and validation.
+- Build an Earth-observation/digital-twin prototype from public, documented datasets with uncertainty and validation.
 - Develop non-hazardous, low-cost, supervised experiments only after a paper protocol, safety review and baseline.
 
 ## Release gates
 
-A milestone is complete only when:
-- code is merged and required tests pass;
-- deployment is separately verified, if the milestone claims deployment;
-- an end-to-end test demonstrates the user-visible behavior;
-- provenance and audit data are retained;
-- failures, quota exhaustion and rollback are tested;
-- no paid usage or expanded permissions occur without explicit approval.
+A milestone is complete only when code is merged and tested; deployment is separately verified when claimed; end-to-end behavior is demonstrated; provenance and audit data are retained; failures, quota exhaustion and rollback are tested; and no paid usage or expanded permissions occur without explicit approval.
 
 ## Current conclusion
 
-Scofox has a documented mission, a meaningful local prototype, and cloud automation code ready for owner-led setup. It does **not** yet have verified persistent offline operation or a deployed research intelligence loop. The next measurable achievement is a safe, reproducible, end-to-end cloud research cycle that persists while the owner is away—not a claim of model retraining, autonomous intelligence or supernatural capability.
-
-## Review update — 2026-12-21
-
-- PR #93 is merged into `main`; the manual deployment workflow is present and requires the explicit `DEPLOY` confirmation input.
-- All five latest main-branch checks after that merge completed successfully: Python tests, Python quality matrix, Python quality pilot, Python type-checker comparison, and Cloudflare Worker type-check.
-- The repository currently has one open pull request (#72) and 87 branches. Branch presence is not adoption; candidate work must be compared with current `main` and tested before merging.
-- The configured D1 ID is present in Wrangler configuration. No deployment workflow run or successful scheduled research run has been verified in the latest Actions history inspected.
-- The connector cannot inspect GitHub secret values; the owner must verify secret names/configuration in repository settings without sharing their values.
+Scofox now has a deployed, health-checked control plane and a successful manual metadata research cycle that persisted 15 records in D1. The next operational proof is the first naturally scheduled run. This is persistent metadata collection—not full-text research, model retraining, autonomous scientific discovery, consciousness, or evidence of supernatural capability.
