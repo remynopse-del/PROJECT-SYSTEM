@@ -28,7 +28,7 @@ The scheduler needs a fine-grained GitHub personal access token scoped only to t
 ## Security and operational boundaries
 
 - Set `SYSTEM_API_TOKEN` as a Wrangler secret. Never place it in `wrangler.toml`, Git, Pages assets, or issue comments.
-- The scaffold is not deployed and has no live account, database ID, or token. The daily schedule does nothing until the owner creates the D1 database, configures both Worker secrets, adds the GitHub Actions secrets, and explicitly deploys.
+- The scaffold is not verified as deployed. `wrangler.toml` now contains the owner-supplied D1 database ID, but that alone does not prove the remote database exists or migrations are applied. The daily schedule does nothing useful until the owner configures both Worker secrets, adds the GitHub Actions secrets, and explicitly deploys.
 - Job types are allowlisted; payloads are data, never shell commands or code.
 - Keep the API token private and rotate it if it is exposed.
 - The first version uses one shared token for trusted automation. Before exposing a dashboard to browsers or multiple users, add user-specific authentication, scoped roles, CSRF protection, audit events, and rate limiting.
@@ -40,13 +40,11 @@ The scheduler needs a fine-grained GitHub personal access token scoped only to t
 
 1. Install Node.js and Wrangler locally.
 2. Authenticate with the owner's Cloudflare account.
-3. Create a D1 database named `scofox-system` and replace the placeholder database ID in `wrangler.toml`.
-4. Apply migrations with `npx wrangler d1 migrations apply scofox-system --remote`.
-5. Set a strong random token using `npx wrangler secret put SYSTEM_API_TOKEN`.
-6. Set the fine-grained, single-repository GitHub token using `npx wrangler secret put GITHUB_DISPATCH_TOKEN`.
-7. Add `SCOFOX_CONTROL_URL` and `SCOFOX_API_TOKEN` as GitHub Actions repository secrets. The API token value must match `SYSTEM_API_TOKEN`.
-8. Deploy only after reviewing the account's plan, region/data location, and usage controls with the owner.
-9. Test `GET /health`, then authenticated enqueue/claim/complete, metadata ingestion, and pause/resume using synthetic data.
+3. Confirm that the D1 database ID already configured in `wrangler.toml` belongs to the selected account; do not create a second database or replace the ID without checking.
+4. Apply migrations with `npx --yes wrangler@4 d1 migrations apply scofox-system --remote`.
+5. Configure the four GitHub repository secrets required by `.github/workflows/deploy-scofox-cloudflare.yml`, then run that workflow manually with the exact confirmation value `DEPLOY`. It applies migrations, deploys the Worker, installs the Worker secrets, and deploys again.
+6. After deployment, set `SCOFOX_CONTROL_URL` to the exact deployed Worker URL and `SCOFOX_API_TOKEN` to the same secret value as `SYSTEM_API_TOKEN`.
+7. Test `GET /health`, then authenticated enqueue/claim/complete, metadata ingestion, and pause/resume using synthetic data.
 
 The GitHub token should have only repository `Contents: write` permission and an expiry date. It is used only to trigger a workflow; it does not modify repository files.
 
