@@ -1,5 +1,6 @@
-"""Provider-neutral model interface. Concrete SDK/network adapters are injected by deployments."""
+"""Provider-neutral model interface and simple failover composition."""
 from __future__ import annotations
+
 from dataclasses import dataclass
 from typing import Protocol, Callable
 
@@ -33,6 +34,31 @@ class CallableChatModel:
         if not isinstance(result, str) or not result.strip():
             raise ValueError("Model returned an empty or non-text response")
         return result
+
+
+class FallbackChatModel:
+    """Try configured providers in order when a provider is temporarily unavailable.
+
+    Only transport/availability and configuration errors trigger failover. Invalid
+    requests and malformed provider responses are surfaced rather than hidden.
+    """
+    def __init__(self, models: list[ChatModel]):
+        if not models:
+            raise ValueError("At least one model is required")
+        self.models = tuple(models)
+
+    def generate(self, *, system: str, prompt: str) -> str:
+        last_error: Exception | None = None
+        for model in self.models:
+            try:
+                return model.generate(system=system, prompt=prompt)
+            except (OSError, TimeoutError, RuntimeError) as exc:
+                last_error = exc
+        if last_error is not None:
+            raise RuntimeError(
+                f"All {len(self.models)} configured model providers are unavailable"
+            ) from last_error
+        raise RuntimeError("No model provider produced a response")
 
 
 class OpenAICompatibleChatModel:

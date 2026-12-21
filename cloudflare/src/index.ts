@@ -3,6 +3,8 @@ interface Env {
   SYSTEM_API_TOKEN: string;
   GITHUB_DISPATCH_TOKEN: string;
   GITHUB_REPOSITORY: string;
+  CHAT_MODEL?: string;
+  AI: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
 }
 
 interface D1Database {
@@ -101,6 +103,59 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (!await authorised(request, env)) return json({ error: "unauthorised" }, 401);
   await safeRecordUsage(env, "api_requests");
   const now = new Date().toISOString();
+
+  // Server-to-server inference endpoint. Do not expose SYSTEM_API_TOKEN in a browser.
+  if (request.method === "POST" && url.pathname === "/v1/chat/completions") {
+    const body = await bodyObject(request);
+    if (!body || !Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 20) {
+      return json({ error: "messages must be an array containing 1..20 entries" }, 400);
+    }
+    if (body.stream === true || body.tools !== undefined || body.tool_choice !== undefined) {
+      return json({ error: "streaming and tool calls are not supported by this endpoint" }, 400);
+    }
+    const messages: Array<{ role: string; content: string }> = [];
+    let totalChars = 0;
+    for (const raw of body.messages) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+        return json({ error: "each message must be an object" }, 400);
+      }
+      const item = raw as Record<string, unknown>;
+      if (!["system", "user", "assistant"].includes(String(item.role)) ||
+          typeof item.content !== "string" || !item.content.trim() || item.content.length > 8000) {
+        return json({ error: "messages require a supported role and non-empty text content up to 8000 characters" }, 400);
+      }
+      totalChars += item.content.length;
+      messages.push({ role: String(item.role), content: item.content });
+    }
+    if (!messages.some(message => message.role === "user") || totalChars > 12000) {
+      return json({ error: "at least one user message is required and total message text must not exceed 12000 characters" }, 400);
+    }
+    const maxTokens = body.max_tokens === undefined ? 1024 : Number(body.max_tokens);
+    const temperature = body.temperature === undefined ? 0.3 : Number(body.temperature);
+    if (!Number.isInteger(maxTokens) || maxTokens < 1 || maxTokens > 2048 ||
+        !Number.isFinite(temperature) || temperature < 0 || temperature > 2) {
+      return json({ error: "max_tokens must be 1..2048 and temperature must be 0..2" }, 400);
+    }
+    try {
+      const model = env.CHAT_MODEL || "@cf/meta/llama-3.1-8b-instruct";
+      const rawResult = await env.AI.run(model, { messages, max_tokens: maxTokens, temperature });
+      if (!rawResult || typeof rawResult !== "object" ||
+          typeof (rawResult as Record<string, unknown>).response !== "string" ||
+          !(rawResult as Record<string, unknown>).response) {
+        return json({ error: "model returned an unsupported response shape" }, 502);
+      }
+      const answer = (rawResult as { response: string }).response;
+      return json({
+        id: "chatcmpl-" + crypto.randomUUID(),
+        object: "chat.completion",
+        created: Math.floor(Date.now() / 1000),
+        model,
+        choices: [{ index: 0, message: { role: "assistant", content: answer }, finish_reason: "stop" }]
+      });
+    } catch {
+      return json({ error: "inference provider is temporarily unavailable" }, 503);
+    }
+  }
 
 
   if (request.method === "POST" && url.pathname === "/v1/sources/batch") {

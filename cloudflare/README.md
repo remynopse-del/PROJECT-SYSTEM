@@ -18,6 +18,7 @@ This folder contains the first provider adapter scaffold for the free-first arch
 - `POST /v1/jobs/:id/complete` and `/fail`: authenticated lease-owner completion/failure.
 - `POST /v1/queue/pause`: authenticated emergency pause/resume.
 - `POST /v1/sources/batch`: authenticated ingestion of up to 50 bibliographic metadata records; duplicates are ignored.
+- `POST /v1/chat/completions`: authenticated, server-to-server Workers AI inference using the configured `CHAT_MODEL`; bounded text-only chat, no tools or streaming.
 
 ## Scheduled offline research
 
@@ -31,9 +32,10 @@ The scheduler needs a fine-grained GitHub personal access token scoped only to t
 - The scaffold is not verified as deployed. `wrangler.toml` now contains the owner-supplied D1 database ID, but that alone does not prove the remote database exists or migrations are applied. The daily schedule does nothing useful until the owner configures both Worker secrets, adds the GitHub Actions secrets, and explicitly deploys.
 - Job types are allowlisted; payloads are data, never shell commands or code.
 - Keep the API token private and rotate it if it is exposed.
-- The first version uses one shared token for trusted automation. Before exposing a dashboard to browsers or multiple users, add user-specific authentication, scoped roles, CSRF protection, audit events, and rate limiting.
+- The control plane and chat route currently use one shared bearer token for trusted server-to-server automation. **Never embed `SYSTEM_API_TOKEN` in Android JavaScript, local storage, a PWA bundle, or a URL.** Before any direct browser/mobile access, add Cloudflare Access or another user-specific authentication/session layer, scoped roles, CSRF protection, audit events, and rate limiting.
 - The health endpoint intentionally reveals only whether D1 can answer a trivial query.
 - The queue pauses when instructed. Provider quota errors must be translated into a pause by the runner; this scaffold does not guess remaining quota.
+- Workers AI is attached through the `AI` binding. The chat route uses `CHAT_MODEL` (default `@cf/meta/llama-3.1-8b-instruct`) and returns a chat-completions-shaped response for the existing Python adapter. It is an inference endpoint only: it does not query the evidence store, update claims, or execute tools.
 - D1 writes are deliberately compact. If the daily quota is exhausted, requests may fail; local SQLite backups remain the recovery source.
 
 ## Local setup (only when the owner chooses to connect Cloudflare)

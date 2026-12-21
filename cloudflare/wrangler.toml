@@ -9,9 +9,13 @@ crons = ["0 8 * * *"]
 [vars]
 # No secrets belong in this file. Set SYSTEM_API_TOKEN and GITHUB_DISPATCH_TOKEN with Wrangler secrets.
 GITHUB_REPOSITORY = "remynopse-del/PROJECT-SYSTEM"
+CHAT_MODEL = "@cf/meta/llama-3.1-8b-instruct"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "scofox-system"
 database_id = "e9b044a4-04e7-450a-bec5-e9ce40e0c06d"
 migrations_dir = "migrations"
+
+[ai]
+binding = "AI"
