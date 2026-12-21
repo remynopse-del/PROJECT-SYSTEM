@@ -3,7 +3,7 @@
 **Verified against repository state:** 2026-12-21  
 **Repository:** `remynopse-del/PROJECT-SYSTEM`  
 **Default branch:** `main`  
-**Main commit reviewed:** `e8bfd5562c40143755c381aa5e064d27f7bf005b`
+**Main commit reviewed:** `7d44416e7c563a87fd2019b342840a9a90fca221`
 
 This file is the operational status record. It distinguishes code in the repository from services that have actually been deployed and observed running.
 
@@ -33,7 +33,7 @@ The real-world System mission and research programme are documented. Local evide
 
 ## Repository verification
 
-- The default branch is `main`; latest reviewed commit at the time of this status revision is `e8bfd5562c40143755c381aa5e064d27f7bf005b`.
+- The default branch is `main`; this status revision is current through merge commit `7d44416e7c563a87fd2019b342840a9a90fca221` (PR #91).
 - The Scofox scheduled-research workflow file exists and GitHub reports it as active.
 - Recent Actions runs on the latest main commit include the Python quality matrix and type-checker comparison; both completed successfully. These are CI checks, not proof that the cloud research schedule ran.
 - `cloudflare/wrangler.toml` still contains `REPLACE_AFTER_CREATING_D1` as the D1 database ID.
