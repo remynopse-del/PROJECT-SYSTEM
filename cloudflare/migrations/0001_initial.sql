@@ -36,6 +36,8 @@ CREATE TABLE IF NOT EXISTS system_usage_daily (
   jobs_claimed INTEGER NOT NULL DEFAULT 0,
   jobs_completed INTEGER NOT NULL DEFAULT 0,
   quota_paused INTEGER NOT NULL DEFAULT 0,
+  dispatches_sent INTEGER NOT NULL DEFAULT 0,
+  dispatch_failures INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );
 
@@ -47,3 +49,19 @@ CREATE TABLE IF NOT EXISTS system_usage_daily (
   quota_paused INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS system_sources (
+  source_id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  url TEXT,
+  publisher TEXT NOT NULL DEFAULT '',
+  published_at TEXT,
+  accessed_at TEXT NOT NULL,
+  provider TEXT NOT NULL CHECK (provider IN ('crossref', 'openalex', 'arxiv')),
+  external_id TEXT NOT NULL,
+  origin_id TEXT NOT NULL DEFAULT '',
+  UNIQUE(provider, external_id)
+);
+
+CREATE INDEX IF NOT EXISTS system_sources_accessed_idx
+  ON system_sources(accessed_at DESC);
