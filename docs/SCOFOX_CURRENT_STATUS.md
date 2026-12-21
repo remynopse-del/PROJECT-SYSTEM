@@ -27,7 +27,7 @@ The real-world System mission and research programme are documented. Local evide
 | Daily Cron and GitHub Actions runner | Workflow enabled in repository; not operationally verified | Workflow definition exists and is active in GitHub metadata. No successful scheduled run has been confirmed. |
 | Persistent offline research | Not running | Requires D1 creation, Worker deployment, secrets, GitHub repository secrets, and an end-to-end test. |
 | Full-text synthesis and claim extraction | Not implemented in scheduled runner | Current cloud runner stores bibliographic metadata only and makes zero model calls. |
-| Science-Gym benchmark | Integration not verified in PROJECT-SYSTEM main | The benchmark adoption plan exists. The current main-branch tree contains no Science-Gym package, adapter, dependency declaration, or benchmark run record. If it has been added in another repository, branch, or account location, that location must be linked and reviewed before changing this status. |
+| Science-Gym benchmark | User-owned upstream fork located; not integrated into PROJECT-SYSTEM | The user's public fork is `remynopse-del/Science-gym`, forked from `Pibborn/Science-gym`. It is a separate repository; no adapter, dependency, benchmark execution, or run record is present in PROJECT-SYSTEM main. See the adoption assessment. |
 | Earth digital twin | Research direction only | No integrated sensor/satellite pipeline or predictive digital twin is deployed. |
 | Mobile System dashboard | Local prototype only | The local web interface exists; secure public/cloud dashboard is not deployed. |
 
@@ -39,6 +39,7 @@ The real-world System mission and research programme are documented. Local evide
 - `cloudflare/wrangler.toml` still contains `REPLACE_AFTER_CREATING_D1` as the D1 database ID.
 - `cloudflare/README.md` explicitly says the scaffold is not deployed and has no live account, database ID, or token.
 - The runner is explicitly metadata-only: it queries public catalogue APIs, stores bibliographic records, downloads no article full text, and makes no model calls.
+- The user's Science-Gym fork is `https://github.com/remynopse-del/Science-gym`; GitHub identifies `Pibborn/Science-gym` as its parent. The fork contains the benchmark source, but it is not yet wired into PROJECT-SYSTEM or executed as a reproducible benchmark.
 - The source tree contains many feature and research branches. Their existence does not mean their work is merged, tested, or part of `main`. Each candidate must be compared with main, reviewed for overlap, and tested before adoption.
 
 ## Why offline operation is not active
@@ -71,7 +72,7 @@ Never paste secrets into chat, commit them, or expose them in logs. Do not creat
 - Preserve negative results and source independence; do not treat repeated reporting of one original source as independent confirmation.
 
 ### P1 — Scientific discovery benchmark
-- Verify the user's Science-Gym addition and integrate it as an optional, isolated benchmark dependency; do not add a second copy or duplicate dependency if it is already installed elsewhere.
+- Use the user's existing Science-Gym fork at `https://github.com/remynopse-del/Science-gym` as the benchmark source, after isolated dependency and license review.
 - Begin with one simple environment and a transparent random/baseline policy, then compare a bounded agent.
 - Store experiment designs, actions, observations, datasets, discovered equations, scoring, code/config versions and random seeds.
 - Require reproducibility and held-out evaluation; simulated success does not prove a real-world physical discovery.
