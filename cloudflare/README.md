@@ -17,6 +17,13 @@ This folder contains the first provider adapter scaffold for the free-first arch
 - `POST /v1/jobs/claim`: authenticated atomic claim with an expiring lease.
 - `POST /v1/jobs/:id/complete` and `/fail`: authenticated lease-owner completion/failure.
 - `POST /v1/queue/pause`: authenticated emergency pause/resume.
+- `POST /v1/sources/batch`: authenticated ingestion of up to 50 bibliographic metadata records; duplicates are ignored.
+
+## Scheduled offline research
+
+A Cloudflare Cron Trigger runs daily at 08:00 UTC and dispatches `scofox_research_tick` to GitHub Actions. The runner rotates through a 14-topic research list, queries Crossref, OpenAlex, and arXiv metadata APIs (five results per provider maximum), and posts bibliographic metadata to D1. It does not download article full text, call a paid model API, or execute discovered code. A small run report is retained as a GitHub Actions artifact for 30 days; durable source metadata is stored in D1.
+
+The scheduler needs a fine-grained GitHub personal access token scoped only to this repository with **Contents: write**, because GitHub's repository-dispatch endpoint requires that permission. Store it as the Cloudflare Worker secret `GITHUB_DISPATCH_TOKEN`. Store the same strong random API secret as `SYSTEM_API_TOKEN` in Cloudflare and `SCOFOX_API_TOKEN` in GitHub Actions repository secrets. Set `SCOFOX_CONTROL_URL` in GitHub Actions repository secrets to the deployed Worker HTTPS URL. Never paste either token into chat, source files, or workflow logs.
 
 ## Security and operational boundaries
 
@@ -36,8 +43,12 @@ This folder contains the first provider adapter scaffold for the free-first arch
 3. Create a D1 database named `scofox-system` and replace the placeholder database ID in `wrangler.toml`.
 4. Apply migrations with `npx wrangler d1 migrations apply scofox-system --remote`.
 5. Set a strong random token using `npx wrangler secret put SYSTEM_API_TOKEN`.
-6. Deploy only after reviewing the account's plan, region/data location, and usage controls with the owner.
-7. Test `GET /health`, then authenticated enqueue/claim/complete and pause/resume using synthetic data.
+6. Set the fine-grained, single-repository GitHub token using `npx wrangler secret put GITHUB_DISPATCH_TOKEN`.
+7. Add `SCOFOX_CONTROL_URL` and `SCOFOX_API_TOKEN` as GitHub Actions repository secrets. The API token value must match `SYSTEM_API_TOKEN`.
+8. Deploy only after reviewing the account's plan, region/data location, and usage controls with the owner.
+9. Test `GET /health`, then authenticated enqueue/claim/complete, metadata ingestion, and pause/resume using synthetic data.
+
+The GitHub token should have only repository `Contents: write` permission and an expiry date. It is used only to trigger a workflow; it does not modify repository files.
 
 Do not create or upgrade a paid plan. If the account requires a paid plan, stop and retain the local adapter.
 
@@ -46,5 +57,8 @@ Do not create or upgrade a paid plan. If the account requires a paid plan, stop 
 - Add adapter contract tests against D1 local mode.
 - Add lease heartbeat and owner-checked cancellation.
 - Add audit trail and API rate limits.
-- Add a runner workflow using a repository secret only after the owner configures it.
+- Add D1 adapter contract tests in local D1 mode.
+- Add lease heartbeat and owner-checked cancellation.
+- Add audit trail and API rate limits.
+- Add dashboard-specific authentication before exposing private data.
 - Add user-facing dashboard authentication before exposing private data.
