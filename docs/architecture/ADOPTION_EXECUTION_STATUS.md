@@ -103,4 +103,16 @@ This branch is intentionally a first safe implementation slice. It does not clai
 - The validator rejects duplicate task/episode IDs, invalid splits, malformed episode records, unordered turns and required evidence IDs that are not present in the case.
 - The existing `tools/learning_benchmark.py` now reports per-category accuracy and held-out accuracy. When result rows include both `should_abstain` and `abstained`, it also reports abstention accuracy, precision, recall, false abstentions and missed abstentions.
 - The scorer still validates that retrieved episode IDs were available to the task. It does not claim semantic truth or source authority.
-- Regression tests cover these metrics and validation failures. The CI test run on the prior scorer implementation completed successfully; the latest NPC snapshot and manifest-validator changes are awaiting the current CI run.
+- Regression tests cover these metrics and validation failures. The latest CI run for commit `d26e49ee835f87ce32ecbf7782d2073cf2ddedeb` completed successfully across the Python tests, Python quality pilot, Python type-checker comparison, and Python quality matrix. This verifies the branch's automated checks; it does not replace handset testing or human review.
+
+
+### 4. Live Cloudflare operational inspection (2026-12-21)
+
+A read-only inspection of the signed-in Cloudflare dashboard confirmed:
+- Worker `scofox-control-plane` is deployed to production and marked Ready, with 100% traffic on the active version.
+- 23 invocations and zero observed errors were reported for the preceding 24 hours.
+- D1 database `scofox-system-db` is active, with five tables, 65 queries and 77.82 kB storage reported for the preceding 24 hours.
+- The daily cron trigger `0 8 * * *` is configured, but the Cron Events page showed no scheduled invocations during the preceding week. The next run was listed for 2026-12-22 08:00 UTC.
+- Workers Logs and Workers Traces were both disabled at inspection time.
+
+This is dashboard evidence, not proof that the next scheduled run will succeed. The next acceptance gate is to verify a naturally triggered cron event, queue claim, completed runner job, and corresponding D1 records. Enablement of additional observability is a separate operational change and should be reviewed before changing production settings.
