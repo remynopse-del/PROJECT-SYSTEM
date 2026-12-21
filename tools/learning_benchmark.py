@@ -9,7 +9,8 @@ Each JSONL row must contain:
 
 Optional fields:
   retrieved_episode_ids, split ("train", "development", "held_out"),
-  category, should_abstain, abstained, baseline_predicted, latency_ms,\n  input_tokens, output_tokens.
+  category, should_abstain, abstained, baseline_predicted, latency_ms,
+  input_tokens, output_tokens.
 
 Example:
   python tools/learning_benchmark.py results.jsonl
