@@ -44,9 +44,9 @@ Do not describe a merged workflow as a live service, a bibliographic record as s
 8. Religion, theology and comparative spiritual traditions.
 9. Mythology, folklore and cultural history.
 10. History, archaeology and ancient technologies.
-11. Alchemy, historical magic and the history of experimental practice.
-12. Ritual, altered states and cognitive anthropology.
-13. Paranormal, supernatural and unexplained claims.
+11. Magic across cultures and history: folk magic, ceremonial magic, grimoires, spell traditions, witchcraft history, occult movements, divination, talismans, and contemporary practice.
+12. Alchemy, ritual, altered states, esoteric philosophy, and the history of experimental practice.
+13. Paranormal, supernatural, religious, spiritual, and unexplained claims—studied in their own contexts and evaluated with appropriate evidence standards.
 14. Python, computer science, software engineering, testing, security and developer tooling.
 
 The [Real-World System Research Programme](research/REAL_WORLD_SYSTEM_RESEARCH_PROGRAMME.md) maps the eight initial research tracks. The [Intelligence Discovery Research Programme](docs/research/INTELLIGENCE_DISCOVERY_RESEARCH_PROGRAMME.md), [Extraordinary Claims Protocol](docs/research/EXTRAORDINARY_CLAIMS_AND_HISTORICAL_PRACTICES_PROTOCOL.md), and [Safe Self-Improvement Policy](docs/architecture/SAFE_SELF_IMPROVEMENT_AND_CAPABILITY_EXPANSION.md) define supporting methods and safeguards.
@@ -108,7 +108,7 @@ Run `project-system-web` after `project-system init`, then open `http://127.0.0.
 6. Deploy the free-tier cloud control plane only after the owner configures the account and explicitly approves deployment; verify the first scheduled job end to end.
 7. Build the mobile System status interface after secure authentication and reliable status APIs exist.
 8. Prototype an Earth-observation digital twin using public datasets and uncertainty-aware models.
-9. Continue the mana/history/paranormal research matrix with positive findings, negative findings, replication and alternative explanations.
+9. Build a broad magic research programme spanning world traditions, historical sources, practical claims, ritual studies, alchemy, folklore, occultism, and testable extraordinary effects; include positive findings, negative findings, replication and alternative explanations.
 10. Expand simulation and supervised physical-world research only when evaluation and safety gates justify it.
 
 ## Boundaries
