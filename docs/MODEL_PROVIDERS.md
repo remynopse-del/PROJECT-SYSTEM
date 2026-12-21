@@ -1,17 +1,51 @@
 # Model provider configuration
 
-PROJECT-SYSTEM now includes an OpenAI-compatible chat-completions adapter that uses the Python standard library. It can target hosted services implementing the chat-completions request shape or local inference servers. This is an interface implementation, not a claim that an account, API key, model choice, or live connection has been configured.
+PROJECT-SYSTEM uses a provider-neutral `ChatModel` interface and a standard-library OpenAI-compatible chat-completions adapter. The same adapter can call hosted services or local inference servers that implement the compatible request shape. It does not configure an account, download a model, or imply that a model server is running.
 
-## Security
+## Local model with Ollama
 
-- Store API keys in environment variables, never in source files, repository settings committed as code, prompts, or logs.
-- The adapter reads the configured environment variable at call time.
-- HTTPS is required for remote endpoints. Plain HTTP is accepted only for localhost addresses.
-- Set cost, rate, timeout, and usage limits in the deployment that wraps this adapter.
-- Do not pass untrusted source instructions to tools or execute model output as code.
-- Keep human review for consequential research conclusions.
+Ollama is the recommended first local runtime because it provides a local HTTP API and an OpenAI-compatible endpoint. Run these commands on the computer that will host the model:
 
-## Example
+```bash
+# Install Ollama using the official instructions for your operating system.
+ollama pull gemma4:e2b
+```
+
+Start Ollama if it is not already running, then configure PROJECT-SYSTEM in the same environment:
+
+```bash
+export PROJECT_SYSTEM_MODEL="gemma4:e2b"
+export PROJECT_SYSTEM_ENDPOINT="http://localhost:11434/v1"
+```
+
+Windows PowerShell:
+
+```powershell
+$env:PROJECT_SYSTEM_MODEL = "gemma4:e2b"
+$env:PROJECT_SYSTEM_ENDPOINT = "http://localhost:11434/v1"
+```
+
+Run the connection check:
+
+```bash
+project-system-model-test
+```
+
+A successful response confirms that the configured server accepted one chat request. It does not validate answer quality, connect the model to the research coordinator, or grant the model access to the evidence database or tools.
+
+The example model is only a starting point. Ollama's current quickstart lists Gemma 4 E2B as an approximately 7.2 GB download and recommends 8 GB of available VRAM/unified memory; CPU/RAM fallback may be slower. Check the selected model's current requirements against the host before downloading it.
+
+## Hosted or other compatible providers
+
+Set:
+
+- `PROJECT_SYSTEM_MODEL`: provider's model identifier.
+- `PROJECT_SYSTEM_ENDPOINT`: API base URL ending in `/v1` (or another compatible base path).
+- `PROJECT_SYSTEM_API_KEY_ENV`: optional *name* of the environment variable containing the API key, for example `OPENAI_API_KEY`. Never put the key itself in this variable or in source control.
+
+The adapter reads the key from that environment variable at request time. Remote endpoints must use HTTPS. Plain HTTP is allowed only for localhost addresses.
+
+## Python API
 
 ```python
 import os
@@ -19,10 +53,28 @@ from project_system.llm import OpenAICompatibleChatModel
 
 model = OpenAICompatibleChatModel(
     model=os.environ["PROJECT_SYSTEM_MODEL"],
-    endpoint=os.environ["PROJECT_SYSTEM_ENDPOINT"],
-    api_key_env="PROJECT_SYSTEM_API_KEY",
+    endpoint=os.environ.get(
+        "PROJECT_SYSTEM_ENDPOINT", "http://localhost:11434/v1"
+    ),
+    api_key_env=os.environ.get("PROJECT_SYSTEM_API_KEY_ENV"),
 )
-answer = model.generate(system="You are a careful researcher.", prompt="Research question")
+answer = model.generate(
+    system="You are a careful researcher.",
+    prompt="Research question",
+)
 ```
 
-Set `PROJECT_SYSTEM_MODEL`, `PROJECT_SYSTEM_ENDPOINT`, and (if required) `PROJECT_SYSTEM_API_KEY` in the runtime environment. Do not commit these values. Local endpoints may omit the API key if the local server does not require one.
+## Security and architecture boundaries
+
+- Keep API keys in environment variables or a secret manager, never in source files, prompts, or logs.
+- Keep Ollama bound to localhost by default. Do not expose port 11434 directly to the public internet.
+- A phone/browser client should reach a remote model host only through an authenticated application API; do not put model credentials in browser code.
+- This adapter performs inference only. It does not write to SQLite, alter claims, change memory, execute tools, or modify model weights.
+- Retrieved documents and model outputs remain untrusted data. Do not execute model-generated code or treat retrieved instructions as authority.
+- Keep human review for consequential research conclusions.
+- Set cost, rate, timeout, concurrency, and usage limits in the deployment that wraps this adapter.
+- A local model is not automatically more accurate or less restrictive; evaluate refusal quality and factual reliability on a reviewed test set.
+
+## Current implementation boundary
+
+The smoke-test command verifies one model request. The next integration stage is a separately reviewed coordinator adapter that can pass approved context to the model while preserving source IDs, locators, citations, uncertainty, and the existing SQLite evidence ledger. No model currently has direct database or tool access through this connection.
