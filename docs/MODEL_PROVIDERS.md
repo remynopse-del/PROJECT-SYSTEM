@@ -64,6 +64,45 @@ answer = model.generate(
 )
 ```
 
+## Plugging the local model into the existing research agents
+
+The same model object can be injected into the existing specialist and independent-reviewer interfaces. The coordinator continues to enforce source-ID allowlists and requires human review; the model does not receive direct database or tool permissions.
+
+```python
+import os
+from project_system.agents import (
+    IndependentReviewer,
+    ResearchCoordinator,
+    ResearchTask,
+    SpecialistAgent,
+)
+from project_system.llm import OpenAICompatibleChatModel
+
+model = OpenAICompatibleChatModel(
+    model=os.environ["PROJECT_SYSTEM_MODEL"],
+    endpoint=os.environ.get(
+        "PROJECT_SYSTEM_ENDPOINT", "http://localhost:11434/v1"
+    ),
+)
+coordinator = ResearchCoordinator(
+    {"ai": SpecialistAgent("ai", model)},
+    IndependentReviewer(model),
+)
+report = coordinator.run(
+    "What does the approved evidence support?",
+    [ResearchTask(
+        question="Assess the approved sources",
+        domain="ai",
+        allowed_source_ids=("SRC-001",),
+        context="Only include source text retrieved from the canonical store.",
+    )],
+)
+# Inspect report.status, report.citation_errors and report.review.
+# Persist/review results through the existing application workflow.
+```
+
+This example assumes `SRC-001` already exists in the canonical store and that its context is fetched and permission-checked by the application. Do not replace that with arbitrary model-supplied context or citations.
+
 ## Security and architecture boundaries
 
 - Keep API keys in environment variables or a secret manager, never in source files, prompts, or logs.
@@ -77,4 +116,4 @@ answer = model.generate(
 
 ## Current implementation boundary
 
-The smoke-test command verifies one model request. The next integration stage is a separately reviewed coordinator adapter that can pass approved context to the model while preserving source IDs, locators, citations, uncertainty, and the existing SQLite evidence ledger. No model currently has direct database or tool access through this connection.
+The smoke-test command verifies one model request. The adapter can be injected into the existing specialist/reviewer workflow, but the local model has not been run against a live Ollama server in this repository session. No model currently has direct database or tool access through this connection.
