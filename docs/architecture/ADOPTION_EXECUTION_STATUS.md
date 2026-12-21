@@ -95,3 +95,12 @@ Use a small PaperBench-inspired rubric for one permission-cleared, reproducible 
 - **Blocked:** requires user-owned hardware, an authenticated Cloudflare dashboard, human review, or a service credential that must not be requested in chat.
 
 This branch is intentionally a first safe implementation slice. It does not claim the remaining hardware, Cloudflare or scientific-discovery experiments have been run.
+
+
+### 3. Executable manifest validation and scorer improvements
+
+- Run `python tools/validate_memory_cases.py tests/fixtures/memory_temporal_cases.jsonl` to validate the task manifest before an experiment.
+- The validator rejects duplicate task/episode IDs, invalid splits, malformed episode records, unordered turns and required evidence IDs that are not present in the case.
+- The existing `tools/learning_benchmark.py` now reports per-category accuracy and held-out accuracy. When result rows include both `should_abstain` and `abstained`, it also reports abstention accuracy, precision, recall, false abstentions and missed abstentions.
+- The scorer still validates that retrieved episode IDs were available to the task. It does not claim semantic truth or source authority.
+- Regression tests cover these metrics and validation failures. The CI test run on the prior scorer implementation completed successfully; the latest NPC snapshot and manifest-validator changes are awaiting the current CI run.
