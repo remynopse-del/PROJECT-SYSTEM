@@ -167,7 +167,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       return json({ error: "worker does not own an active lease" }, 409);
     }
     if (action === "complete") {
-      const result = body.result && typeof body.result === "object" && !Array.isArray(body.result) ? JSON.stringify(body.result) : "{}";
+      const result = body.result && typeof body.result === "object" && !Array.isArray(body.result) ? (JSON.stringify(body.result) ?? "{}") : "{}";
       if (new TextEncoder().encode(result).byteLength > 12 * 1024) return json({ error: "result too large" }, 413);
       await env.DB.prepare(`
         UPDATE system_jobs SET status = 'completed', result_json = ?, lease_owner = NULL,
