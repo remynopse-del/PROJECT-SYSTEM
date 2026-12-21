@@ -1,6 +1,10 @@
 name: Scofox scheduled research
 
 on:
+  # The Cloudflare cron enqueues the daily job at 08:00 UTC.
+  # Run this workflow five minutes later to claim and process it.
+  schedule:
+    - cron: "5 8 * * *"
   repository_dispatch:
     types: [scofox_research_tick]
   workflow_dispatch:
