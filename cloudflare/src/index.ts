@@ -114,7 +114,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     if (!payload || typeof payload !== "object" || Array.isArray(payload)) return json({ error: "payload must be an object" }, 400);
     if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 10) return json({ error: "max_attempts must be between 1 and 10" }, 400);
     const jobId = crypto.randomUUID();
-    const payloadJson = JSON.stringify(payload);
+    const payloadJson = JSON.stringify(payload) ?? "{}";
     if (new TextEncoder().encode(payloadJson).byteLength > 12 * 1024) return json({ error: "payload too large" }, 413);
     await env.DB.prepare(`
       INSERT OR IGNORE INTO system_jobs
