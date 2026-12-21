@@ -3,7 +3,7 @@
 **Verified against repository state:** 2026-12-21  
 **Repository:** `remynopse-del/PROJECT-SYSTEM`  
 **Default branch:** `main`  
-**Main commit reviewed:** `7d44416e7c563a87fd2019b342840a9a90fca221`
+**Main commit reviewed:** `302e5e9d26915d36a8effd02ed90aefa9074df22`
 
 This file is the operational status record. It distinguishes code in the repository from services that have actually been deployed and observed running.
 
@@ -11,7 +11,7 @@ This file is the operational status record. It distinguishes code in the reposit
 
 **Scofox is a substantial software prototype with a merged cloud-runtime scaffold. It is not yet a continuously running cloud service.**
 
-The real-world System mission and research programme are documented. Local evidence and simulation capabilities exist. The Cloudflare Worker, D1 schema, Cron configuration, durable queue, and GitHub Actions runner are in the repository, but the cloud setup guide still identifies the Worker as undeployed and the D1 ID as a placeholder. No successful scheduled Scofox research cycle has been verified.
+The real-world System mission and research programme are documented. Local evidence and simulation capabilities exist. The Cloudflare Worker, D1 schema, Cron configuration, durable queue, and GitHub Actions runner are in the repository, and the D1 database identifier is now configured in `cloudflare/wrangler.toml`. The Worker deployment, remote migration state, secrets, and live endpoint remain unverified. No successful scheduled Scofox research cycle has been verified.
 
 ## Status by capability
 
@@ -23,7 +23,7 @@ The real-world System mission and research programme are documented. Local evide
 | Research planner and bounded agents | Prototype | Proposed plans and agent workflows require review and evaluation. |
 | RPG/world simulation | Prototype | Deterministic game mechanics, encounter direction, ecology and NPC behaviours are simulations, not real creatures or environments. |
 | LitRPG canon extraction | Permission-gated prototype | Paraphrased mechanics and chapter provenance; coverage and source permissions must be checked per source. |
-| Cloudflare Worker/D1 control plane | Merged code, not deployed | Worker source, migration, routes and placeholder configuration are present. No live endpoint is verified. |
+| Cloudflare Worker/D1 control plane | Merged code, deployment unverified | Worker source, migration, routes, Cron and the owner-supplied D1 database ID are present in `main`. No live endpoint or remote migration is verified. |
 | Daily Cron and GitHub Actions runner | Workflow enabled in repository; not operationally verified | Workflow definition exists and is active in GitHub metadata. No successful scheduled run has been confirmed. |
 | Persistent offline research | Not running | Requires D1 creation, Worker deployment, secrets, GitHub repository secrets, and an end-to-end test. |
 | Full-text synthesis and claim extraction | Not implemented in scheduled runner | Current cloud runner stores bibliographic metadata only and makes zero model calls. |
@@ -33,22 +33,22 @@ The real-world System mission and research programme are documented. Local evide
 
 ## Repository verification
 
-- The default branch is `main`; this status revision is current through merge commit `7d44416e7c563a87fd2019b342840a9a90fca221` (PR #91).
+- The default branch is `main`; this review is current through merge commit `302e5e9d26915d36a8effd02ed90aefa9074df22` (PR #93).
 - The Scofox scheduled-research workflow file exists and GitHub reports it as active.
-- For merge commit 7d44416e7c563a87fd2019b342840a9a90fca221, the Python tests completed successfully, but the Python quality matrix, Python quality pilot and type-checker comparison runs were cancelled. Treat those checks as unverified, not passed; rerun them on a subsequent PR. CI checks are not proof that the cloud research schedule ran.
-- `cloudflare/wrangler.toml` still contains `REPLACE_AFTER_CREATING_D1` as the D1 database ID.
-- `cloudflare/README.md` explicitly says the scaffold is not deployed and has no live account, database ID, or token.
+- On the current `main` commit, the Python tests, Python quality matrix, Python quality pilot, Python type-checker comparison, and Cloudflare Worker type-check completed successfully. These CI checks validate code only; they do not prove that the cloud research schedule ran.
+- `cloudflare/wrangler.toml` contains the owner-supplied D1 database ID `e9b044a4-04e7-450a-bec5-e9ce40e0c06d`. This is configuration evidence only; it does not prove the remote database exists, migrations were applied, or the Worker was deployed.
+- `cloudflare/README.md` still contains outdated setup text claiming the D1 ID is a placeholder and that no database ID exists; it needs to be aligned with the configured ID. The repository connector cannot reveal secret values or verify that required repository secrets are configured.
 - The runner is explicitly metadata-only: it queries public catalogue APIs, stores bibliographic records, downloads no article full text, and makes no model calls.
 - The user's Science-Gym fork is `https://github.com/remynopse-del/Science-gym`; GitHub identifies `Pibborn/Science-gym` as its parent. Its `main` branch was identical to upstream at review time (no fork-only commits). The benchmark source is available in the fork, but it is not yet wired into PROJECT-SYSTEM or executed as a reproducible benchmark.
 - The source tree contains many feature and research branches. Their existence does not mean their work is merged, tested, or part of `main`. Each candidate must be compared with main, reviewed for overlap, and tested before adoption.
 
 ## Why offline operation is not active
 
-All of the following must be completed by the owner before a live deployment can be verified:
+The following owner-side steps must be completed or independently verified before a live deployment can be claimed:
 
-1. Create or select a Cloudflare account and confirm the intended plan and data region.
-2. Create the D1 database and replace the placeholder ID in Wrangler configuration.
-3. Apply migrations and configure `SYSTEM_API_TOKEN` and `GITHUB_DISPATCH_TOKEN` as Worker secrets.
+1. Confirm the Cloudflare account and that the configured D1 database ID belongs to it; do not create a duplicate database.
+2. Apply the tracked migrations to the configured D1 database.
+3. Configure `SYSTEM_API_TOKEN` and `GITHUB_DISPATCH_TOKEN` as Worker secrets.
 4. Add `SCOFOX_CONTROL_URL` and `SCOFOX_API_TOKEN` as GitHub Actions repository secrets.
 5. Deploy the Worker explicitly.
 6. Test health, authenticated queue operations, metadata ingestion, pause/resume, and recovery with synthetic data.
@@ -109,3 +109,11 @@ A milestone is complete only when:
 ## Current conclusion
 
 Scofox has a documented mission, a meaningful local prototype, and cloud automation code ready for owner-led setup. It does **not** yet have verified persistent offline operation or a deployed research intelligence loop. The next measurable achievement is a safe, reproducible, end-to-end cloud research cycle that persists while the owner is away—not a claim of model retraining, autonomous intelligence or supernatural capability.
+
+## Review update — 2026-12-21
+
+- PR #93 is merged into `main`; the manual deployment workflow is present and requires the explicit `DEPLOY` confirmation input.
+- All five latest main-branch checks after that merge completed successfully: Python tests, Python quality matrix, Python quality pilot, Python type-checker comparison, and Cloudflare Worker type-check.
+- The repository currently has one open pull request (#72) and 87 branches. Branch presence is not adoption; candidate work must be compared with current `main` and tested before merging.
+- The configured D1 ID is present in Wrangler configuration. No deployment workflow run or successful scheduled research run has been verified in the latest Actions history inspected.
+- The connector cannot inspect GitHub secret values; the owner must verify secret names/configuration in repository settings without sharing their values.
