@@ -35,7 +35,7 @@ The real-world System mission and research programme are documented. Local evide
 
 - The default branch is `main`; this status revision is current through merge commit `7d44416e7c563a87fd2019b342840a9a90fca221` (PR #91).
 - The Scofox scheduled-research workflow file exists and GitHub reports it as active.
-- Recent Actions runs on the latest main commit include the Python quality matrix and type-checker comparison; both completed successfully. These are CI checks, not proof that the cloud research schedule ran.
+- For merge commit 7d44416e7c563a87fd2019b342840a9a90fca221, the Python tests completed successfully, but the Python quality matrix, Python quality pilot and type-checker comparison runs were cancelled. Treat those checks as unverified, not passed; rerun them on a subsequent PR. CI checks are not proof that the cloud research schedule ran.
 - `cloudflare/wrangler.toml` still contains `REPLACE_AFTER_CREATING_D1` as the D1 database ID.
 - `cloudflare/README.md` explicitly says the scaffold is not deployed and has no live account, database ID, or token.
 - The runner is explicitly metadata-only: it queries public catalogue APIs, stores bibliographic records, downloads no article full text, and makes no model calls.
@@ -59,11 +59,14 @@ Never paste secrets into chat, commit them, or expose them in logs. Do not creat
 
 ## Immediate engineering priorities
 
-### P0 — Operational truth and cloud readiness
-- Keep this status document and README aligned.
+### P0 — Cloud research runtime and persistent learning while owner is away
+- Treat cloud setup and end-to-end verification as the first operational milestone. See cloudflare/CLOUD_RESEARCH_RUNTIME_PRIORITY_PLAN.md.
+- Keep the Worker as a lightweight scheduler/control plane, D1 as durable memory, and GitHub Actions as the bounded research runner; do not attempt to host a large language model inside the free Worker runtime.
+- Extend the current metadata-only runner in stages: lawful open-access discovery, full-text ingestion where permitted, page/section extraction, candidate claim records, contradiction search, and source-grounded reports.
 - Add deployment/run verification rather than inferring liveness from workflow existence.
 - Finish D1/local adapter contract tests, lease heartbeat/recovery, audit records, rate limits and secure dashboard authentication.
-- Make missing credentials fail clearly without losing queued work.
+- Make missing credentials fail clearly without losing queued work; pause on quotas and never silently spend.
+- Keep model inference/retraining explicitly out of scope until a separate no-cost/privacy/permissions path is verified. Persistent knowledge-base updates are not model retraining.
 
 ### P1 — Research memory and evidence ledger
 - Stable source identity, canonical URL/DOI, provider IDs, content hash where lawful, version, publication/access dates, rights/access basis and retrieval timestamp.
@@ -83,10 +86,15 @@ Never paste secrets into chat, commit them, or expose them in logs. Do not creat
 - Extract candidate claims with source spans; require evidence review and contradiction search before promotion.
 - Respect rate limits, robots/access controls, copyright, privacy and retention rules. Do not bulk-download copyrighted books or papers.
 
+### P1 — Global magic and supernatural-phenomena research
+- Expand the research programme worldwide across traditions and reported phenomena: apparitions/hauntings, mediumship, psi claims, near-death/out-of-body experiences, UAP, cryptids, anomalous healing, reincarnation reports, mystical experiences and unexplained physical events.
+- Treat South Africa as one region among many; include Africa, Europe, Middle East, Asia, Pacific/Oceania, the Americas, Arctic communities, Indigenous nations and diasporas.
+- Preserve local terminology, primary sources, witness/source provenance, sensor data, cultural context, ordinary explanations, contradictory evidence and unresolved data gaps.
+- Keep experience reports, historical documentation, cultural interpretation, measurable outcomes and extraordinary causal claims distinct.
+
 ### P2 — Real-world learning prototypes
 - Build an Earth observation/digital-twin prototype from public, documented datasets with uncertainty and validation.
 - Develop non-hazardous, low-cost, supervised experiments only after a paper protocol, safety review and baseline.
-- Expand the magic research programme across world traditions, historical and contemporary practices, grimoires, folk and ceremonial magic, witchcraft history, divination, alchemy, ritual, occult movements, and supernatural claims. Separate cultural meaning, documented practice, subjective experience, ordinary mechanisms, and proposed extraordinary effects.
 
 ## Release gates
 
@@ -100,4 +108,4 @@ A milestone is complete only when:
 
 ## Current conclusion
 
-Scofox has a documented mission, a meaningful local prototype, and cloud automation code ready for owner-led setup. It does **not** yet have verified persistent offline operation or a deployed research intelligence loop. The next measurable achievement is a safe, reproducible, end-to-end research cycle—not a claim of autonomous intelligence or supernatural capability.
+Scofox has a documented mission, a meaningful local prototype, and cloud automation code ready for owner-led setup. It does **not** yet have verified persistent offline operation or a deployed research intelligence loop. The next measurable achievement is a safe, reproducible, end-to-end cloud research cycle that persists while the owner is away—not a claim of model retraining, autonomous intelligence or supernatural capability.

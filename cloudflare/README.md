@@ -58,3 +58,19 @@ Do not create or upgrade a paid plan. If the account requires a paid plan, stop 
 - Add lease heartbeat and owner-checked cancellation.
 - Add an audit trail and API rate limits.
 - Add dashboard-specific authentication before exposing private data.
+
+
+## What “offline research” means — and does not mean
+
+Offline means the owner does not need to keep ChatGPT open: a deployed schedule can collect, index and organize permitted public research while the owner is away. It does not mean internet-free operation, model retraining, independent consciousness or unlimited autonomous web browsing. The current runner is metadata-only and makes no model calls. Cloudflare is the scheduler/control plane; GitHub Actions is the bounded worker; D1 is persistent memory. A later synthesis model is a separate design and cost/privacy decision.
+
+See [CLOUD_RESEARCH_RUNTIME_PRIORITY_PLAN.md](CLOUD_RESEARCH_RUNTIME_PRIORITY_PLAN.md) for the P0 roadmap, staged job types, deployment gates and acceptance criteria.
+
+## Free-tier limits verified 2026-12-21
+
+- Cloudflare Workers Free: 100,000 requests/day and 10 ms CPU per invocation. This is suitable for lightweight scheduling and API coordination, not running a large language model. https://developers.cloudflare.com/workers/platform/limits/
+- Cloudflare D1 Free: 5 million rows read/day, 100,000 rows written/day, 5 GB total storage across the account; free-tier daily limits are enforced. https://developers.cloudflare.com/d1/platform/pricing/ and https://developers.cloudflare.com/d1/platform/limits/
+- Cron Triggers run scheduled Worker handlers on UTC time. https://developers.cloudflare.com/workers/configuration/cron-triggers/
+- GitHub Actions usage depends on repository visibility and account plan. Standard hosted runners are free for public repositories; private repositories have plan allowances and possible charges beyond them. https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+These limits can change. Re-check before deployment and monitor usage. The system must pause on quota exhaustion; it must never upgrade or spend automatically.

@@ -41,15 +41,6 @@ CREATE TABLE IF NOT EXISTS system_usage_daily (
   updated_at TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS system_usage_daily (
-  usage_day TEXT PRIMARY KEY,
-  api_requests INTEGER NOT NULL DEFAULT 0,
-  jobs_claimed INTEGER NOT NULL DEFAULT 0,
-  jobs_completed INTEGER NOT NULL DEFAULT 0,
-  quota_paused INTEGER NOT NULL DEFAULT 0,
-  updated_at TEXT NOT NULL
-);
-
 CREATE TABLE IF NOT EXISTS system_sources (
   source_id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
