@@ -79,3 +79,22 @@ def test_manifest_rejects_invalid_split():
     }
     with pytest.raises(ValueError, match="split must be"):
         validate_case(case)
+
+
+
+def test_case_rejects_unordered_episode_turns():
+    case = {
+        "task_id": "bad",
+        "category": "temporal",
+        "split": "development",
+        "question": "What happened first?",
+        "expected": "The first event.",
+        "should_abstain": False,
+        "episodes": [
+            {"episode_id": "later", "turn": 3, "text": "Later event."},
+            {"episode_id": "earlier", "turn": 1, "text": "Earlier event."},
+        ],
+        "required_episode_ids": ["earlier"],
+    }
+    with pytest.raises(ValueError, match="chronologically"):
+        validate_case(case)
