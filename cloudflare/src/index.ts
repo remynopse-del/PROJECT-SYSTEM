@@ -1,8 +1,6 @@
 interface Env {
   DB: D1Database;
   SYSTEM_API_TOKEN: string;
-  GITHUB_DISPATCH_TOKEN: string;
-  GITHUB_REPOSITORY: string;
   CHAT_MODEL?: string;
   AI: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
 }
@@ -313,7 +311,7 @@ interface ExecutionContext {
   waitUntil(promise: Promise<unknown>): void;
 }
 
-async function dispatchResearch(env: Env, controller: ScheduledController): Promise<void> {
+async function enqueueResearch(env: Env, controller: ScheduledController): Promise<void> {
   const scheduledAt = new Date(controller.scheduledTime).toISOString();
   const idempotencyKey = "daily-research:" + scheduledAt.slice(0, 10);
   const now = new Date().toISOString();
@@ -324,33 +322,9 @@ async function dispatchResearch(env: Env, controller: ScheduledController): Prom
   `).bind(crypto.randomUUID(), idempotencyKey,
     JSON.stringify({ scheduled_at: scheduledAt }), now, now).run();
 
-  if (!env.GITHUB_DISPATCH_TOKEN || !env.GITHUB_REPOSITORY) {
-    console.warn("Scofox job persisted, but scheduler dispatch is not configured.");
-    return;
-  }
-  try {
-    const response = await fetch(`https://api.github.com/repos/${env.GITHUB_REPOSITORY}/dispatches`, {
-      method: "POST",
-      headers: {
-        "authorization": `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
-        "accept": "application/vnd.github+json",
-        "x-github-api-version": "2022-11-28",
-        "user-agent": "Scofox-Control-Plane"
-      },
-      body: JSON.stringify({
-        event_type: "scofox_research_tick",
-        client_payload: {
-          scheduled_at: scheduledAt,
-          cron: controller.cron
-        }
-      })
-    });
-    await safeRecordUsage(env, response.ok ? "dispatches_sent" : "dispatch_failures");
-    if (!response.ok) console.error("Scofox scheduled dispatch failed with HTTP", response.status);
-  } catch (error) {
-    await safeRecordUsage(env, "dispatch_failures");
-    console.error("Scofox scheduled dispatch failed; queued work remains untouched.", String(error));
-  }
+  // GitHub Actions runs on its own UTC schedule and claims this durable queue job.
+  // No GitHub personal access token or repository-dispatch credential is required.
+  console.log("Scofox daily research job enqueued for the scheduled GitHub Actions runner.");
 }
 
 export default {
@@ -358,6 +332,6 @@ export default {
     return handle(request, env);
   },
   scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): void {
-    ctx.waitUntil(dispatchResearch(env, controller));
+    ctx.waitUntil(enqueueResearch(env, controller));
   }
 };
