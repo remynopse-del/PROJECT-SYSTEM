@@ -1,7 +1,7 @@
 # Scofox Research Programme — Real-World System
 
 **Status:** Initial research map; living document  
-**Mission:** Support the charter's ambition to investigate and build a real-world System. This is a research programme, not a claim that fictional mechanics such as mana, spells, monsters, or dungeons exist.
+**Mission:** Support the charter's ambition to investigate and build a real-world System. This is a research programme, not a claim that fictional mechanics such as spells, monsters, or dungeons exist.
 
 ## Research rules
 
@@ -10,26 +10,49 @@
 3. Prefer primary research, systematic reviews, registered reports, standards bodies, and official technical documentation. Use community accounts as leads, not proof.
 4. For extraordinary claims, define the claimed effect operationally before testing it. Preregister hypotheses, controls, blinding, sample size, analysis, exclusion criteria, and replication conditions.
 5. Record null results and failed replications. Do not discard results because they contradict the mission.
-6. Do not call a phenomenon "mana" merely because it is unfamiliar. A proposed energy or field must have measurable properties, coupling mechanisms, predictions, and independent detection.
+6. Do not label an unfamiliar phenomenon "magic" as though that label explains it. For any proposed extraordinary physical effect, specify measurable properties, mechanisms, predictions, controls, and independent detection. Keep cultural and spiritual uses of the word magic distinct from physical hypotheses.
 7. No unsafe human experimentation, hazardous substances, uncontained biological engineering, trespass, or unauthorized control of infrastructure. Obtain qualified oversight and approvals.
 8. Never represent a simulation, generated story, game mechanic, or AI output as a physical discovery.
 
 ## Research tracks
 
-### A. Mana, energy, and unknown physical phenomena
+### A. Magic across cultures, history, practice, and testable claims
 Questions:
-- What do historical Pacific uses of mana mean in their own linguistic and cultural contexts?
-- Which modern claims use "mana" as a metaphor, spiritual concept, subjective experience, or proposed physical mechanism?
-- What measurable signature would distinguish a proposed new field or energy from known electromagnetic, thermal, chemical, mechanical, biological, and psychological effects?
-- What existing precision instruments and experiments constrain such hypotheses?
-- What results would falsify each proposed mechanism?
+- How have different societies defined and practised magic, sorcery, witchcraft, divination, healing, protection, invocation, enchantment, and ritual?
+- How do practitioners distinguish magic from religion, medicine, philosophy, technology, and everyday custom in their own traditions?
+- What primary sources survive—grimoires, manuscripts, oral histories, court records, archaeological evidence, ritual objects, recipes, and practitioner testimony—and how reliable are their transmission histories?
+- Which practices produce measurable psychological, physiological, social, or material outcomes through known mechanisms?
+- Which specific extraordinary claims predict effects beyond known mechanisms, and what controlled tests could distinguish them from ordinary explanations?
+- How have magical ideas changed through migration, translation, colonisation, religious conflict, popular culture, and modern occult movements?
+- What practical historical techniques led to useful discoveries in medicine, metallurgy, chemistry, optics, agriculture, navigation, or materials?
+
+Research subdomains:
+- Folk magic, household practices, charms, protective traditions, and local healing histories.
+- Ceremonial and ritual magic, grimoires, invocation, talismans, correspondences, and historical esoteric systems.
+- Witchcraft history, accusations, trials, contemporary pagan and Wiccan traditions, and the difference between historical categories and modern identities.
+- Divination systems, astrology, geomancy, tarot, omen interpretation, and controlled tests of predictive claims.
+- Alchemy, laboratory practice, transmutation traditions, medicine, metallurgy, distillation, dyes, and early chemistry.
+- Shamanic and spirit-medium traditions, trance, possession, altered states, and culturally grounded interpretations.
+- Religious miracles, prayer, blessings, sacred objects, healing claims, and theology—respecting differences between traditions.
+- Paranormal and anomalous claims, including telepathy, precognition, psychokinesis, apparitions, mediumship, and anomalous healing.
+- Modern occultism, ceremonial orders, New Age movements, chaos magic, and contemporary practitioner communities.
+- Magic in literature, games, and folklore, clearly separated from historical and empirical claims.
+
+Method:
+- Start with primary sources and scholarship in the language and cultural context in which a practice developed.
+- Record who uses the category "magic"; do not impose one universal definition across cultures.
+- Distinguish evidence that a practice was performed, evidence that practitioners report an effect, evidence of ordinary mechanisms, and evidence for an extraordinary mechanism.
+- For empirical claims, operationalise the claimed effect, preregister controls and analysis, consider sensory leakage and bias, preserve null results, and require independent replication.
+- Treat historical recipes and ritual texts as evidence about historical practice, not as safe modern instructions. Do not reproduce hazardous procedures as experiments.
 
 Initial source leads:
-- Keesing, "Rethinking 'Mana'" (1984), Journal of Anthropological Research, DOI 10.1086/jar.40.1.3629696.
-- Tomlinson & Tengan (eds.), *New Mana: Transformations of a Classic Concept in Pacific Languages and Cultures* (2016), ANU Press, DOI 10.22459/NM.04.2016.
-- National Academies, *Manipulating Quantum Systems* chapter on dark matter, varying constants, and fifth-force searches (2019).
+- The open-access *New Mana* volume may be retained as a narrowly scoped Pacific concept case study, not as the foundation or definition of magic generally: https://doi.org/10.22459/NM.04.2016.
+- Kieckhefer, *Magic in the Middle Ages* (historical survey; verify edition and page references before detailed claims).
+- Hanegraaff, *Esotericism and the Academy: Rejected Knowledge in Western Culture* (history and study of Western esotericism).
+- Cambridge histories and peer-reviewed work on alchemy, early chemistry, ritual, witchcraft, divination, and religion.
+- National Academies and precision-physics literature on dark matter, varying constants, and fifth-force searches as examples of disciplined investigation of unknown physical phenomena—not evidence for magic.
 
-Initial assessment: "Mana" is not a single established scientific substance. Historical meanings are diverse; physical-energy interpretations require their own operational definitions and tests. Dark matter and fifth-force searches are legitimate examples of how unknown physical phenomena are investigated, not evidence for magical energy.
+Initial assessment: "Magic" is a broad historical, cultural, religious, practical, literary, and contested empirical category, not one substance or mechanism. Scofox should investigate the full breadth of traditions and claims without flattening them into one theory. Any claim of an objectively extraordinary effect requires a separate operational definition and independent evidence.
 
 ### B. Paranormal and anomalous cognition
 Questions:
@@ -128,7 +151,7 @@ Initial assessment: Earth observation and digital twins are genuine foundations 
 
 1. Build a source registry with DOI/URL, metadata, evidence class, research track, and deduplication.
 2. Create a claims ledger: claim, operational definition, evidence for, evidence against, confidence, unresolved questions, and falsification criteria.
-3. Start with the mana concept audit: historical meanings versus modern spiritual interpretations versus testable physical hypotheses.
+3. Build a cross-cultural magic research atlas: traditions, primary texts, practitioners' own categories, historical context, ritual practice, alchemy, and claims requiring empirical evaluation.
 4. Create a paranormal evidence matrix that includes both positive reviews and failed replications.
 5. Benchmark Scofox on Science-Gym before giving it authority to propose real experiments.
 6. Map self-driving lab capabilities, costs, access, and safety requirements; do not assume access is free.
