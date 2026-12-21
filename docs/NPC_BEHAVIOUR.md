@@ -25,3 +25,12 @@ NPC memories are timestamped by simulation tick, categorised, and bounded by a c
 - Connect NPC decisions to validated simulation actions.
 - Add planning with explicit action budgets and deterministic fallbacks.
 - Allow language models to draft dialogue only after a deterministic action is chosen; dialogue cannot mutate game state.
+
+
+## Portable NPC profile snapshots
+
+`NPCMemory` and `NPCProfile` now expose JSON-compatible `to_dict()` and validated `from_dict()` methods. This allows a host game to save and restore one NPC's traits, faction reference and ordered local memories without adding a database dependency.
+
+The snapshot is deliberately **not** an event-sourced world log. The game host must still record memory additions, corrections and removals as ordered world events if it needs audit history, rollback or deterministic replay. A restored profile rejects malformed fields and memories that are not ordered by simulation tick.
+
+Tests cover JSON round-trip fidelity, local memory preservation, malformed tick values and unordered histories. No NPC profile is persisted automatically and no global knowledge is granted to an NPC by this change.
