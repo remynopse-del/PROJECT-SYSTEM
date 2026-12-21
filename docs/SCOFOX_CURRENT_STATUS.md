@@ -3,7 +3,7 @@
 **Verified against repository state:** 2026-12-21  
 **Repository:** `remynopse-del/PROJECT-SYSTEM`  
 **Default branch:** `main`  
-**Main commit reviewed:** `419db78faf6bbf2589a085fea31ba35c11df7498`
+**Main commit reviewed:** `e8bfd5562c40143755c381aa5e064d27f7bf005b`
 
 This file is the operational status record. It distinguishes code in the repository from services that have actually been deployed and observed running.
 
@@ -27,13 +27,13 @@ The real-world System mission and research programme are documented. Local evide
 | Daily Cron and GitHub Actions runner | Workflow enabled in repository; not operationally verified | Workflow definition exists and is active in GitHub metadata. No successful scheduled run has been confirmed. |
 | Persistent offline research | Not running | Requires D1 creation, Worker deployment, secrets, GitHub repository secrets, and an end-to-end test. |
 | Full-text synthesis and claim extraction | Not implemented in scheduled runner | Current cloud runner stores bibliographic metadata only and makes zero model calls. |
-| Science-Gym benchmark | Not integrated | Recommended as first controlled scientific-discovery benchmark; see adoption assessment. |
+| Science-Gym benchmark | Integration not verified in PROJECT-SYSTEM main | The benchmark adoption plan exists. The current main-branch tree contains no Science-Gym package, adapter, dependency declaration, or benchmark run record. If it has been added in another repository, branch, or account location, that location must be linked and reviewed before changing this status. |
 | Earth digital twin | Research direction only | No integrated sensor/satellite pipeline or predictive digital twin is deployed. |
 | Mobile System dashboard | Local prototype only | The local web interface exists; secure public/cloud dashboard is not deployed. |
 
 ## Repository verification
 
-- The default branch is `main`; latest reviewed commit is `419db78faf6bbf2589a085fea31ba35c11df7498`.
+- The default branch is `main`; latest reviewed commit at the time of this status revision is `e8bfd5562c40143755c381aa5e064d27f7bf005b`.
 - The Scofox scheduled-research workflow file exists and GitHub reports it as active.
 - Recent Actions runs on the latest main commit include the Python quality matrix and type-checker comparison; both completed successfully. These are CI checks, not proof that the cloud research schedule ran.
 - `cloudflare/wrangler.toml` still contains `REPLACE_AFTER_CREATING_D1` as the D1 database ID.
@@ -71,7 +71,7 @@ Never paste secrets into chat, commit them, or expose them in logs. Do not creat
 - Preserve negative results and source independence; do not treat repeated reporting of one original source as independent confirmation.
 
 ### P1 — Scientific discovery benchmark
-- Integrate Science-Gym only as an optional benchmark dependency.
+- Verify the user's Science-Gym addition and integrate it as an optional, isolated benchmark dependency; do not add a second copy or duplicate dependency if it is already installed elsewhere.
 - Begin with one simple environment and a transparent random/baseline policy, then compare a bounded agent.
 - Store experiment designs, actions, observations, datasets, discovered equations, scoring, code/config versions and random seeds.
 - Require reproducibility and held-out evaluation; simulated success does not prove a real-world physical discovery.
@@ -85,7 +85,7 @@ Never paste secrets into chat, commit them, or expose them in logs. Do not creat
 ### P2 — Real-world learning prototypes
 - Build an Earth observation/digital-twin prototype from public, documented datasets with uncertainty and validation.
 - Develop non-hazardous, low-cost, supervised experiments only after a paper protocol, safety review and baseline.
-- Continue mana research by separating Pacific cultural meanings, historical concepts, spiritual practice and any proposed physical hypothesis.
+- Expand the magic research programme across world traditions, historical and contemporary practices, grimoires, folk and ceremonial magic, witchcraft history, divination, alchemy, ritual, occult movements, and supernatural claims. Separate cultural meaning, documented practice, subjective experience, ordinary mechanisms, and proposed extraordinary effects.
 
 ## Release gates
 
