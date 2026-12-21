@@ -49,7 +49,7 @@ Do not describe a merged workflow as a live service, a bibliographic record as s
 13. Paranormal, supernatural, religious, spiritual, and unexplained claims—studied in their own contexts and evaluated with appropriate evidence standards.
 14. Python, computer science, software engineering, testing, security and developer tooling.
 
-The [Real-World System Research Programme](research/REAL_WORLD_SYSTEM_RESEARCH_PROGRAMME.md) maps the eight initial research tracks. The [Intelligence Discovery Research Programme](docs/research/INTELLIGENCE_DISCOVERY_RESEARCH_PROGRAMME.md), [Extraordinary Claims Protocol](docs/research/EXTRAORDINARY_CLAIMS_AND_HISTORICAL_PRACTICES_PROTOCOL.md), and [Safe Self-Improvement Policy](docs/architecture/SAFE_SELF_IMPROVEMENT_AND_CAPABILITY_EXPANSION.md) define supporting methods and safeguards.
+The [General Magic Research Programme](research/GENERAL_MAGIC_RESEARCH_PROGRAMME.md) expands the historical, cultural, practical, spiritual, occult, and empirical study of magic across traditions. The [Real-World System Research Programme](research/REAL_WORLD_SYSTEM_RESEARCH_PROGRAMME.md) maps the wider research tracks. The [Intelligence Discovery Research Programme](docs/research/INTELLIGENCE_DISCOVERY_RESEARCH_PROGRAMME.md), [Extraordinary Claims Protocol](docs/research/EXTRAORDINARY_CLAIMS_AND_HISTORICAL_PRACTICES_PROTOCOL.md), and [Safe Self-Improvement Policy](docs/architecture/SAFE_SELF_IMPROVEMENT_AND_CAPABILITY_EXPANSION.md) define supporting methods and safeguards.
 
 ## Initial prototype
 
