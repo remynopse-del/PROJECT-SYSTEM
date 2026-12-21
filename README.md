@@ -1,5 +1,7 @@
 # PROJECT-SYSTEM
 
+**System identity:** Scofox. See the [Scofox Mission and Continuity Charter](docs/SCOFOX_MISSION_AND_CONTINUITY.md) for the permanent end goal, offline operation, evidence standards, and safe self-improvement principles.
+
 An evidence-aware research and knowledge engine exploring LitRPG Systems, artificial intelligence, science, hardware, history, mythology, and unexplained phenomena.
 
 ## Project status
