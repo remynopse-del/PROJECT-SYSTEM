@@ -21,7 +21,8 @@ def validate_case(case: dict[str, Any]) -> None:
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"{key} must be a non-empty string")
 
-    if case.get("split") not in VALID_SPLITS:
+    split = case.get("split")
+    if not isinstance(split, str) or split not in VALID_SPLITS:
         raise ValueError("split must be development or held_out")
     if not isinstance(case.get("should_abstain"), bool):
         raise ValueError("should_abstain must be a boolean")
@@ -30,6 +31,7 @@ def validate_case(case: dict[str, Any]) -> None:
     if not isinstance(episodes, list):
         raise ValueError("episodes must be a list")
     episode_ids: set[str] = set()
+    turns: list[int] = []
     for episode in episodes:
         if not isinstance(episode, dict):
             raise ValueError("each episode must be an object")
@@ -45,6 +47,9 @@ def validate_case(case: dict[str, Any]) -> None:
         if not isinstance(text, str) or not text.strip():
             raise ValueError(f"episode {episode_id} text must be non-empty")
         episode_ids.add(episode_id)
+        turns.append(turn)
+    if turns != sorted(turns):
+        raise ValueError("episode turns must be ordered chronologically")
 
     required = case.get("required_episode_ids")
     if not isinstance(required, list) or any(
