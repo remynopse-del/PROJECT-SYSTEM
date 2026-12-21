@@ -175,6 +175,22 @@ Grimoires form a traceable textual tradition whose history intersects with relig
 
 This scan is a starting map, not a systematic review. It is weighted toward accessible English-language scholarship and Western/European published histories. Next rounds must deliberately broaden to African, Asian, Indigenous, Pacific, Middle Eastern, Latin American, and diasporic traditions; seek scholarship and primary sources in original languages; and include community-led research. The archive should record gaps and limits rather than treating the currently visible literature as globally representative.
 
+### Cross-cultural coverage priorities
+
+The first broader search has identified several important region-specific starting points. These are not substitutes for community-led scholarship or original-language sources:
+
+- **Southern Africa:** Dale Wallace, "Rethinking religion, magic and witchcraft in South Africa: From colonial coherence to postcolonial conundrum" (2015), open access. This is especially relevant because it examines how colonial legal and intellectual frameworks shaped the categories "religion", "magic", and "witchcraft" in South Africa: https://scielo.org.za/scielo.php?pid=S1011-76012015000100003&script=sci_arttext.
+- **South African healing knowledge:** Robert Thornton, "The Transmission of Knowledge in South African Traditional Healing" (2011), examines sangoma training, professional knowledge, divination, herbal practice, ancestral-spirit work, and evaluation of practice: https://doi.org/10.1017/S000197201100003 transmission (verify DOI metadata before citation in a formal paper).
+- **South Asia:** Hugh B. Urban, "Tantra in South Asia" (2023), Oxford Research Encyclopedia of Asian History. It cautions against reducing Tantra to "black magic" or modern commercial stereotypes and situates it in Hindu and Buddhist religious, social, and political histories: https://doi.org/10.1093/acrefore/9780190277727.013.726.
+- **Early Śaiva Tantra:** Csaba Kiss, "On yantras in Early Śaiva Tantras" (2014), traces changing meanings and ritual uses of yantra through early textual evidence: https://doi.org/10.12797/CIS.16.2014.16.09.
+- **Medieval China:** Minhao Zhai, *Buddhist Talismans and Manuscript Culture in Medieval China, ca. 500–1000* (Princeton dissertation, 2022), studies talismans through scriptures, catalogues, histories, anecdotes and Dunhuang ritual manuals: https://theses-dissertations.princeton.edu/entities/publication/e7888d6c-1154-47db-b20e-8a45ca68bb01.
+- **Islamicate traditions:** *Magic and Divination in Early Islam* (ed. Emilie Savage-Smith, 2004) covers amulets, jinn, evil-eye protection, geomancy, astrology, dream interpretation and healing: https://www.routledge.com/Magic-and-divination-in-early-Islam/Savage-Smith/p/book/9781315250090. The US National Library of Medicine also maintains a manuscript catalogue on astrology, divination and magic: https://www.nlm.nih.gov/hmd/arabic/astrology1.html.
+- **Afro-Caribbean traditions:** Laura S. Grillo, "Divination in Afro-Caribbean Religions" (2024), covers Ifá, Lucumí, Palo Monte, Obeah, Myal, Vodou, Hoodoo, healing, protection and colonial power relations: https://doi.org/10.1093/oxfordhb/9780190916961.013.22.
+- **African witchcraft scholarship:** Todd Sanders, "Reconsidering Witchcraft: Postcolonial Africa and Analytic (Un)Certainties" (2003), argues against homogenising diverse African concepts into a single category: https://doi.org/10.1525/aa.2003.105.2.338.
+
+These references reveal an important research-design requirement: do not classify traditions solely by a translated English label. Preserve local terminology, historical context, community authorship, colonial power relations, and distinctions among healing, religion, ritual, divination, and claims of supernatural causation. South African sources should be a priority strand in the next research cycle, without treating South Africa as culturally uniform.
+
+
 ## 10. Current conclusion
 
 Magic should be a broad, multi-disciplinary research domain for Scofox—not a project centred on mana. Its cultural, historical, religious, psychological, practical, fictional, and empirical dimensions must be investigated distinctly. The research remains open-ended, evidence-aware, respectful, and testable wherever claims make testable predictions.
