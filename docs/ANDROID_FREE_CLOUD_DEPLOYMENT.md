@@ -37,7 +37,7 @@ Cloudflare currently documents a free Workers AI allocation of 10,000 Neurons pe
 
 ## Provider B: Hugging Face ZeroGPU (optional burst compute)
 
-Hugging Face documents free hosting of up to two ZeroGPU Spaces for eligible personal accounts in good standing and older than 30 days. ZeroGPU is designed around Gradio and shared, dynamically allocated GPUs. It is useful for experiments or a specialist demo, not a guaranteed always-on private inference endpoint. Protect any private Space and API wrapper; do not publish secrets in Space files or logs.
+Hugging Face documents free hosting of up to two ZeroGPU Spaces for eligible personal accounts in good standing and older than 30 days. Its published free-account GPU quota is 5 minutes per day; ZeroGPU is Gradio-only and uses shared, dynamically allocated GPUs. It is useful for very short experiments, not a routine backup or always-on inference endpoint. A private Space is private to its owner and collaborators; never put secrets in public Space files or logs.
 
 ## Optional API host: Render free web service
 
