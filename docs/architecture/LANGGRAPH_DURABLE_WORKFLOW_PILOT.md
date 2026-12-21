@@ -2,7 +2,7 @@
 
 ## Status
 
-**Initial optional adapter implemented on branch `feat/langgraph-research-adapter`; awaiting CI and integration review.** The implementation reuses PROJECT-SYSTEM's existing specialist and reviewer interfaces. It does not replace the sequential coordinator.
+**Optional adapter implemented on `main`; CI coverage is passing. Production adoption remains gated.** The implementation reuses PROJECT-SYSTEM's existing specialist and reviewer interfaces. It does not replace the sequential coordinator. The optional `langgraph` extra is declared in `pyproject.toml`, and the Python test workflow installs it for integration tests.
 
 The user-owned LangGraph fork is a source mirror:
 https://github.com/remynopse-del/langgraph
