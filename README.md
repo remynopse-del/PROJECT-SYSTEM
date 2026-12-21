@@ -8,7 +8,7 @@ An evidence-aware research and engineering platform exploring AI, science, hardw
 
 **Last repository review:** 2026-12-21  
 **Default branch:** `main`  
-**Current stage:** substantial local research/simulation prototype; cloud control-plane and scheduled runner code merged but **not deployed**.  
+**Current stage:** substantial local research/simulation prototype plus a deployed Cloudflare control plane and a manually verified metadata-research cycle; first automatic daily run pending.  
 **Current focus:** correct operational status, evidence/claim traceability, a reproducible scientific-discovery benchmark, and safe cloud deployment preparation.
 
 The authoritative, dated status—including what is implemented, what is only scaffolded, what is not running, and the next gates—is [Scofox Current Status](docs/SCOFOX_CURRENT_STATUS.md).
@@ -16,8 +16,9 @@ The authoritative, dated status—including what is implemented, what is only sc
 ### Important distinction
 
 - **Implemented locally:** evidence-aware source/claim storage and search, metadata catalogue adapters, bounded agent interfaces, evaluation scaffolding, deterministic RPG/world simulation, NPC/ecology prototypes, and authorised canon extraction.
-- **Merged but not deployed:** Cloudflare Worker/D1 control-plane code, daily Cron definition, durable job queue, and GitHub Actions metadata research runner.
-- **Not yet operating:** no verified deployed Worker, live D1 database, configured cloud secrets, successful scheduled Scofox research cycle, full-text research synthesis, or autonomous claim evaluation.
+- **Deployed and verified:** Cloudflare Worker, D1 database and initial migration, encrypted runtime secret, GitHub repository secrets, and authenticated API path.
+- **End-to-end test:** GitHub Actions manual run succeeded; Crossref, OpenAlex and arXiv returned 15 metadata records and all 15 were stored in D1. The first naturally scheduled daily run is still pending verification.
+- **Not yet implemented:** full-text research synthesis, automatic claim extraction/review, and autonomous claim evaluation.
 - **Research status:** the real-world System programme is an initial research map, not an exhaustive internet review or completed systematic review.
 
 Do not describe a merged workflow as a live service, a bibliographic record as scientific evidence, a simulation as a physical discovery, or persistent memory as model-weight training.
@@ -105,7 +106,7 @@ Run `project-system-web` after `project-system init`, then open `http://127.0.0.
 3. Integrate Science-Gym behind an optional, isolated benchmark adapter; establish baseline agent performance before attempting real-world experiments.
 4. Expand scholarly ingestion carefully: metadata first, then licensed/open full text with provenance and rights checks; extract candidate claims for review, not automatic truth.
 5. Complete D1/local adapter contract tests, lease recovery, audit trail, rate limiting, and dashboard-specific authentication.
-6. Deploy the free-tier cloud control plane only after the owner configures the account and explicitly approves deployment; verify the first scheduled job end to end.
+6. Verify the first automatically scheduled cloud research run at 08:00 UTC (Cloudflare enqueue) and 08:05 UTC (GitHub Actions runner); then extend metadata-only ingestion with licensed/open full-text handling and source-grounded claim review.
 7. Build the mobile System status interface after secure authentication and reliable status APIs exist.
 8. Prototype an Earth-observation digital twin using public datasets and uncertainty-aware models.
 9. Build a broad magic research programme spanning world traditions, historical sources, practical claims, ritual studies, alchemy, folklore, occultism, and testable extraordinary effects; include positive findings, negative findings, replication and alternative explanations.
