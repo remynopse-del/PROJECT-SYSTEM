@@ -3,7 +3,7 @@
 **Verified:** 2026-12-21 against GitHub, Cloudflare dashboard, Workers Builds, and a successful GitHub Actions research run.  
 **Repository:** `remynopse-del/PROJECT-SYSTEM`  
 **Default branch:** `main`  
-**Latest reviewed deployment commit:** `0279f202fd22997930097f92e05e0633b7182150`
+**Latest reviewed deployment commit:** `0af80e7660b71c8f18df73cfba90751e53113e6c`
 
 This is the operational status record. It distinguishes code in the repository from services actually deployed and observed running.
 
@@ -18,7 +18,7 @@ The daily schedule is configured but its first scheduled run has not yet been ob
 | Component | Verified state |
 |---|---|
 | Cloudflare Worker | `scofox-control-plane` deployed; URL: https://scofox-control-plane.remynopse.workers.dev |
-| Latest Worker version | `09f58a89-cdc0-459e-a309-1743245fa36b` |
+| Latest Worker version | `febd6ea4-82b5-42e8-87c9-55d1e8739cb2` |
 | Worker health | `GET /health` returned HTTP 200: `{"status":"ok","service":"scofox-control-plane","storage":"reachable"}` |
 | D1 database | `scofox-system-db`, ID `54b9cd55-d839-4318-aa81-c3e75d91148a` |
 | D1 schema | `0001_initial.sql` applied successfully; latest deploy reports no pending migrations |
