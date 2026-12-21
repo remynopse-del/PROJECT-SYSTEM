@@ -1,7 +1,7 @@
 # General Magic Research Programme
 
 **Status:** Initial cross-cultural research framework; living document.  
-**Scope:** Magic in general, across cultures, history, religious and spiritual traditions, practical arts, esoteric movements, folklore, literature, and testable extraordinary claims.
+**Scope:** Global research into magic, supernatural beliefs and reported anomalous phenomena across all regions, cultures, periods, disciplines and languages. South Africa is one regional strand, not the centre of the programme.
 
 ## Mission
 
@@ -194,3 +194,59 @@ These references reveal an important research-design requirement: do not classif
 ## 10. Current conclusion
 
 Magic should be a broad, multi-disciplinary research domain for Scofox—not a project centred on mana. Its cultural, historical, religious, psychological, practical, fictional, and empirical dimensions must be investigated distinctly. The research remains open-ended, evidence-aware, respectful, and testable wherever claims make testable predictions.
+
+
+## 11. Global supernatural and anomalous phenomena programme
+
+This is a major research domain alongside magic traditions. It is not limited to one country, religion, continent or explanatory framework. Build a worldwide catalogue of reported experiences, events, claims, investigations and competing explanations.
+
+### Phenomenon families
+
+- **Apparitions and haunting reports:** ghosts, apparitions, poltergeist reports, sensed presences, haunted-place histories, recurring environmental events and alleged interactions.
+- **Mediumship and spirit communication:** séances, channeling, automatic writing, trance communication, ancestor communication, possession claims and controlled mediumship experiments.
+- **Psychical and information anomalies:** telepathy, clairvoyance, remote viewing, precognition, retrocognition, anomalous cognition, presentiment and claims of information transfer without known channels.
+- **Mind-matter claims:** psychokinesis, macro-PK, micro-PK, object movement, bending, influence on random systems and alleged physical effects of intention.
+- **Near-death and out-of-body experiences:** reported perceptions, memory, altered consciousness, veridical-perception claims, physiological correlates and cultural/religious interpretations.
+- **Mystical, religious and visionary experiences:** visions, revelations, miracles, divine encounters, ecstatic states, kundalini-related reports, dreams, trance, religious healing and transformative experiences.
+- **UAP/UFO and anomalous aerial observations:** witness reports, radar/infrared/satellite records, sensor artefacts, atmospheric and astronomical explanations, classified/unknown cases and official investigations. Unidentified means not identified from available data, not automatically extraterrestrial.
+- **Cryptids and extraordinary animal reports:** historical and contemporary reports, footprints, audio, environmental DNA claims, camera records, misidentification, folklore and ecological context.
+- **Anomalous physical and environmental events:** unexplained lights, sounds, electromagnetic reports, spontaneous combustion claims, unusual weather, place-based anomalies and instrument readings.
+- **Healing and bodily anomalies:** spontaneous remission reports, faith healing, distant healing, unusual physiological responses and alleged extraordinary recovery. Keep clinical evidence and safety central; never recommend replacing medical care.
+- **Reincarnation and past-life memory claims:** spontaneous childhood reports, investigated cases, memory contamination, cultural expectations, documentary corroboration and alternative explanations.
+- **Time, space and reality anomalies:** time-slip reports, missing-time experiences, alleged teleportation, unusual coincidences, precognition narratives and claims of anomalous causation.
+- **Folklore, entities and non-human intelligences:** fairies, jinn, demons, angels, nature spirits, trickster beings, extraterrestrials, interdimensional entities and culturally specific beings. Record each tradition's own ontology without assuming these categories are interchangeable.
+- **Historical mysteries and extraordinary artefact claims:** anomalous archaeology, out-of-place artefact claims, lost technologies and disputed historical events; prioritise provenance, dating, chain of custody and specialist analysis.
+
+### Global coverage design
+
+Create regional and thematic collections spanning Africa; Europe; the Middle East and North Africa; South Asia; East Asia; Southeast Asia; Central Asia; the Pacific and Oceania; North America; Central America; South America; the Caribbean; Arctic communities; Indigenous nations; diasporas; and transnational modern movements. These are navigation buckets, not homogeneous cultures. Preserve named communities, local languages, time periods, source authorship and internal disagreement.
+
+Include community-led accounts and critical external research. Seek original-language sources, local archives, oral histories with consent, official case files, scholarly publications, museum collections, field studies and first-hand reports with traceable provenance. Do not privilege sensational English-language internet accounts over local knowledge.
+
+### Case-file template
+
+Record case ID; event date and location (protect sensitive locations); first-hand witness versus hearsay; witness count and independence; exact original statement and translation; time between event and report; contemporaneous records; environmental conditions; photographs/audio/video/sensor data and provenance; chain of custody; device model/calibration where relevant; weather/astronomical/aviation/medical context; known ordinary explanations; independent investigators; contradictory evidence; missing data; cultural context; source lineage; privacy/consent; and status (unreviewed, documented report, explained, unresolved due to missing data, under investigation, testable claim, tested, replicated).
+
+### Investigation standards
+
+1. Separate the experience/report from the interpretation of its cause. A sincere witness report documents an experience, not automatically a ghost, alien, psychic mechanism or other cause.
+2. Preserve raw material and provenance. Do not enhance or edit media without retaining originals and documenting every transformation.
+3. Search fairly for ordinary explanations: misperception, memory, expectation, sleep phenomena, medical conditions, fraud, hoaxes, social contagion, environmental effects, sensor limitations, data artefacts, weather, astronomy, aircraft, drones and classified/unknown human technology.
+4. For sensor cases, require calibration, independent instruments, synchronized clocks, metadata, raw data, viewing geometry and chain of custody.
+5. For prospective experiments, preregister hypotheses, randomisation, blinding, exclusion rules, outcome scoring, sample size and analysis. Use independent replication and publish null results.
+6. Do not infer a universal phenomenon from one compelling case, nor dismiss a case solely because its interpretation is extraordinary.
+7. Protect witnesses, vulnerable people, Indigenous/community knowledge, sacred sites and private records. Avoid harassment, trespass and dangerous field investigations.
+8. Classify cases as explained, unresolved or insufficiently documented without treating unresolved as evidence for a preferred explanation.
+
+### Evidence streams to keep distinct
+
+Witness experience/testimony; historical/archival documentation; physical traces/material evidence; instrumental/sensor evidence; psychological/physiological correlates; controlled experimental evidence; cultural/religious/metaphysical interpretation; and fictional representations/game mechanics.
+
+### Initial scientific-method references
+
+- Cardeña, Etzel (2018), “The experimental evidence for parapsychological phenomena: A review,” American Psychologist, DOI: https://doi.org/10.1037/amp0000236. Read alongside critical reviews and replication debates.
+- “Methodological guidelines to investigate altered states of consciousness and anomalous experiences” (2017), PubMed: https://pubmed.ncbi.nlm.nih.gov/28587556/.
+- NASA UAP Independent Study: https://science.nasa.gov/uap/ and report: https://science.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf.
+- All-domain Anomaly Resolution Office: https://www.aaro.mil/ . Government records are one evidence stream, not sole authority.
+
+The programme does not assume supernatural phenomena are real or impossible. It investigates specific claims with curiosity, methodological discipline, respect for witnesses and transparent uncertainty.
