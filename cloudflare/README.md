@@ -8,7 +8,7 @@ The control plane is deployed and has passed a manual end-to-end metadata resear
 - **Health:** `GET /health` returned HTTP 200 with D1 reachable.
 - **D1 database:** `scofox-system-db`, ID `54b9cd55-d839-4318-aa81-c3e75d91148a`.
 - **Schema:** `0001_initial.sql` applied successfully.
-- **Latest verified Worker version:** `09f58a89-cdc0-459e-a309-1743245fa36b`.
+- **Current production version:** verify the newest successful deployment in the Cloudflare Workers Builds dashboard; each successful commit creates a new version.
 - **Repository:** `remynopse-del/PROJECT-SYSTEM`, branch `main`, Workers Builds root directory `cloudflare`.
 - **Build token:** `PROJECT-SYSTEM-WORKERS-BUILDS`, scoped to Account Settings Read, D1 Edit, Workers Scripts Edit, User Details Read, and Memberships Read. No Zone policy.
 - **Preview builds:** disabled in Workers Builds; `preview_urls = false` in Wrangler configuration.
