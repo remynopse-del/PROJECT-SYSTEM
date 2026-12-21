@@ -1,0 +1,13 @@
+name = "scofox-control-plane"
+main = "src/index.ts"
+compatibility_date = "2026-12-21"
+workers_dev = true
+
+[vars]
+# No secrets belong in this file. Set SYSTEM_API_TOKEN with Wrangler secrets.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scofox-system"
+database_id = "REPLACE_AFTER_CREATING_D1"
+migrations_dir = "migrations"
