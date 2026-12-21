@@ -13,5 +13,5 @@ GITHUB_REPOSITORY = "remynopse-del/PROJECT-SYSTEM"
 [[d1_databases]]
 binding = "DB"
 database_name = "scofox-system"
-database_id = "REPLACE_AFTER_CREATING_D1"
+database_id = "e9b044a4-04e7-450a-bec5-e9ce40e0c06d"
 migrations_dir = "migrations"
