@@ -30,10 +30,12 @@ def test_topic_rotation_is_deterministic():
     assert runner.topic_for_day(moment) in runner.TOPICS
 
 
-def test_cycle_stores_only_metadata_and_writes_report(tmp_path, monkeypatch):
+def test_cycle_claims_research_job_and_persists_metadata(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("SCOFOX_CONTROL_URL", "https://scofox.example.workers.dev")
     monkeypatch.setenv("SCOFOX_API_TOKEN", "test-token")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "repository_dispatch")
+    monkeypatch.setenv("GITHUB_RUN_ID", "12345")
     monkeypatch.setattr(
         runner,
         "PROVIDERS",
@@ -43,24 +45,56 @@ def test_cycle_stores_only_metadata_and_writes_report(tmp_path, monkeypatch):
             "arxiv": lambda: FakeProvider("arxiv"),
         },
     )
-    posted = {}
+    calls = []
 
-    def fake_post(base_url, token, items):
-        posted.update(base_url=base_url, token=token, items=items)
-        return {"received": len(items), "inserted": len(items), "duplicates": 0}
+    def fake_api(base_url, token, path, payload):
+        calls.append((path, payload))
+        if path == "/v1/jobs/claim":
+            return {"job": {
+                "job_id": "job-1",
+                "job_type": "research.metadata",
+                "payload": {"scheduled_at": "2026-12-21T08:00:00+00:00"},
+            }}
+        if path == "/v1/sources/batch":
+            return {"received": len(payload["items"]), "inserted": len(payload["items"]), "duplicates": 0}
+        if path == "/v1/jobs/job-1/complete":
+            return {"job": {"status": "completed"}}
+        raise AssertionError(path)
 
-    monkeypatch.setattr(runner, "post_sources", fake_post)
+    monkeypatch.setattr(runner, "api_request", fake_api)
     result = runner.run_cycle(datetime(2026, 12, 21, tzinfo=timezone.utc))
 
     assert result["candidate_records"] == 3
     assert result["full_text_downloaded"] is False
     assert result["model_calls"] == 0
-    assert posted["base_url"] == "https://scofox.example.workers.dev"
-    assert posted["token"] == "test-token"
-    assert len(posted["items"]) == 3
-    assert all("title" in item and "external_id" in item for item in posted["items"])
+    assert calls[0][0] == "/v1/jobs/claim"
+    assert calls[1][0] == "/v1/sources/batch"
+    assert calls[2][0] == "/v1/jobs/job-1/complete"
+    assert len(calls[1][1]["items"]) == 3
     report = json.loads((tmp_path / "scofox-research-report.json").read_text())
     assert report["system"] == "Scofox"
+
+
+def test_manual_run_enqueues_before_claiming(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("SCOFOX_CONTROL_URL", "https://scofox.example.workers.dev")
+    monkeypatch.setenv("SCOFOX_API_TOKEN", "test-token")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.setenv("GITHUB_RUN_ID", "manual-99")
+    calls = []
+
+    def fake_api(base_url, token, path, payload):
+        calls.append((path, payload))
+        if path == "/v1/jobs/claim":
+            return {"job": None, "paused": False}
+        return {"job": {"job_id": "new-job"}}
+
+    monkeypatch.setattr(runner, "api_request", fake_api)
+    result = runner.run_cycle(datetime(2026, 12, 21, tzinfo=timezone.utc))
+    assert calls[0][0] == "/v1/jobs"
+    assert calls[0][1]["idempotency_key"] == "manual-research:manual-99"
+    assert calls[1][0] == "/v1/jobs/claim"
+    assert result["status"] == "idle"
 
 
 def test_cycle_refuses_missing_credentials(monkeypatch):
