@@ -39,6 +39,14 @@ Cloudflare currently documents a free Workers AI allocation of 10,000 Neurons pe
 
 Hugging Face documents free hosting of up to two ZeroGPU Spaces for eligible personal accounts in good standing and older than 30 days. ZeroGPU is designed around Gradio and shared, dynamically allocated GPUs. It is useful for experiments or a specialist demo, not a guaranteed always-on private inference endpoint. Protect any private Space and API wrapper; do not publish secrets in Space files or logs.
 
+## Optional API host: Render free web service
+
+Render supports free Python web services, but they spin down after 15 minutes without inbound traffic and may take about a minute to wake. Their filesystem is ephemeral, so SQLite files and uploaded content are lost on restarts, redeploys or spin-down. Free Render Postgres instances expire after 30 days. Therefore Render can host a temporary API preview, but it must not hold the canonical SQLite database or irreplaceable research data. Only use it with external durable storage and backups, or for disposable testing.
+
+## Cloudflare Python Workers and durable storage
+
+Cloudflare documents first-class Python Workers support, including FastAPI and bindings for D1, Durable Objects, KV, R2 and Workflows. This is a promising longer-term all-Cloudflare deployment, but the current PROJECT-SYSTEM Python API and direct SQLite persistence cannot simply be copied into a Worker. It requires a deliberate adapter/port for D1 or another supported persistence binding, plus compatibility tests and migrations. Keep the current SQLite implementation as the reference until that port passes the existing evidence/provenance tests.
+
 ## Colab: development only
 
 Google Colab's free resources are dynamic, not guaranteed, and free runtimes may terminate. Google explicitly notes that using a managed Colab runtime as a persistent web UI/content-generation server is not an intended free-tier use. Use Colab for interactive experiments and benchmarks, not as the permanent backend or a way to evade service limits.
