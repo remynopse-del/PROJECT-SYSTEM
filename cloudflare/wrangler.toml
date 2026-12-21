@@ -14,7 +14,7 @@ CHAT_MODEL = "@cf/meta/llama-3.1-8b-instruct"
 [[d1_databases]]
 binding = "DB"
 database_name = "scofox-system-db"
-database_id = "5ad700a9-995b-44b9-89e5-8da5d118ed1c"
+database_id = "54b9cd55-d839-4318-aa81-c3e75d91148a"
 migrations_dir = "migrations"
 
 [ai]
