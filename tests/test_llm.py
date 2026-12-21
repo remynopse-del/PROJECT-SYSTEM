@@ -42,3 +42,8 @@ def test_fallback_reports_when_all_providers_are_unavailable():
     with pytest.raises(RuntimeError, match="All 2 configured") as exc:
         model.generate(system="s", prompt="p")
     assert "secret host detail" not in str(exc.value)
+
+
+def test_fallback_requires_at_least_one_provider():
+    with pytest.raises(ValueError, match="At least one model"):
+        FallbackChatModel([])
