@@ -1,7 +1,19 @@
 # Science-Gym benchmark adoption assessment
 
-**Status:** Research assessment and integration specification; no dependency has been added to the core project.  
+**Status:** User-owned fork located; integration assessment and specification. No dependency has been added to the PROJECT-SYSTEM core.  
 **Reviewed:** 2026-12-21
+
+## User's fork and upstream provenance
+
+- User fork: https://github.com/remynopse-del/Science-gym
+- Upstream parent: https://github.com/Pibborn/Science-gym
+- Default branch: `main`
+- Fork metadata identifies the upstream repository as both `parent` and `source`.
+- The fork's `pyproject.toml` declares package version `0.3.0`, Python `>=3.9`, and `GPL-3.0-only`; `sciencegym/__init__.py` currently reports `0.1.0`. Resolve this version mismatch before pinning a release.
+- The package declares a large dependency set, including Gym/Gymnasium, NumPy, pandas, Weights & Biases, TensorBoard, Stable-Baselines3, PyTorch, Pygame, Box2D, OpenCV, SymPy and PySR. Most are not appropriate for PROJECT-SYSTEM's core install or a mobile-first lightweight setup.
+- The repository includes physics/epidemiology problem and simulation modules, an equation representation, and Gym-style environment interfaces. Its quickstart uses a training-and-symbolic-regression pipeline.
+
+The user's fork is available and can be used as the benchmark source. It is **not yet integrated into PROJECT-SYSTEM**, and no benchmark execution has been verified.
 
 ## Why this is the first scientific-discovery benchmark
 
@@ -32,11 +44,11 @@ The paper itself identifies limitations: the experiment/action space is prescrib
 
 ## Integration decision
 
-Use Science-Gym as an **optional, isolated evaluation adapter**, not as a runtime dependency of the evidence store or production system.
+Use the existing user fork as an **optional, isolated evaluation adapter**, not as a runtime dependency of the evidence store or production system. Prefer a pinned Git commit in a separate benchmark environment or a git submodule with a clear upstream remote; do not copy the entire repository into the core package.
 
-1. Verify the upstream GPL-3.0 license and dependency licenses before redistribution or vendoring. Prefer an optional install extra or a separate benchmark environment.
-2. Pin a reviewed release/commit and record Python/platform/dependency versions.
-3. Start with a single deterministic environment (lever or projectile motion) and inspect its observation/action contracts before writing an adapter.
+1. Preserve the fork/upstream relationship and verify the GPL-3.0-only obligations plus all dependency licenses before redistribution or combining code. A separate process/environment boundary is preferred; do not assume a plugin or subdirectory automatically avoids copyleft obligations.
+2. Pin a reviewed fork commit and record both upstream base commit and any fork-specific changes. Resolve the `pyproject.toml` 0.3.0 versus `sciencegym.__version__` 0.1.0 mismatch before publishing a versioned integration.
+3. Start with a single deterministic environment (e.g. inclined plane or projectile/basketball motion) and inspect its observation/action/reset contracts before writing an adapter. Confirm whether the chosen environment is deterministic and can run headless.
 4. Establish baselines: random valid actions, a simple hand-coded strategy where appropriate, and a fixed reference equation-discovery method.
 5. Add a bounded agent only after the baseline harness works.
 6. Record every experiment: benchmark version, environment, seed, initial conditions, action sequence, observations, data, model candidates, equation, score, runtime, and failure reason.
@@ -68,6 +80,15 @@ Do not start by asking a language model to “discover physics” from a prompt.
 7. Generate a human-readable report with data and reproducibility metadata.
 
 A model may propose experiment choices, but the deterministic harness controls limits, validates actions, calculates metrics, and records the result.
+
+## Integration architecture
+
+- Keep the PROJECT-SYSTEM core dependency-free with respect to Science-Gym.
+- Run Science-Gym in a dedicated optional environment/container/process, communicating through a narrow JSON experiment protocol.
+- PROJECT-SYSTEM controls experiment budgets, seeds, timeouts, allowed environments, and artifact paths.
+- The benchmark process returns observations, actions, equations, metrics, and provenance; it receives no secrets, network credentials, or unrestricted filesystem access.
+- Store results in the evidence ledger as `simulation`/`benchmark` records, never as empirical physical evidence.
+- Begin with CPU-only, headless tests. The upstream quickstart's RL/PyTorch/PySR pipeline may be resource-intensive and is not the first integration target.
 
 ## First pilot scope
 
