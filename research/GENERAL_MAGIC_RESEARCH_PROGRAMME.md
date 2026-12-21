@@ -149,6 +149,32 @@ These are starting points, not a completed bibliography:
 - Cardeña, “The experimental evidence for parapsychological phenomena: A review” (2018), alongside critical meta-analyses and failed replications: https://doi.org/10.1037/amp0000236.
 - The Extraordinary Claims and Historical Practices Research Protocol in this repository.
 
-## Current conclusion
+## 9. Initial scholarly research findings
+
+A first targeted literature scan confirms that "magic" is a contested analytical category rather than a universal, stable system. Anthropological definitions differ, and scholars warn that the category has often been imposed unevenly on non-Western communities or used to contrast them with supposedly rational Western science and religion. The programme must therefore record who applies the term, in which setting, and for what purpose.
+
+The historical field is also much broader than spells and grimoires. Scholarly work treats magic as embedded in ordinary social life, healing, protection, relationships, money, power, religion, colonial encounters, and the development of scientific knowledge. A study of premodern service magic, for example, draws on a database of more than 550 cases from 1350–1650 and argues that magical services were used across social strata for medicine, finding lost property, relationships, and finances.
+
+Grimoires form a traceable textual tradition whose history intersects with religion, literacy, printing, colonialism, and the development of early science. The history of witchcraft must likewise distinguish historical accusations and prosecutions from contemporary practitioners and identities. Divination is a cross-cultural practice for seeking knowledge of the unknown and has been studied through anthropology, history, psychology, and cognitive science; empirical prediction claims require separate prospective testing.
+
+### Curated starting bibliography
+
+- Benussi, Matteo (2019/2023), "Magic", *The Open Encyclopedia of Anthropology*. https://doi.org/10.29164/19magic. Useful for the contested nature and anthropological genealogy of the category.
+- Moro, Pamela A. (2012), "Magic", *Oxford Bibliographies in Anthropology*. https://doi.org/10.1093/obo/9780199766567-0051. Useful annotated scholarly entry on the field.
+- Sørensen, Jesper, "Magic", *The International Encyclopedia of Anthropology*. https://doi.org/10.1002/9781118924396.wbiea1756. Useful comparative definition and cognitive-science framing.
+- Davies, Owen (2009), *Grimoires: A History of Magic Books*. Oxford University Press. https://doi.org/10.1093/oso/9780199204519.001.0001.
+- Hanegraaff, Wouter J. (2012), *Esotericism and the Academy: Rejected Knowledge in Western Culture*. Cambridge University Press.
+- Davies, Owen (ed.) (2023), *The Oxford History of Witchcraft and Magic*. Oxford University Press. https://doi.org/10.1093/oso/9780192884053.001.0001.
+- Stanmore, Tabitha (2021), "Magic as a Useful Category of Historical Analysis", *History*. https://doi.org/10.1111/1468-229X.13106. Open-access article on service magic and everyday premodern practice.
+- Edmonds, Radcliffe (2012), "Magic in the Ancient Greco-Roman World", *Oxford Bibliographies in Classics*. https://doi.org/10.1093/obo/9780195389661-0107.
+- *The Cambridge History of Magic and Witchcraft in the West: From Antiquity to the Present* (2015). Cambridge University Press. https://www.cambridge.org/core/books/the-cambridge-history-of-magic-and-witchcraft-in-the-west/B8DC7ADF904226E02D273823024A2032.
+- *Divination: A Cognitive Perspective* (Cambridge Elements). https://www.cambridge.org/core/elements/divination/057233C180678E810F4D1452A23B4C40.
+- Keesing, Roger M. (1984), "Rethinking 'Mana'", and Tomlinson & Tengan (eds.) (2016), *New Mana*. Retain these only as focused Pacific concept studies within the wider atlas, not as definitions of magic generally.
+
+### Research gaps
+
+This scan is a starting map, not a systematic review. It is weighted toward accessible English-language scholarship and Western/European published histories. Next rounds must deliberately broaden to African, Asian, Indigenous, Pacific, Middle Eastern, Latin American, and diasporic traditions; seek scholarship and primary sources in original languages; and include community-led research. The archive should record gaps and limits rather than treating the currently visible literature as globally representative.
+
+## 10. Current conclusion
 
 Magic should be a broad, multi-disciplinary research domain for Scofox—not a project centred on mana. Its cultural, historical, religious, psychological, practical, fictional, and empirical dimensions must be investigated distinctly. The research remains open-ended, evidence-aware, respectful, and testable wherever claims make testable predictions.
