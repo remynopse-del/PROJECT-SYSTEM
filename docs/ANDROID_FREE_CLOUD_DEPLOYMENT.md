@@ -20,6 +20,17 @@ The existing Worker is a lightweight control plane, not a full replacement for t
 
 PR #99 adds an `AI` binding and authenticated `/v1/chat/completions` route to the existing `cloudflare/` Worker. It uses the configured `CHAT_MODEL` and returns an OpenAI-compatible response shape, so the existing Python model adapter can use the deployed Worker URL with `/v1` as its endpoint base. This route is server-to-server only until a separate user-session authentication layer is deployed.
 
+For a trusted server-side smoke test after deployment, point the existing Python adapter at the Worker:
+
+```text
+PROJECT_SYSTEM_MODEL=@cf/meta/llama-3.1-8b-instruct
+PROJECT_SYSTEM_ENDPOINT=https://<worker-host>/v1
+PROJECT_SYSTEM_API_KEY_ENV=SYSTEM_API_TOKEN
+SYSTEM_API_TOKEN=<same secret configured on the Worker>
+```
+
+Run `project-system-model-test` only from a trusted runner that can keep the token secret. The endpoint base includes `/v1` because the adapter appends `/chat/completions`.
+
 The existing control plane uses the `SYSTEM_API_TOKEN` secret for trusted automation. Do not put that token into the Android app or browser.
 
 The existing `OpenAICompatibleChatModel` can call Workers AI without a new SDK:
