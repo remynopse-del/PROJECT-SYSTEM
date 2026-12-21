@@ -35,7 +35,26 @@ CLOUDFLARE_API_TOKEN=<stored-as-a-secret>
 
 Cloudflare currently documents a free Workers AI allocation of 10,000 Neurons per day. It is a quota, not a guarantee of a particular number of chats: model and prompt sizes affect consumption. Requests beyond the free allocation fail on the free plan. Workers Free also has request and CPU limits; do not try to run the complete Python research engine inside a tiny Worker request.
 
-## Provider B: Hugging Face ZeroGPU (optional burst compute)
+## Provider B: Google Gemini API (optional, eligibility and privacy caveats)
+
+The Gemini API offers an OpenAI-compatible endpoint, so the existing adapter can use it with a different base URL and model ID:
+
+- Endpoint base: `https://generativelanguage.googleapis.com/v1beta/openai`
+- API key environment variable: `GEMINI_API_KEY`
+- Model ID: select one currently available to the account in Google AI Studio.
+
+The free tier is not guaranteed for every account or project; verify actual generation access and active limits in AI Studio before relying on it. Google states that unpaid-tier prompts and responses may be used to improve products and may be reviewed by humans. **Do not send private research, personal information, unpublished project data, or confidential source material through an unpaid Gemini tier.** It is only an optional provider for synthetic/public prompts unless the applicable data terms have been verified for the account.
+
+Example server-side configuration:
+
+```text
+PROJECT_SYSTEM_MODEL=<available-gemini-model-id>
+PROJECT_SYSTEM_ENDPOINT=https://generativelanguage.googleapis.com/v1beta/openai
+PROJECT_SYSTEM_API_KEY_ENV=GEMINI_API_KEY
+GEMINI_API_KEY=<stored-as-a-secret>
+```
+
+## Provider C: Hugging Face ZeroGPU (optional burst compute)
 
 Hugging Face documents free hosting of up to two ZeroGPU Spaces for eligible personal accounts in good standing and older than 30 days. Its published free-account GPU quota is 5 minutes per day; ZeroGPU is Gradio-only and uses shared, dynamically allocated GPUs. It is useful for very short experiments, not a routine backup or always-on inference endpoint. A private Space is private to its owner and collaborators; never put secrets in public Space files or logs.
 
