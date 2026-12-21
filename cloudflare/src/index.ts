@@ -252,8 +252,18 @@ interface ExecutionContext {
 }
 
 async function dispatchResearch(env: Env, controller: ScheduledController): Promise<void> {
+  const scheduledAt = new Date(controller.scheduledTime).toISOString();
+  const idempotencyKey = "daily-research:" + scheduledAt.slice(0, 10);
+  const now = new Date().toISOString();
+  await env.DB.prepare(`
+    INSERT OR IGNORE INTO system_jobs
+    (job_id, idempotency_key, job_type, payload_json, status, attempt_count, max_attempts, created_at, updated_at)
+    VALUES (?, ?, 'research.metadata', ?, 'queued', 0, 3, ?, ?)
+  `).bind(crypto.randomUUID(), idempotencyKey,
+    JSON.stringify({ scheduled_at: scheduledAt }), now, now).run();
+
   if (!env.GITHUB_DISPATCH_TOKEN || !env.GITHUB_REPOSITORY) {
-    console.warn("Scofox scheduler is not configured; no dispatch attempted.");
+    console.warn("Scofox job persisted, but scheduler dispatch is not configured.");
     return;
   }
   try {
@@ -268,7 +278,7 @@ async function dispatchResearch(env: Env, controller: ScheduledController): Prom
       body: JSON.stringify({
         event_type: "scofox_research_tick",
         client_payload: {
-          scheduled_at: new Date(controller.scheduledTime).toISOString(),
+          scheduled_at: scheduledAt,
           cron: controller.cron
         }
       })
