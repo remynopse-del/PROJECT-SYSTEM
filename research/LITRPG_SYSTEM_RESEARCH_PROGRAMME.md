@@ -105,7 +105,35 @@ These are hypotheses to test, not universal genre laws:
 
 **Research bridge:** LitRPG can inspire interface design, causal simulation, progression visualizations, NPC-agent tests and world-model architecture. Fictional mechanics are not physical evidence.
 
-## 7. Sources and open questions
+## 7. Early book-based observations from available authorized material
+
+These are deliberately narrow observations from official publisher/author descriptions and an official sample excerpt. They are not substitutes for reading the complete novels.
+
+### He Who Fights with Monsters — essence-based progression
+
+The publisher's sample excerpt depicts a character absorbing a Dark Essence, tracking progress toward Iron rank, bonding the essence to the Speed attribute, changing that attribute's rank/value, and awakening an ability called Midnight Eyes. The publisher's series description characterises the progression as a combination of cultivation and traditional LitRPG.
+
+**Mechanics worth extracting across the books:** essence acquisition and compatibility; fixed essence slots or combinations; attribute transformation; ability unlock conditions; rank thresholds; mastery requirements; ability evolution; interactions between power source, identity and social rank. Do not assume the sample's one example describes every essence or every rank.
+
+Sources: official publisher page https://www.simonandschuster.com/books/He-Who-Fights-With-Monsters-Book-1/Travis-Deverell/He-Who-Fights-With-Monsters/9781638493457 and publisher sample https://cdn.penguin.co.uk/dam-assets/books/9780241835524/9780241835524-sample.pdf.
+
+### The Way of the Shaman — Barliona as designed virtual world
+
+The publisher synopsis describes Barliona as a virtual world with millions of players, monsters, battles, magic and player progression. Its premise includes a game rule intended to prevent players from feeling actual pain, with a criminal-justice exception that makes the virtual environment a place of punishment.
+
+**Mechanics worth extracting:** immersion and sensory interface; rule enforcement; player/non-player distinction; class and role access; safety settings and exceptions; legal/economic institutions around the game; what happens when the game's intended safeguards are bypassed.
+
+Sources: Magic Dome Books series page https://md-books.com/series/way-shaman?page=1 and Google Books edition record https://books.google.com/books/about/Survival_Quest_the_Way_of_the_Shaman_Boo.html?id=5BZNjwEACAAJ.
+
+### Dungeon Crawler Carl — externally imposed System as spectacle
+
+The author's official description says aliens destroy human civilization's built environment and turn survivors' struggle into an interstellar game-show dungeon. An author interview discusses the long-planned death-game premise and the series' changing focus beyond the crawlers themselves.
+
+**Mechanics worth extracting:** external administrator authority; dungeon/floor progression; audience-mediated rewards; entertainment incentives; asymmetric information; rule exploitation; political interests outside the play area; resistance and attempts to break the System.
+
+Sources: Matt Dinniman official page https://mattdinniman.com/books/dungeon-crawler-carl/ and Audible interview https://www.audible.com/blog/matt-dinniman-dungeon-crawler-carl-audio-interview.
+
+## 8. Sources and open questions
 
 - Science Fiction Encyclopedia, “LitRPG”: https://sf-encyclopedia.com/entry/litrpg
 - Level Up Publishing, “What is LitRPG?”: https://www.levelup.pub/what-is-litrpg/
