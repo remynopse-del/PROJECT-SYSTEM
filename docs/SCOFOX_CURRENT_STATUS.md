@@ -35,7 +35,7 @@ The real-world System mission and research programme are documented. Local evide
 
 - The default branch is `main`; this status revision is current through merge commit `7d44416e7c563a87fd2019b342840a9a90fca221` (PR #91).
 - The Scofox scheduled-research workflow file exists and GitHub reports it as active.
-- Recent Actions runs on the latest main commit include the Python quality matrix and type-checker comparison; both completed successfully. These are CI checks, not proof that the cloud research schedule ran.
+- For merge commit 7d44416e7c563a87fd2019b342840a9a90fca221, the Python tests completed successfully, but the Python quality matrix, Python quality pilot and type-checker comparison runs were cancelled. Treat those checks as unverified, not passed; rerun them on a subsequent PR. CI checks are not proof that the cloud research schedule ran.
 - `cloudflare/wrangler.toml` still contains `REPLACE_AFTER_CREATING_D1` as the D1 database ID.
 - `cloudflare/README.md` explicitly says the scaffold is not deployed and has no live account, database ID, or token.
 - The runner is explicitly metadata-only: it queries public catalogue APIs, stores bibliographic records, downloads no article full text, and makes no model calls.
