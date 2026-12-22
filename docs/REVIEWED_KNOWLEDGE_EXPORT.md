@@ -20,7 +20,7 @@ The local SQLite ledger remains the authoring and review source of truth. Mobile
 
    Use `rejected` to exclude a record or `pending` to return it to the review queue.
 
-5. Export the approved records:
+6. Export the approved records:
 
    `project-system export-reviewed > reviewed-knowledge.json`
 
@@ -39,7 +39,7 @@ The review status is separate from the evidence classification.
 - `classification` remains one of the existing evidence classes, including `unknown`, `hypothesis`, `documented`, `disputed`, and `fictional`.
 - The export preserves all `supports`, `contradicts`, and `context` relationships. It does not collapse disagreement into a single score.
 - Origin IDs are retained to help identify reports that share an underlying evidence chain. A missing origin ID is not proof of independence.
-- A locator identifies where a source should be inspected; it is not itself proof that the source passage supports the claim.
+- A locator identifies where a source should be inspected; it is not itself proof that the source passage supports the claim. The source-level inspection record captures a human assessment and rationale for every linked source. It remains an auditable human assertion, not independent machine verification.
 
 The export and sync are limited to 50 approved claims per snapshot. The export contains source metadata and provenance only. It does not copy article or book text. Adding a new source relationship automatically returns an approved claim to `pending`, requiring a fresh human review. Old databases are migrated in place, and every pre-existing claim starts as `pending`.
 
