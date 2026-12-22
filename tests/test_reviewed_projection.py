@@ -36,10 +36,20 @@ def test_projection_exports_only_human_approved_claims_with_all_relationships(tm
         external_id="report-2",
         origin_id="chain-2",
     )
+    context = Source(
+        title="Background context",
+        url="https://example.com/context",
+        publisher="Example Archive",
+        provider="example",
+        external_id="context-3",
+        origin_id="chain-3",
+    )
     assert store.add_source(support)
     assert store.add_source(contradiction)
+    assert store.add_source(context)
     store.link_source(approved.claim_id, support.source_id, "supports", "p. 4, section 2")
     store.link_source(approved.claim_id, contradiction.source_id, "contradicts", "table 1")
+    store.link_source(approved.claim_id, context.source_id, "context", "introduction")
     store.set_claim_review(approved.claim_id, "approved", "human-reviewer")
 
     payload = reviewed_projection(store)
@@ -50,7 +60,7 @@ def test_projection_exports_only_human_approved_claims_with_all_relationships(tm
     assert exported["review_status"] == "approved"
     assert exported["reviewed_by"] == "human-reviewer"
     assert {source["relationship"] for source in exported["sources"]} == {
-        "supports", "contradicts"
+        "supports", "contradicts", "context"
     }
     assert next(s for s in exported["sources"] if s["relationship"] == "supports")["locator"] == "p. 4, section 2"
     assert all("text_content" not in source for source in exported["sources"])
