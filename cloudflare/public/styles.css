@@ -11,3 +11,6 @@
 .evidence-relation{align-self:start;padding:2px 5px;border-radius:4px;background:#263b54;color:#d5e7fa;font-size:.65rem;font-weight:700}
 .evidence-link{color:#8fc5ff;text-decoration:underline;overflow-wrap:anywhere}
 .evidence-source-meta,.evidence-locator,.evidence-origin{grid-column:2;color:#9aadc1;font-size:.72rem;overflow-wrap:anywhere}
+
+.evidence-review{grid-column:2;color:#9de0bd;font-size:.68rem;font-weight:750;letter-spacing:.04em}
+.evidence-review-rationale,.evidence-reviewer,.evidence-review-date{grid-column:2;color:#aebfd1;font-size:.72rem;overflow-wrap:anywhere}
