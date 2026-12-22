@@ -126,6 +126,7 @@ const KNOWLEDGE_CLASSIFICATIONS = new Set([
   "anecdotal", "disputed", "fictional", "unknown"
 ]);
 const KNOWLEDGE_RELATIONSHIPS = new Set(["supports", "contradicts", "context"]);
+const KNOWLEDGE_SOURCE_ASSESSMENTS = new Set(["supports", "contradicts", "context", "insufficient"]);
 const MAX_KNOWLEDGE_BODY_BYTES = 64 * 1024;
 
 async function searchReviewedKnowledge(env: Env, query: string): Promise<Array<Record<string, unknown>>> {
@@ -372,7 +373,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
     const body = await bodyObject(request, MAX_KNOWLEDGE_BODY_BYTES);
     if (!body || typeof body.snapshot_id !== "string" ||
         !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.snapshot_id) ||
-        body.schema_version !== 1 ||
+        ![1, 2].includes(Number(body.schema_version)) ||
         typeof body.generated_at !== "string" ||
         !/^\d{4}-\d{2}-\d{2}T.*(?:Z|\+00:00)$/.test(body.generated_at) ||
         !Number.isFinite(Date.parse(body.generated_at)) ||
@@ -421,6 +422,20 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
             typeof source.locator !== "string" || source.locator.length > 1000) {
           return json({ error: "source record failed validation." }, 400);
         }
+        const assessment = source.reviewed_assessment;
+        const reviewRationale = source.review_rationale;
+        const sourceReviewedAt = source.source_reviewed_at;
+        const sourceReviewedBy = source.source_reviewed_by;
+        const hasSourceReview = assessment !== undefined && assessment !== null;
+        if ((body.schema_version === 2 && !hasSourceReview) ||
+            (hasSourceReview && (
+              typeof assessment !== "string" || !KNOWLEDGE_SOURCE_ASSESSMENTS.has(assessment) ||
+              typeof reviewRationale !== "string" || !reviewRationale.trim() || reviewRationale.length > 2000 ||
+              typeof sourceReviewedAt !== "string" || !Number.isFinite(Date.parse(sourceReviewedAt)) ||
+              typeof sourceReviewedBy !== "string" || !sourceReviewedBy.trim() || sourceReviewedBy.length > 200
+            ))) {
+          return json({ error: "source inspection record failed validation." }, 400);
+        }
         if (typeof urlValue === "string") {
           try {
             const parsed = new URL(urlValue);
@@ -434,7 +449,11 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
           accessed_at: source.accessed_at, access_notes: source.access_notes,
           provider: source.provider, external_id: source.external_id,
           origin_id: source.origin_id, relationship: source.relationship,
-          locator: source.locator
+          locator: source.locator,
+          reviewed_assessment: hasSourceReview ? assessment : null,
+          review_rationale: hasSourceReview ? reviewRationale : null,
+          source_reviewed_at: hasSourceReview ? sourceReviewedAt : null,
+          source_reviewed_by: hasSourceReview ? sourceReviewedBy : null
         });
       }
       const sourcesJson = JSON.stringify(sources);
