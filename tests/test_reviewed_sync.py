@@ -29,6 +29,7 @@ def test_sync_sends_complete_snapshot_with_server_token_only_in_header(tmp_path,
     source = Source(title="Source", url="https://example.org/source")
     store.add_source(source)
     store.link_source(claim.claim_id, source.source_id, "supports", "section 3")
+    store.review_source_link(claim.claim_id, source.source_id, "supports", "supports", "Inspected section directly supports the claim.", "reviewer")
     store.set_claim_review(claim.claim_id, "approved", "reviewer")
 
     captured = {}
