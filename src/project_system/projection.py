@@ -13,6 +13,7 @@ from uuid import uuid4
 from .store import KnowledgeStore
 
 PROJECTION_SCHEMA_VERSION = 1
+MAX_PROJECTION_ITEMS = 50
 
 
 def reviewed_projection(store: KnowledgeStore) -> dict[str, Any]:
@@ -21,6 +22,10 @@ def reviewed_projection(store: KnowledgeStore) -> dict[str, Any]:
         claim for claim in store.list_claims()
         if claim.get("review_status") == "approved"
     ]
+    if len(claims) > MAX_PROJECTION_ITEMS:
+        raise ValueError(
+            f"At most {MAX_PROJECTION_ITEMS} approved claims can be exported in one snapshot"
+        )
     items: list[dict[str, Any]] = []
     for claim in claims:
         sources = store.sources_for_claim(claim["claim_id"])
