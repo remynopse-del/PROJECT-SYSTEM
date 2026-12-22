@@ -31,7 +31,7 @@ The review status is separate from the evidence classification.
 - Origin IDs are retained to help identify reports that share an underlying evidence chain. A missing origin ID is not proof of independence.
 - A locator identifies where a source should be inspected; it is not itself proof that the source passage supports the claim.
 
-The export contains source metadata and provenance only. It does not copy article or book text. Old databases are migrated in place, and every pre-existing claim starts as `pending`.
+The export is limited to 50 approved claims per snapshot. The export contains source metadata and provenance only. It does not copy article or book text. Adding a new source relationship automatically returns an approved claim to `pending`, requiring a fresh human review. Old databases are migrated in place, and every pre-existing claim starts as `pending`.
 
 ## Current boundary
 
