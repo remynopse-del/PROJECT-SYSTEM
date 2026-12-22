@@ -53,6 +53,10 @@ def reviewed_projection(store: KnowledgeStore) -> dict[str, Any]:
                     "origin_id": source["origin_id"],
                     "relationship": source["relationship"],
                     "locator": source["locator"],
+                    "reviewed_assessment": source["reviewed_assessment"],
+                    "review_rationale": source["review_rationale"],
+                    "source_reviewed_at": source["source_reviewed_at"],
+                    "source_reviewed_by": source["source_reviewed_by"],
                 }
                 for source in sources
             ],
