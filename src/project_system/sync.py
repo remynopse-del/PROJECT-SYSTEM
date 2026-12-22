@@ -22,7 +22,7 @@ def sync_reviewed_knowledge(
 ) -> dict[str, Any]:
     """Send one complete reviewed snapshot; never expose the bearer token in payloads."""
     parsed = urlsplit(endpoint)
-    if parsed.scheme != "https" or not parsed.netloc or parsed.query or parsed.fragment:
+    if parsed.scheme != "https" or not parsed.netloc or parsed.path not in {"", "/"} or parsed.query or parsed.fragment:
         raise ValueError("Endpoint must be an HTTPS base URL without query or fragment")
     if not isinstance(token, str) or not token.strip():
         raise ValueError("A server-side API token is required")
@@ -48,7 +48,7 @@ def sync_reviewed_knowledge(
             result = json.loads(response.read().decode("utf-8"))
     except HTTPError as exc:
         raise RuntimeError(f"Knowledge sync failed with HTTP {exc.code}") from None
-    except URLError:
+    except (URLError, TimeoutError, OSError):
         raise RuntimeError("Knowledge sync could not reach the control plane") from None
     except (UnicodeDecodeError, json.JSONDecodeError):
         raise RuntimeError("Knowledge sync returned an invalid response") from None
