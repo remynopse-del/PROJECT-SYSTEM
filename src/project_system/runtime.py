@@ -61,11 +61,11 @@ class ScofoxRuntime:
     ):
         if not system_prompt.strip():
             raise ValueError("System prompt cannot be empty")
-        if isinstance(max_history, bool) or not 0 <= max_history <= 50:
+        if isinstance(max_history, bool) or not isinstance(max_history, int) or not 0 <= max_history <= 50:
             raise ValueError("max_history must be between 0 and 50")
-        if isinstance(max_memories, bool) or not 0 <= max_memories <= 20:
+        if isinstance(max_memories, bool) or not isinstance(max_memories, int) or not 0 <= max_memories <= 20:
             raise ValueError("max_memories must be between 0 and 20")
-        if isinstance(max_message_chars, bool) or max_message_chars < 1:
+        if isinstance(max_message_chars, bool) or not isinstance(max_message_chars, int) or max_message_chars < 1:
             raise ValueError("max_message_chars must be positive")
 
         self.database = str(database)
