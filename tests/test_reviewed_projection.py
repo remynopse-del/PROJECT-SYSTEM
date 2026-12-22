@@ -50,6 +50,9 @@ def test_projection_exports_only_human_approved_claims_with_all_relationships(tm
     store.link_source(approved.claim_id, support.source_id, "supports", "p. 4, section 2")
     store.link_source(approved.claim_id, contradiction.source_id, "contradicts", "table 1")
     store.link_source(approved.claim_id, context.source_id, "context", "introduction")
+    store.review_source_link(approved.claim_id, support.source_id, "supports", "supports", "The cited section directly states the scoped finding.", "human-reviewer")
+    store.review_source_link(approved.claim_id, contradiction.source_id, "contradicts", "contradicts", "The counter-report presents conflicting results.", "human-reviewer")
+    store.review_source_link(approved.claim_id, context.source_id, "context", "context", "The introduction supplies background only.", "human-reviewer")
     store.set_claim_review(approved.claim_id, "approved", "human-reviewer")
 
     payload = reviewed_projection(store)
@@ -102,6 +105,7 @@ def test_new_provenance_invalidates_previous_approval(tmp_path):
     store.add_source(first)
     store.add_source(second)
     store.link_source(claim.claim_id, first.source_id, "supports", "section 1")
+    store.review_source_link(claim.claim_id, first.source_id, "supports", "supports", "The inspected section supports the claim.", "reviewer")
     store.set_claim_review(claim.claim_id, "approved", "reviewer")
     assert reviewed_projection(store)["items"]
 
@@ -111,3 +115,34 @@ def test_new_provenance_invalidates_previous_approval(tmp_path):
     assert record["reviewed_at"] is None
     assert record["reviewed_by"] is None
     assert reviewed_projection(store)["items"] == []
+
+
+def test_claim_cannot_be_approved_until_every_source_link_is_inspected(tmp_path):
+    store = KnowledgeStore(tmp_path / "knowledge.db")
+    claim = Claim("A claim with two sources")
+    store.add_claim(claim)
+    support = Source(title="Supporting source", url="https://example.org/support")
+    context = Source(title="Context source", url="https://example.org/context")
+    store.add_source(support)
+    store.add_source(context)
+    store.link_source(claim.claim_id, support.source_id, "supports", "section 1")
+    store.link_source(claim.claim_id, context.source_id, "context", "introduction")
+    with pytest.raises(ValueError, match="Every linked source locator"):
+        store.set_claim_review(claim.claim_id, "approved", "reviewer")
+
+    store.review_source_link(claim.claim_id, support.source_id, "supports", "supports", "Direct support in inspected section.", "reviewer")
+    store.review_source_link(claim.claim_id, context.source_id, "context", "context", "Background only.", "reviewer")
+    store.set_claim_review(claim.claim_id, "approved", "reviewer")
+    assert reviewed_projection(store)["items"][0]["sources"][0]["reviewed_assessment"]
+
+
+def test_claim_cannot_be_approved_when_no_inspected_source_supports_it(tmp_path):
+    store = KnowledgeStore(tmp_path / "knowledge.db")
+    claim = Claim("A claim not supported by its linked sources")
+    store.add_claim(claim)
+    source = Source(title="Counter-source", url="https://example.org/counter")
+    store.add_source(source)
+    store.link_source(claim.claim_id, source.source_id, "contradicts", "section 9")
+    store.review_source_link(claim.claim_id, source.source_id, "contradicts", "contradicts", "The section states the opposite.", "reviewer")
+    with pytest.raises(ValueError, match="At least one inspected source must support"):
+        store.set_claim_review(claim.claim_id, "approved", "reviewer")
