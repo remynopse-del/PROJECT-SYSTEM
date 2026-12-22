@@ -79,3 +79,12 @@ Cloudflare Workers and D1 free-tier limits and GitHub Actions allowances can cha
 Offline means the owner does not need to keep ChatGPT open: a deployed schedule can collect, index and organize permitted public research while the owner is away. It does not mean internet-free operation, model retraining, independent consciousness or unlimited autonomous web browsing. Cloudflare is the scheduler/control plane; GitHub Actions is the bounded worker; D1 is persistent memory. A later synthesis model is a separate design and cost/privacy decision.
 
 See [CLOUD_RESEARCH_RUNTIME_PRIORITY_PLAN.md](CLOUD_RESEARCH_RUNTIME_PRIORITY_PLAN.md) for the staged roadmap and acceptance criteria.
+
+
+## Android chat (Access-protected)
+
+A private Scofox PWA is served at `/app/`. Its API routes are `/v1/mobile/me`, `/v1/mobile/sessions`, `/v1/mobile/sessions/:id`, and `/v1/mobile/chat`. They use Cloudflare Access identity via `ctx.access`, store owner-scoped sessions/messages in D1, enforce same-origin mutations, and apply a 30-request daily cap per identity. They do not accept the shared `SYSTEM_API_TOKEN` from a browser.
+
+Before enabling this feature, apply migration `0002_mobile_conversations.sql` to the existing D1 database and configure Access path applications for `/app*` and `/v1/mobile*`. Follow [the Android Access setup guide](../docs/SCOFOX_ANDROID_ACCESS_SETUP.md). The PWA caches only static shell assets; private chat API responses are never cached.
+
+The new chat route is a bounded Workers AI interface and is not yet wired to the Python research/evidence runtime. Do not claim research-memory integration until that is implemented and tested.
