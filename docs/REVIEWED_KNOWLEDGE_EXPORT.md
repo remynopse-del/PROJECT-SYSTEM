@@ -5,7 +5,11 @@ The local SQLite ledger remains the authoring and review source of truth. Mobile
 ## Review flow
 
 1. Register a source and create a claim using the existing CLI.
-2. Link the source to the claim with its relationship and a locator.
+2. Link the source to the claim with its relationship and a locator:
+
+   `project-system link-source --claim-id CLAIM_ID --source-id SOURCE_ID --relationship supports --locator "page 12"`
+
+   Use `contradicts` or `context` when those relationships are more accurate.
 3. Inspect the linked evidence:
 
    `project-system review-claim --claim-id CLAIM_ID`
