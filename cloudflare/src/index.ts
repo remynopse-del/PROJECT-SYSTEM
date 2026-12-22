@@ -116,6 +116,17 @@ async function accessUser(ctx: WorkerExecutionContext): Promise<{ id: string; em
   }
 }
 
+async function releaseMobileQuota(env: Env, userId: string, day: string): Promise<void> {
+  try {
+    await env.DB.prepare(
+      "UPDATE system_user_daily_usage SET chat_requests = CASE WHEN chat_requests > 0 THEN chat_requests - 1 ELSE 0 END " +
+      "WHERE user_id = ? AND usage_day = ?"
+    ).bind(userId, day).run();
+  } catch {
+    console.warn("Could not release the reserved mobile chat quota.");
+  }
+}
+
 function sameOriginMutation(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin || origin !== new URL(request.url).origin) return false;
@@ -128,6 +139,7 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
   const path = url.pathname;
 
   if (path === "/app" || path.startsWith("/app/")) {
+    if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method not allowed" }, 405);
     if (!await accessUser(ctx)) return json({ error: "Cloudflare Access sign-in is required." }, 401);
     const assetPath = path === "/app" || path === "/app/" ? "/index.html" : path.slice(4);
     const assetUrl = new URL(assetPath, request.url);
@@ -223,11 +235,13 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
       const result = await env.AI.run(model, { messages, max_tokens: 1024, temperature: 0.35 });
       const response = result && typeof result === "object"
         ? (result as Record<string, unknown>).response : null;
-      if (typeof response !== "string" || !response.trim()) {
+      if (typeof response !== "string" || !response.trim() || response.length > 12000) {
+        await releaseMobileQuota(env, user.id, day);
         return json({ error: "The model returned an unsupported response." }, 502);
       }
       answer = response.trim();
     } catch {
+      await releaseMobileQuota(env, user.id, day);
       return json({ error: "Scofox is temporarily unavailable. Your message was not saved; please retry." }, 503);
     }
 
