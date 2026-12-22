@@ -3,6 +3,7 @@ interface Env {
   SYSTEM_API_TOKEN: string;
   CHAT_MODEL?: string;
   AI: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
+  ASSETS: { fetch(request: Request): Promise<Response> };
 }
 
 interface D1Database {
@@ -88,7 +89,169 @@ async function safeRecordUsage(env: Env, field: "api_requests" | "jobs_claimed" 
   catch { console.warn("Usage counter could not be updated; primary operation continues."); }
 }
 
-async function handle(request: Request, env: Env): Promise<Response> {
+
+type AccessIdentity = { id?: string; email?: string };
+interface WorkerExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
+  access?: { getIdentity(): Promise<AccessIdentity | null> };
+}
+
+const MOBILE_SYSTEM_PROMPT =
+  "You are Scofox, the conversational interface for PROJECT-SYSTEM. " +
+  "Be thoughtful, curious, clear, and restrained. Distinguish evidence, " +
+  "documented reports, hypotheses, fiction, and uncertainty. Do not claim " +
+  "consciousness or actions you have not performed. Do not execute tools. " +
+  "Avoid unnecessary chatter and keep the player's agency central.";
+
+async function accessUser(ctx: WorkerExecutionContext): Promise<{ id: string; email: string } | null> {
+  try {
+    const identity = await ctx.access?.getIdentity();
+    if (!identity || typeof identity.email !== "string" || !identity.email.includes("@")) return null;
+    return {
+      id: typeof identity.id === "string" && identity.id ? identity.id : identity.email.trim().toLowerCase(),
+      email: identity.email.trim().toLowerCase()
+    };
+  } catch {
+    return null;
+  }
+}
+
+function sameOriginMutation(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  if (!origin || origin !== new URL(request.url).origin) return false;
+  const fetchSite = request.headers.get("sec-fetch-site");
+  return !fetchSite || fetchSite === "same-origin";
+}
+
+async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionContext): Promise<Response | null> {
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  if (path === "/app" || path.startsWith("/app/")) {
+    if (!await accessUser(ctx)) return json({ error: "Cloudflare Access sign-in is required." }, 401);
+    const assetPath = path === "/app" || path === "/app/" ? "/index.html" : path.slice(4);
+    const assetUrl = new URL(assetPath, request.url);
+    return env.ASSETS.fetch(new Request(assetUrl, request));
+  }
+
+  if (!path.startsWith("/v1/mobile/")) return null;
+  const user = await accessUser(ctx);
+  if (!user) return json({ error: "Cloudflare Access sign-in is required." }, 401);
+
+  if (request.method === "GET" && path === "/v1/mobile/me") {
+    return json({ authenticated: true, email: user.email });
+  }
+
+  if (request.method === "GET" && path === "/v1/mobile/sessions") {
+    const result = await env.DB.prepare(
+      "SELECT session_id, created_at, updated_at FROM system_conversation_sessions WHERE user_id = ? ORDER BY updated_at DESC LIMIT 30"
+    ).bind(user.id).all<{ session_id: string; created_at: string; updated_at: string }>();
+    return json({ sessions: result.results || [] });
+  }
+
+  const sessionMatch = path.match(/^\/v1\/mobile\/sessions\/([0-9a-f-]{36})$/i);
+  if (request.method === "GET" && sessionMatch) {
+    const sessionId = sessionMatch[1];
+    const owned = await env.DB.prepare(
+      "SELECT session_id FROM system_conversation_sessions WHERE session_id = ? AND user_id = ?"
+    ).bind(sessionId, user.id).first();
+    if (!owned) return json({ error: "Conversation not found." }, 404);
+    const result = await env.DB.prepare(
+      "SELECT role, content, created_at FROM system_conversation_messages WHERE session_id = ? ORDER BY rowid"
+    ).bind(sessionId).all<{ role: string; content: string; created_at: string }>();
+    return json({ session_id: sessionId, messages: result.results || [] });
+  }
+
+  if (request.method === "POST" && path === "/v1/mobile/chat") {
+    if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
+    const body = await bodyObject(request);
+    if (!body || typeof body.message !== "string" || !body.message.trim() || body.message.length > 4000) {
+      return json({ error: "message must contain 1..4000 characters." }, 400);
+    }
+    const suppliedSession = body.session_id;
+    if (suppliedSession !== undefined &&
+        (typeof suppliedSession !== "string" || !/^[0-9a-f-]{36}$/i.test(suppliedSession))) {
+      return json({ error: "session_id must be a valid UUID." }, 400);
+    }
+    const sessionId = typeof suppliedSession === "string" ? suppliedSession : crypto.randomUUID();
+    const isNew = suppliedSession === undefined;
+    if (!isNew) {
+      const owned = await env.DB.prepare(
+        "SELECT session_id FROM system_conversation_sessions WHERE session_id = ? AND user_id = ?"
+      ).bind(sessionId, user.id).first();
+      if (!owned) return json({ error: "Conversation not found." }, 404);
+    }
+
+    const now = new Date().toISOString();
+    const day = now.slice(0, 10);
+    const quota = await env.DB.prepare(
+      "INSERT INTO system_user_daily_usage (user_id, usage_day, chat_requests, updated_at) " +
+      "VALUES (?, ?, 1, ?) ON CONFLICT(user_id, usage_day) DO UPDATE SET " +
+      "chat_requests = chat_requests + 1, updated_at = excluded.updated_at " +
+      "WHERE chat_requests < 30 RETURNING chat_requests"
+    ).bind(user.id, day, now).first<{ chat_requests: number }>();
+    if (!quota) return json({ error: "Daily chat limit reached. Try again tomorrow." }, 429);
+
+    const prior = isNew ? { results: [] as Array<{ role: string; content: string }> } :
+      await env.DB.prepare(
+        "SELECT role, content FROM system_conversation_messages WHERE session_id = ? ORDER BY rowid DESC LIMIT 12"
+      ).bind(sessionId).all<{ role: string; content: string }>();
+    const history = (prior.results || []).reverse();
+    const messages: Array<{ role: string; content: string }> = [
+      { role: "system", content: MOBILE_SYSTEM_PROMPT }
+    ];
+    let budget = 8000;
+    for (const item of history) {
+      if (item.content.length <= budget) {
+        messages.push({ role: item.role, content: item.content });
+        budget -= item.content.length;
+      }
+    }
+    messages.push({ role: "user", content: body.message.trim() });
+
+    let answer: string;
+    try {
+      const model = env.CHAT_MODEL || "@cf/meta/llama-3.1-8b-instruct";
+      const result = await env.AI.run(model, { messages, max_tokens: 1024, temperature: 0.35 });
+      const response = result && typeof result === "object"
+        ? (result as Record<string, unknown>).response : null;
+      if (typeof response !== "string" || !response.trim()) {
+        return json({ error: "The model returned an unsupported response." }, 502);
+      }
+      answer = response.trim();
+    } catch {
+      return json({ error: "Scofox is temporarily unavailable. Your message was not saved; please retry." }, 503);
+    }
+
+    const statements: D1PreparedStatement[] = [];
+    if (isNew) {
+      statements.push(env.DB.prepare(
+        "INSERT INTO system_conversation_sessions (session_id, user_id, created_at, updated_at) VALUES (?, ?, ?, ?)"
+      ).bind(sessionId, user.id, now, now));
+    }
+    statements.push(env.DB.prepare(
+      "INSERT INTO system_conversation_messages (session_id, role, content, created_at) VALUES (?, 'user', ?, ?)"
+    ).bind(sessionId, body.message.trim(), now));
+    statements.push(env.DB.prepare(
+      "INSERT INTO system_conversation_messages (session_id, role, content, created_at) VALUES (?, 'assistant', ?, ?)"
+    ).bind(sessionId, answer, now));
+    statements.push(env.DB.prepare(
+      "UPDATE system_conversation_sessions SET updated_at = ? WHERE session_id = ? AND user_id = ?"
+    ).bind(now, sessionId, user.id));
+    try {
+      await env.DB.batch(statements);
+    } catch {
+      return json({ error: "The reply was generated but could not be saved. Please retry." }, 503);
+    }
+    return json({ session_id: sessionId, answer, remaining_today: Math.max(0, 30 - quota.chat_requests) });
+  }
+
+  return json({ error: "not found" }, 404);
+}
+
+async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): Promise<Response> {
+  const mobileResponse = await handleMobile(request, env, ctx);
+  if (mobileResponse) return mobileResponse;
   const url = new URL(request.url);
   if (request.method === "GET" && url.pathname === "/health") {
     try {
@@ -328,8 +491,8 @@ async function enqueueResearch(env: Env, controller: ScheduledController): Promi
 }
 
 export default {
-  fetch(request: Request, env: Env): Promise<Response> {
-    return handle(request, env);
+  fetch(request: Request, env: Env, ctx: WorkerExecutionContext): Promise<Response> {
+    return handle(request, env, ctx);
   },
   scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): void {
     ctx.waitUntil(enqueueResearch(env, controller));
