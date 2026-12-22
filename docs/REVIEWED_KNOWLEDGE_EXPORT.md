@@ -20,6 +20,12 @@ The local SQLite ledger remains the authoring and review source of truth. Mobile
 
    `project-system export-reviewed > reviewed-knowledge.json`
 
+6. To sync directly from a trusted machine, set `SCOFOX_CONTROL_URL` and `SCOFOX_API_TOKEN` as environment variables, then run:
+
+   `project-system sync-reviewed`
+
+   Alternatively, pass `--endpoint https://your-control-plane-host`. The token is read only from the environment; it is never accepted as a command-line argument or included in the JSON payload. The endpoint must use HTTPS.
+
 ## Meaning of approval
 
 The review status is separate from the evidence classification.
@@ -31,7 +37,7 @@ The review status is separate from the evidence classification.
 - Origin IDs are retained to help identify reports that share an underlying evidence chain. A missing origin ID is not proof of independence.
 - A locator identifies where a source should be inspected; it is not itself proof that the source passage supports the claim.
 
-The export is limited to 50 approved claims per snapshot. The export contains source metadata and provenance only. It does not copy article or book text. Adding a new source relationship automatically returns an approved claim to `pending`, requiring a fresh human review. Old databases are migrated in place, and every pre-existing claim starts as `pending`.
+The export and sync are limited to 50 approved claims per snapshot. The export contains source metadata and provenance only. It does not copy article or book text. Adding a new source relationship automatically returns an approved claim to `pending`, requiring a fresh human review. Old databases are migrated in place, and every pre-existing claim starts as `pending`.
 
 ## Current boundary
 
