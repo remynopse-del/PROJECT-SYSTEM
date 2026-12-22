@@ -54,6 +54,19 @@ class KnowledgeStore:
             relationship_columns = {row["name"] for row in db.execute("PRAGMA table_info(claim_sources)")}
             if "locator" not in relationship_columns:
                 db.execute("ALTER TABLE claim_sources ADD COLUMN locator TEXT NOT NULL DEFAULT ''")
+            db.execute("""CREATE TABLE IF NOT EXISTS claim_source_reviews (
+                claim_id TEXT NOT NULL,
+                source_id TEXT NOT NULL,
+                relationship TEXT NOT NULL,
+                assessment TEXT NOT NULL CHECK (
+                    assessment IN ('supports', 'contradicts', 'context', 'insufficient')),
+                rationale TEXT NOT NULL,
+                reviewed_at TEXT NOT NULL,
+                reviewed_by TEXT NOT NULL,
+                PRIMARY KEY (claim_id, source_id, relationship),
+                FOREIGN KEY (claim_id, source_id, relationship)
+                    REFERENCES claim_sources(claim_id, source_id, relationship)
+                    ON DELETE CASCADE)""")
             db.execute("""CREATE VIRTUAL TABLE IF NOT EXISTS claims_fts
                 USING fts5(claim_id UNINDEXED, text, classification)""")
             db.execute("""CREATE TRIGGER IF NOT EXISTS claims_ai AFTER INSERT ON claims BEGIN
@@ -119,22 +132,66 @@ class KnowledgeStore:
                 (claim_id, source_id, relationship, locator.strip()),
             )
             if cursor.rowcount == 1:
-                # A changed provenance set invalidates the previous human review.
                 db.execute(
                     "UPDATE claims SET review_status = 'pending', reviewed_at = NULL, reviewed_by = NULL "
                     "WHERE claim_id = ?",
                     (claim_id,),
                 )
 
+    def review_source_link(
+        self, claim_id: str, source_id: str, relationship: str,
+        assessment: str, rationale: str, reviewer: str,
+    ) -> None:
+        """Record a human inspection of one linked source locator; this is not automated verification."""
+        if relationship not in {"supports", "contradicts", "context"}:
+            raise ValueError("Relationship must be supports, contradicts, or context")
+        if assessment not in {"supports", "contradicts", "context", "insufficient"}:
+            raise ValueError("Assessment must be supports, contradicts, context, or insufficient")
+        if not isinstance(rationale, str) or not rationale.strip() or len(rationale.strip()) > 2000:
+            raise ValueError("Review rationale must be non-empty and at most 2000 characters")
+        if not isinstance(reviewer, str) or not reviewer.strip() or len(reviewer.strip()) > 200:
+            raise ValueError("Reviewer must be non-empty and at most 200 characters")
+        with self._connect() as db:
+            linked = db.execute(
+                """SELECT 1 FROM claim_sources
+                   WHERE claim_id = ? AND source_id = ? AND relationship = ?""",
+                (claim_id, source_id, relationship),
+            ).fetchone()
+            if linked is None:
+                raise ValueError("The specified source relationship is not linked to this claim")
+            db.execute(
+                """INSERT INTO claim_source_reviews
+                   (claim_id, source_id, relationship, assessment, rationale, reviewed_at, reviewed_by)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(claim_id, source_id, relationship) DO UPDATE SET
+                     assessment = excluded.assessment, rationale = excluded.rationale,
+                     reviewed_at = excluded.reviewed_at, reviewed_by = excluded.reviewed_by""",
+                (claim_id, source_id, relationship, assessment, rationale.strip(),
+                 datetime.now(timezone.utc).isoformat(), reviewer.strip()),
+            )
+            db.execute(
+                "UPDATE claims SET review_status = 'pending', reviewed_at = NULL, reviewed_by = NULL "
+                "WHERE claim_id = ?",
+                (claim_id,),
+            )
+
     def sources_for_claim(self, claim_id: str) -> list[dict]:
         with self._connect() as db:
-            rows = db.execute("""SELECT s.*, cs.relationship, cs.locator FROM sources s
+            rows = db.execute("""SELECT s.*, cs.relationship, cs.locator,
+                    csr.assessment AS reviewed_assessment,
+                    csr.rationale AS review_rationale,
+                    csr.reviewed_at AS source_reviewed_at,
+                    csr.reviewed_by AS source_reviewed_by
+                FROM sources s
                 JOIN claim_sources cs ON cs.source_id = s.source_id
+                LEFT JOIN claim_source_reviews csr
+                  ON csr.claim_id = cs.claim_id AND csr.source_id = cs.source_id
+                 AND csr.relationship = cs.relationship
                 WHERE cs.claim_id = ? ORDER BY s.title""", (claim_id,)).fetchall()
         return [dict(row) for row in rows]
 
     def set_claim_review(self, claim_id: str, status: str, reviewer: str) -> None:
-        """Record a human's retrieval-eligibility decision, not a truth certification."""
+        """Record retrieval eligibility only after every linked source locator was inspected."""
         if status not in {"pending", "approved", "rejected"}:
             raise ValueError("Review status must be pending, approved, or rejected")
         if not isinstance(reviewer, str) or not reviewer.strip() or len(reviewer.strip()) > 200:
@@ -144,11 +201,19 @@ class KnowledgeStore:
             if exists is None:
                 raise ValueError(f"Unknown claim ID: {claim_id}")
             if status == "approved":
-                linked = db.execute(
-                    "SELECT 1 FROM claim_sources WHERE claim_id = ? LIMIT 1", (claim_id,)
-                ).fetchone()
-                if linked is None:
+                links = db.execute(
+                    """SELECT cs.relationship, csr.assessment FROM claim_sources cs
+                       LEFT JOIN claim_source_reviews csr
+                         ON csr.claim_id = cs.claim_id AND csr.source_id = cs.source_id
+                        AND csr.relationship = cs.relationship
+                       WHERE cs.claim_id = ?""", (claim_id,)
+                ).fetchall()
+                if not links:
                     raise ValueError("A claim needs at least one linked source before approval")
+                if any(link["assessment"] is None for link in links):
+                    raise ValueError("Every linked source locator must be reviewed before approval")
+                if not any(link["assessment"] == "supports" for link in links):
+                    raise ValueError("At least one inspected source must support the claim")
             reviewed_at = datetime.now(timezone.utc).isoformat()
             db.execute("""UPDATE claims SET review_status = ?, reviewed_at = ?, reviewed_by = ?
                 WHERE claim_id = ?""", (status, reviewed_at, reviewer.strip(), claim_id))
@@ -157,8 +222,13 @@ class KnowledgeStore:
         sources = self.sources_for_claim(claim_id)
         supporting = [s for s in sources if s["relationship"] == "supports"]
         contradicting = [s for s in sources if s["relationship"] == "contradicts"]
-        # Reposts or articles from one origin chain count as one independent source.
         independent_origins = {s.get("origin_id") or s["source_id"] for s in supporting}
-        return {"sources": sources, "supporting_source_count": len(supporting),
-                "independent_support_count": len(independent_origins),
-                "contradicting_source_count": len(contradicting)}
+        reviewed = [s for s in sources if s.get("reviewed_assessment")]
+        return {
+            "sources": sources,
+            "supporting_source_count": len(supporting),
+            "independent_support_count": len(independent_origins),
+            "contradicting_source_count": len(contradicting),
+            "reviewed_link_count": len(reviewed),
+            "unreviewed_link_count": len(sources) - len(reviewed),
+        }
