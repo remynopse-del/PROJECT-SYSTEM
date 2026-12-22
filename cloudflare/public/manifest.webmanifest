@@ -1,0 +1,10 @@
+{
+  "name": "Scofox — PROJECT-SYSTEM",
+  "short_name": "Scofox",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#101827",
+  "description": "Private PROJECT-SYSTEM conversation interface."
+}
