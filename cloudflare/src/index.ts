@@ -143,17 +143,27 @@ async function searchReviewedKnowledge(env: Env, query: string): Promise<Array<R
     rationale: string; created_at: string; reviewed_at: string; reviewed_by: string;
     sources_json: string;
   }>();
-  return (result.results || []).map(row => ({
-    claim_id: row.claim_id,
-    text: row.text,
-    classification: row.classification,
-    confidence: row.confidence,
-    rationale: row.rationale,
-    created_at: row.created_at,
-    reviewed_at: row.reviewed_at,
-    reviewed_by: row.reviewed_by,
-    sources: JSON.parse(row.sources_json)
-  }));
+  const evidence: Array<Record<string, unknown>> = [];
+  let budget = 6500;
+  for (const row of result.results || []) {
+    const record: Record<string, unknown> = {
+      claim_id: row.claim_id,
+      text: row.text,
+      classification: row.classification,
+      confidence: row.confidence,
+      rationale: row.rationale,
+      created_at: row.created_at,
+      reviewed_at: row.reviewed_at,
+      reviewed_by: row.reviewed_by,
+      sources: JSON.parse(row.sources_json)
+    };
+    const size = JSON.stringify(record).length;
+    if (size <= budget) {
+      evidence.push(record);
+      budget -= size;
+    }
+  }
+  return evidence;
 }
 
 async function releaseMobileQuota(env: Env, userId: string, day: string): Promise<void> {
