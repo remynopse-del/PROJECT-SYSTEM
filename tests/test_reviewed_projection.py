@@ -91,3 +91,23 @@ def test_review_status_migration_preserves_existing_claims(tmp_path):
     assert record["review_status"] == "pending"
     assert record["reviewed_at"] is None
     assert record["reviewed_by"] is None
+
+
+def test_new_provenance_invalidates_previous_approval(tmp_path):
+    store = KnowledgeStore(tmp_path / "knowledge.db")
+    claim = Claim("A claim whose evidence can change")
+    store.add_claim(claim)
+    first = Source(title="First source", url="https://example.org/first")
+    second = Source(title="Second source", url="https://example.net/second")
+    store.add_source(first)
+    store.add_source(second)
+    store.link_source(claim.claim_id, first.source_id, "supports", "section 1")
+    store.set_claim_review(claim.claim_id, "approved", "reviewer")
+    assert reviewed_projection(store)["items"]
+
+    store.link_source(claim.claim_id, second.source_id, "contradicts", "section 8")
+    record = next(item for item in store.list_claims() if item["claim_id"] == claim.claim_id)
+    assert record["review_status"] == "pending"
+    assert record["reviewed_at"] is None
+    assert record["reviewed_by"] is None
+    assert reviewed_projection(store)["items"] == []
