@@ -15,7 +15,7 @@ PROJECTION_SCHEMA_VERSION = 1
 
 
 def reviewed_projection(store: KnowledgeStore) -> dict[str, Any]:
-    """Build a deterministic, JSON-safe snapshot containing approved claims only."""
+    """Build a consistently ordered, JSON-safe snapshot containing approved claims only."""
     claims = [
         claim for claim in store.list_claims()
         if claim.get("review_status") == "approved"
