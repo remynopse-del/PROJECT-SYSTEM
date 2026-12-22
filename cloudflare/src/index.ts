@@ -374,7 +374,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
         !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.snapshot_id) ||
         body.schema_version !== 1 ||
         typeof body.generated_at !== "string" ||
-        !/^\\d{4}-\\d{2}-\\d{2}T.*(?:Z|\\+00:00)$/.test(body.generated_at) ||
+        !/^\d{4}-\d{2}-\d{2}T.*(?:Z|\+00:00)$/.test(body.generated_at) ||
         !Number.isFinite(Date.parse(body.generated_at)) ||
         !Array.isArray(body.items) || body.items.length > 50) {
       return json({ error: "snapshot_id, valid generated_at, and an items array of at most 50 claims are required." }, 400);
