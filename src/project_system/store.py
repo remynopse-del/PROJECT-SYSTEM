@@ -1,5 +1,6 @@
 """SQLite persistence for claims, searchable text, sources, and provenance."""
 import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 from .models import Claim
 from .sources import Source
@@ -139,9 +140,7 @@ class KnowledgeStore:
                 ).fetchone()
                 if linked is None:
                     raise ValueError("A claim needs at least one linked source before approval")
-            reviewed_at = __import__("datetime").datetime.now(
-                __import__("datetime").timezone.utc
-            ).isoformat()
+            reviewed_at = datetime.now(timezone.utc).isoformat()
             db.execute("""UPDATE claims SET review_status = ?, reviewed_at = ?, reviewed_by = ?
                 WHERE claim_id = ?""", (status, reviewed_at, reviewer.strip(), claim_id))
 
