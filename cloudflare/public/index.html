@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Your private Scofox conversation space.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Scofox — PROJECT-SYSTEM</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="orb" aria-hidden="true"></span><div><p class="eyebrow">PROJECT-SYSTEM</p><h1>Scofox</h1></div></div>
+    <div class="account"><span id="identity">Checking sign-in…</span><span id="status" role="status">Connecting</span></div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <button id="new-chat" class="new-chat" type="button">＋ New conversation</button>
+      <h2>Recent conversations</h2>
+      <nav id="sessions" aria-label="Recent conversations"><p class="muted">Loading…</p></nav>
+      <p class="privacy">Private to your signed-in account. Conversations are stored in the PROJECT-SYSTEM cloud database.</p>
+    </aside>
+    <section class="chat-panel" aria-label="Scofox conversation">
+      <div id="welcome" class="welcome">
+        <p class="eyebrow">SYSTEM INTERFACE ONLINE</p>
+        <h2>What shall we explore?</h2>
+        <p>Scofox can help with your research and PROJECT-SYSTEM. It will distinguish evidence from speculation and tell you when it is uncertain.</p>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="message">Message Scofox</label>
+        <textarea id="message" rows="2" maxlength="4000" placeholder="Message Scofox…" required></textarea>
+        <div class="composer-footer"><span id="quota">30 messages per day</span><button id="send" type="submit">Send</button></div>
+      </form>
+      <p class="disclaimer">AI can make mistakes. Check important claims against their sources.</p>
+    </section>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
