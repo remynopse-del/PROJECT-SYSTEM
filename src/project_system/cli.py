@@ -43,6 +43,13 @@ def main() -> None:
     link.add_argument("--locator", default="")
     review = commands.add_parser("review-claim", help="Review linked evidence for a claim")
     review.add_argument("--claim-id", required=True)
+    source_review = commands.add_parser("review-source-link", help="Record a human inspection of one linked source locator")
+    source_review.add_argument("--claim-id", required=True)
+    source_review.add_argument("--source-id", required=True)
+    source_review.add_argument("--relationship", choices=["supports", "contradicts", "context"], required=True)
+    source_review.add_argument("--assessment", choices=["supports", "contradicts", "context", "insufficient"], required=True)
+    source_review.add_argument("--rationale", required=True)
+    source_review.add_argument("--reviewer", required=True)
     set_review = commands.add_parser("set-claim-review", help="Record human approval status for mobile retrieval")
     set_review.add_argument("--claim-id", required=True)
     set_review.add_argument("--status", choices=["pending", "approved", "rejected"], required=True)
@@ -109,6 +116,15 @@ def main() -> None:
         except ValueError as exc:
             parser.error(str(exc))
         print(f"Linked {args.source_id} to {args.claim_id} as {args.relationship}")
+    elif args.command == "review-source-link":
+        try:
+            store.review_source_link(
+                args.claim_id, args.source_id, args.relationship,
+                args.assessment, args.rationale, args.reviewer,
+            )
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"Recorded {args.assessment} inspection for {args.source_id}")
     elif args.command == "set-claim-review":
         try:
             store.set_claim_review(args.claim_id, args.status, args.reviewer)
