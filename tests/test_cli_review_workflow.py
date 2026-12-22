@@ -30,6 +30,15 @@ def test_cli_can_link_review_and_export_a_claim(tmp_path, monkeypatch, capsys):
     assert "as supports" in capsys.readouterr().out
 
     _run_cli(
+        monkeypatch, database, "review-source-link",
+        "--claim-id", claim_id, "--source-id", source_id,
+        "--relationship", "supports", "--assessment", "supports",
+        "--rationale", "Inspected source passage directly supports the claim.",
+        "--reviewer", "human",
+    )
+    assert "inspection" in capsys.readouterr().out
+
+    _run_cli(
         monkeypatch, database, "set-claim-review",
         "--claim-id", claim_id, "--status", "approved", "--reviewer", "human",
     )
