@@ -114,8 +114,17 @@ class KnowledgeStore:
         if not isinstance(locator, str):
             raise ValueError("Source locator must be a string")
         with self._connect() as db:
-            db.execute("INSERT INTO claim_sources (claim_id, source_id, relationship, locator) VALUES (?, ?, ?, ?)",
-                       (claim_id, source_id, relationship, locator.strip()))
+            cursor = db.execute(
+                "INSERT INTO claim_sources (claim_id, source_id, relationship, locator) VALUES (?, ?, ?, ?)",
+                (claim_id, source_id, relationship, locator.strip()),
+            )
+            if cursor.rowcount == 1:
+                # A changed provenance set invalidates the previous human review.
+                db.execute(
+                    "UPDATE claims SET review_status = 'pending', reviewed_at = NULL, reviewed_by = NULL "
+                    "WHERE claim_id = ?",
+                    (claim_id,),
+                )
 
     def sources_for_claim(self, claim_id: str) -> list[dict]:
         with self._connect() as db:
