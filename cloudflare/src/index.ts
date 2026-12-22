@@ -131,7 +131,14 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     if (!await accessUser(ctx)) return json({ error: "Cloudflare Access sign-in is required." }, 401);
     const assetPath = path === "/app" || path === "/app/" ? "/index.html" : path.slice(4);
     const assetUrl = new URL(assetPath, request.url);
-    return env.ASSETS.fetch(new Request(assetUrl, request));
+    const assetResponse = await env.ASSETS.fetch(new Request(assetUrl, request));
+    const headers = new Headers(assetResponse.headers);
+    headers.set("content-security-policy", "default-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+    headers.set("x-frame-options", "DENY");
+    headers.set("referrer-policy", "strict-origin-when-cross-origin");
+    headers.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
+    headers.set("cache-control", "no-store");
+    return new Response(assetResponse.body, { status: assetResponse.status, statusText: assetResponse.statusText, headers });
   }
 
   if (!path.startsWith("/v1/mobile/")) return null;
