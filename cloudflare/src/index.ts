@@ -129,14 +129,22 @@ const KNOWLEDGE_RELATIONSHIPS = new Set(["supports", "contradicts", "context"]);
 const MAX_KNOWLEDGE_BODY_BYTES = 64 * 1024;
 
 async function searchReviewedKnowledge(env: Env, query: string): Promise<Array<Record<string, unknown>>> {
-  const terms = [...new Set(query.toLowerCase().match(/[a-z0-9]{3,}/g) || [])].slice(0, 6);
+  const stopWords = new Set([
+    "the", "and", "for", "with", "what", "how", "does", "are", "was", "were",
+    "can", "you", "your", "about", "from", "that", "this", "have", "has",
+    "into", "why", "when", "where", "who", "which", "tell", "explain", "please"
+  ]);
+  const terms = [...new Set(query.toLowerCase().match(/[a-z0-9]{3,}/g) || [])]
+    .filter(term => !stopWords.has(term)).slice(0, 6);
   if (!terms.length) return [];
   const predicates = terms.map(() => "(lower(text) LIKE ? OR lower(rationale) LIKE ?)").join(" OR ");
+  const score = terms.map(() => "(CASE WHEN lower(text) LIKE ? OR lower(rationale) LIKE ? THEN 1 ELSE 0 END)").join(" + ");
   const statement = "SELECT claim_id, text, classification, confidence, rationale, created_at, " +
     "reviewed_at, reviewed_by, sources_json FROM system_knowledge_claims " +
     "WHERE snapshot_id = (SELECT active_snapshot_id FROM system_knowledge_control WHERE singleton_id = 1) " +
-    "AND (" + predicates + ") ORDER BY created_at DESC LIMIT 5";
+    "AND (" + predicates + ") ORDER BY (" + score + ") DESC, created_at DESC LIMIT 10";
   const values: string[] = [];
+  for (const term of terms) values.push("%" + term + "%", "%" + term + "%");
   for (const term of terms) values.push("%" + term + "%", "%" + term + "%");
   const result = await env.DB.prepare(statement).bind(...values).all<{
     claim_id: string; text: string; classification: string; confidence: number | null;
