@@ -7,6 +7,7 @@ from .sources import Source
 from .store import KnowledgeStore
 from .providers import PROVIDERS
 from .review import inspect_claim
+from .projection import reviewed_projection
 from .simulation import WorldSimulation, SimulationError
 
 DEFAULT_DB = Path(".project-system/knowledge.db")
@@ -35,6 +36,11 @@ def main() -> None:
     commands.add_parser("list-sources", help="List registered sources")
     review = commands.add_parser("review-claim", help="Review linked evidence for a claim")
     review.add_argument("--claim-id", required=True)
+    set_review = commands.add_parser("set-claim-review", help="Record human approval status for mobile retrieval")
+    set_review.add_argument("--claim-id", required=True)
+    set_review.add_argument("--status", choices=["pending", "approved", "rejected"], required=True)
+    set_review.add_argument("--reviewer", required=True)
+    commands.add_parser("export-reviewed", help="Export approved claim metadata and source provenance as JSON")
     catalog = commands.add_parser("search-catalog", help="Search permitted scholarly metadata APIs")
     catalog.add_argument("--provider", choices=sorted(PROVIDERS), required=True)
     catalog.add_argument("--query", required=True)
@@ -88,6 +94,14 @@ def main() -> None:
         print("Registered" if store.add_source(item) else "Already registered", item.source_id)
     elif args.command == "list-sources":
         print(json.dumps(store.list_sources(), indent=2))
+    elif args.command == "set-claim-review":
+        try:
+            store.set_claim_review(args.claim_id, args.status, args.reviewer)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"Set {args.claim_id} review status to {args.status}")
+    elif args.command == "export-reviewed":
+        print(json.dumps(reviewed_projection(store), indent=2, ensure_ascii=False))
     elif args.command == "review-claim":
         claim = next((c for c in store.list_claims() if c["claim_id"] == args.claim_id), None)
         if claim is None:
