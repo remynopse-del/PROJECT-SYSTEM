@@ -56,7 +56,7 @@ def test_projection_exports_only_human_approved_claims_with_all_relationships(tm
     store.set_claim_review(approved.claim_id, "approved", "human-reviewer")
 
     payload = reviewed_projection(store)
-    assert payload["schema_version"] == 1
+    assert payload["schema_version"] == 2
     assert [item["claim_id"] for item in payload["items"]] == [approved.claim_id]
     exported = payload["items"][0]
     assert exported["classification"] == "disputed"
