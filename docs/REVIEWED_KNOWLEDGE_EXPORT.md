@@ -1,0 +1,38 @@
+# Human-reviewed knowledge export
+
+The local SQLite ledger remains the authoring and review source of truth. Mobile retrieval must consume only the explicit export produced by this command; it must not read the local database directly.
+
+## Review flow
+
+1. Register a source and create a claim using the existing CLI.
+2. Link the source to the claim with its relationship and a locator.
+3. Inspect the linked evidence:
+
+   `project-system review-claim --claim-id CLAIM_ID`
+
+4. After a human has examined the record and its provenance, mark it eligible for mobile retrieval:
+
+   `project-system set-claim-review --claim-id CLAIM_ID --status approved --reviewer "reviewer-id"`
+
+   Use `rejected` to exclude a record or `pending` to return it to the review queue.
+
+5. Export the approved records:
+
+   `project-system export-reviewed > reviewed-knowledge.json`
+
+## Meaning of approval
+
+The review status is separate from the evidence classification.
+
+- `approved` means a human has checked the record for retrieval eligibility.
+- It does not mean `verified`, scientifically true, independently corroborated, or proven by the linked source.
+- `classification` remains one of the existing evidence classes, including `unknown`, `hypothesis`, `documented`, `disputed`, and `fictional`.
+- The export preserves all `supports`, `contradicts`, and `context` relationships. It does not collapse disagreement into a single score.
+- Origin IDs are retained to help identify reports that share an underlying evidence chain. A missing origin ID is not proof of independence.
+- A locator identifies where a source should be inspected; it is not itself proof that the source passage supports the claim.
+
+The export contains source metadata and provenance only. It does not copy article or book text. Old databases are migrated in place, and every pre-existing claim starts as `pending`.
+
+## Current boundary
+
+This export is a local Python artifact. It is not yet synchronized to Cloudflare D1 and does not change the Android chat. The future server-to-server sync must authenticate on the server, validate the complete batch, be idempotent, and reject unreviewed records. Never place the shared API token in the exported file or the Android app.
