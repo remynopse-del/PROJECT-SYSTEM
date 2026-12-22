@@ -140,3 +140,10 @@ Do not rotate identities, create accounts, or evade quotas to obtain more free c
 - When all providers are unavailable, the user sees a recoverable error and no work is lost.
 - Research source IDs and citations continue to be validated against the canonical store.
 - A clean GitHub Actions run passes on the latest commit.
+
+
+## New secure Scofox chat interface
+
+The Worker now has a proposed Access-protected PWA under `/app/`, separate from the existing local read-only PWA. It uses Cloudflare Access identity and D1-backed private conversations. See [Secure Android chat setup](SCOFOX_ANDROID_ACCESS_SETUP.md) for the two path-scoped Access applications, migration, and Android installation steps.
+
+This feature is in a draft pull request only. It is not live until the D1 migration and Access policies are configured and the Worker is deliberately deployed. The existing Python `ScofoxRuntime` is also still a separate component; the Worker chat does not yet retrieve the Python evidence store.
