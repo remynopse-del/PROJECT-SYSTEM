@@ -4,6 +4,7 @@ from pathlib import Path
 from .models import Claim
 from .sources import Source
 
+
 class KnowledgeStore:
     def __init__(self, database: str | Path):
         self.database = str(database)
@@ -21,7 +22,18 @@ class KnowledgeStore:
             db.execute("""CREATE TABLE IF NOT EXISTS claims (
                 claim_id TEXT PRIMARY KEY, text TEXT NOT NULL,
                 classification TEXT NOT NULL, confidence REAL,
-                rationale TEXT NOT NULL, created_at TEXT NOT NULL)""")
+                rationale TEXT NOT NULL, created_at TEXT NOT NULL,
+                review_status TEXT NOT NULL DEFAULT 'pending'
+                    CHECK (review_status IN ('pending', 'approved', 'rejected')),
+                reviewed_at TEXT, reviewed_by TEXT)""")
+            claim_columns = {row["name"] for row in db.execute("PRAGMA table_info(claims)")}
+            for name, definition in (
+                ("review_status", "TEXT NOT NULL DEFAULT 'pending'"),
+                ("reviewed_at", "TEXT"),
+                ("reviewed_by", "TEXT"),
+            ):
+                if name not in claim_columns:
+                    db.execute(f"ALTER TABLE claims ADD COLUMN {name} {definition}")
             db.execute("""CREATE TABLE IF NOT EXISTS sources (
                 source_id TEXT PRIMARY KEY, title TEXT NOT NULL, url TEXT,
                 publisher TEXT, published_at TEXT, accessed_at TEXT NOT NULL,
@@ -110,6 +122,28 @@ class KnowledgeStore:
                 JOIN claim_sources cs ON cs.source_id = s.source_id
                 WHERE cs.claim_id = ? ORDER BY s.title""", (claim_id,)).fetchall()
         return [dict(row) for row in rows]
+
+    def set_claim_review(self, claim_id: str, status: str, reviewer: str) -> None:
+        """Record a human's retrieval-eligibility decision, not a truth certification."""
+        if status not in {"pending", "approved", "rejected"}:
+            raise ValueError("Review status must be pending, approved, or rejected")
+        if not isinstance(reviewer, str) or not reviewer.strip() or len(reviewer.strip()) > 200:
+            raise ValueError("Reviewer must be a non-empty name or identifier up to 200 characters")
+        with self._connect() as db:
+            exists = db.execute("SELECT 1 FROM claims WHERE claim_id = ?", (claim_id,)).fetchone()
+            if exists is None:
+                raise ValueError(f"Unknown claim ID: {claim_id}")
+            if status == "approved":
+                linked = db.execute(
+                    "SELECT 1 FROM claim_sources WHERE claim_id = ? LIMIT 1", (claim_id,)
+                ).fetchone()
+                if linked is None:
+                    raise ValueError("A claim needs at least one linked source before approval")
+            reviewed_at = __import__("datetime").datetime.now(
+                __import__("datetime").timezone.utc
+            ).isoformat()
+            db.execute("""UPDATE claims SET review_status = ?, reviewed_at = ?, reviewed_by = ?
+                WHERE claim_id = ?""", (status, reviewed_at, reviewer.strip(), claim_id))
 
     def evidence_summary_for_claim(self, claim_id: str) -> dict:
         sources = self.sources_for_claim(claim_id)
