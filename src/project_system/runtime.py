@@ -137,7 +137,7 @@ class ScofoxRuntime:
             rows = db.execute(
                 """SELECT role, content, created_at FROM conversation_messages
                    WHERE session_id = ?
-                   ORDER BY created_at, message_id""",
+                   ORDER BY rowid""",
                 (session_id,),
             ).fetchall()
         return [ConversationMessage(row["role"], row["content"], row["created_at"])
