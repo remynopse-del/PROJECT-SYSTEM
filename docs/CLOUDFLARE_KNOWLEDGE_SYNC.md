@@ -8,7 +8,7 @@ The Python CLI emits one complete snapshot:
 
 `project-system export-reviewed > reviewed-knowledge.json`
 
-The JSON includes `snapshot_id`, `generated_at`, `schema_version`, and an `items` array. A snapshot contains only claims with review status `approved`. Empty snapshots are valid and clear the mobile projection when no claims remain approved.
+The JSON includes `snapshot_id`, `generated_at`, `schema_version`, and an `items` array. Schema version 2 additionally carries a human inspection assessment, rationale, reviewer and timestamp for every source relationship. The endpoint continues to accept version 1 for compatibility; version 2 requires the inspection metadata. A snapshot contains only claims with review status `approved`. Empty snapshots are valid and clear the mobile projection when no claims remain approved.
 
 A trusted server-side sync job sends the file to:
 
@@ -36,6 +36,7 @@ Each card preserves:
 - Source title and URL (HTTP/S only), publisher and dates.
 - Relationship to the claim.
 - Source locator and origin-chain identifier.
+- Source inspection assessment, rationale, reviewer and timestamp (schema version 2).
 
 The conversation stores the evidence cards alongside the assistant message so reopening an old conversation shows the evidence used at that time, rather than silently substituting a newer snapshot.
 
