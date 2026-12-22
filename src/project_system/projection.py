@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any
+from uuid import uuid4
 
 from .store import KnowledgeStore
 
@@ -53,6 +54,7 @@ def reviewed_projection(store: KnowledgeStore) -> dict[str, Any]:
         })
     return {
         "schema_version": PROJECTION_SCHEMA_VERSION,
+        "snapshot_id": str(uuid4()),
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "items": items,
     }
