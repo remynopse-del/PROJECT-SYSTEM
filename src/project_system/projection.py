@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from .store import KnowledgeStore
 
-PROJECTION_SCHEMA_VERSION = 1
+PROJECTION_SCHEMA_VERSION = 2
 MAX_PROJECTION_ITEMS = 50
 
 
