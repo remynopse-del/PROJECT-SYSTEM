@@ -36,6 +36,11 @@ def main() -> None:
     source.add_argument("--access-notes", default="")
     source.add_argument("--origin-id", default="", help="Shared identifier for the original report/evidence chain")
     commands.add_parser("list-sources", help="List registered sources")
+    link = commands.add_parser("link-source", help="Link a source to a claim with provenance relationship and locator")
+    link.add_argument("--claim-id", required=True)
+    link.add_argument("--source-id", required=True)
+    link.add_argument("--relationship", choices=["supports", "contradicts", "context"], required=True)
+    link.add_argument("--locator", default="")
     review = commands.add_parser("review-claim", help="Review linked evidence for a claim")
     review.add_argument("--claim-id", required=True)
     set_review = commands.add_parser("set-claim-review", help="Record human approval status for mobile retrieval")
@@ -98,6 +103,12 @@ def main() -> None:
         print("Registered" if store.add_source(item) else "Already registered", item.source_id)
     elif args.command == "list-sources":
         print(json.dumps(store.list_sources(), indent=2))
+    elif args.command == "link-source":
+        try:
+            store.link_source(args.claim_id, args.source_id, args.relationship, args.locator)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"Linked {args.source_id} to {args.claim_id} as {args.relationship}")
     elif args.command == "set-claim-review":
         try:
             store.set_claim_review(args.claim_id, args.status, args.reviewer)
