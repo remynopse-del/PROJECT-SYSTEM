@@ -99,3 +99,15 @@ test("save data round-trips and rejects incompatible versions", () => {
   assert.deepEqual(restored, state);
   assert.throws(() => restoreGame(JSON.stringify({ version: 99, state })), /different prototype version/);
 });
+
+test("seeded cave generation is repeatable but varies between seeds", () => {
+  const first = createGameState(77);
+  const repeated = createGameState(77);
+  const alternate = createGameState(78);
+  assert.deepEqual(first.map, repeated.map);
+  assert.deepEqual(first.floor, repeated.floor);
+  assert.notDeepEqual(first.floor, alternate.floor);
+  for (const [x, y] of [[2, 2], [18, 12], [14, 7], [4, 3], [6, 10], [17, 4], [17, 11]]) {
+    assert.equal(first.map[y][x], ".");
+  }
+});
