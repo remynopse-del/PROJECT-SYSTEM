@@ -42,6 +42,8 @@ Do not create another database. Use the existing `scofox-system-db` and add a re
 
 The event hash is computed by the Worker from canonical JSON and the previous hash. The Python runner does not get to choose the authoritative chain hash. Repeating the same world/tick/content is idempotent; conflicting reuse returns a conflict. A tick can commit only when it is exactly `last_tick + 1` and the caller owns the unexpired lease.
 
+This is a tamper-evident audit history, not a complete replay log: the event table stores the request hash, report, state hash, and chain links, but not the full request or every full snapshot. The latest `system_worlds.snapshot_json` is authoritative. Add periodic encrypted exports/checkpoints before relying on historical reconstruction.
+
 ## Server-to-server API contract
 
 Use the existing `SYSTEM_API_TOKEN` bearer authentication. Never expose it to the PWA.
