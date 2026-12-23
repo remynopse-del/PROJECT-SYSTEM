@@ -265,14 +265,80 @@ function renderWorldEditor(world) {
   return editor;
 }
 
+
+function renderActionQueue(world, actions) {
+  const section = node("section", "action-queue");
+  section.append(node("h4", "", "Player context queue"));
+  section.append(node("p", "form-note",
+    "Submit short context tags for the next world tick. These influence existing NPC and encounter context rules only; they do not move the player or perform combat, inventory, or quest actions."));
+  const list = node("div", "action-list");
+  if (!actions.length) list.append(node("p", "muted", "No queued or recent player context signals."));
+  for (const action of actions) {
+    const row = node("article", "action-record");
+    const tags = Array.isArray(action.tags) ? action.tags.join(", ") : "";
+    row.append(node("strong", "", tags || "Context signal"));
+    const state = String(action.status || "unknown").toUpperCase();
+    row.append(node("span", "action-status " + String(action.status || ""), state));
+    row.append(node("small", "", "Sequence " + action.sequence + " · " + new Date(action.created_at).toLocaleString() +
+      (action.consumed_tick === null || action.consumed_tick === undefined ? "" : " · consumed on tick " + action.consumed_tick)));
+    list.append(row);
+  }
+  section.append(list);
+  const form = node("form", "action-form");
+  const label = node("label", "editor-field");
+  label.append(node("span", "", "Context tags (comma-separated, lowercase)"));
+  const input = node("input");
+  input.name = "tags";
+  input.placeholder = "player:observed_tracks, location:old_road";
+  input.maxLength = 520;
+  input.autocomplete = "off";
+  input.required = true;
+  label.append(input);
+  form.append(label);
+  const submit = node("button", "world-control", "Queue for next tick");
+  submit.type = "submit";
+  form.append(submit);
+  const feedback = node("p", "editor-feedback");
+  feedback.setAttribute("aria-live", "polite");
+  form.append(feedback);
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const tags = editorTags(input.value);
+    if (!tags.length || tags.length > 8 || tags.some(tag => !/^[a-z0-9:_-]{1,64}$/.test(tag)) ||
+        new Set(tags).size !== tags.length) {
+      feedback.textContent = "Use 1–8 unique tags, each 1–64 characters: lowercase letters, numbers, colon, underscore, or hyphen.";
+      feedback.className = "editor-feedback world-error";
+      return;
+    }
+    submit.disabled = true;
+    feedback.textContent = "Submitting…";
+    try {
+      await api("/v1/mobile/worlds/" + encodeURIComponent(world.world_id) + "/actions", {
+        method: "POST",
+        body: JSON.stringify({ idempotency_key: crypto.randomUUID(), tags })
+      });
+      status("Player context queued", "ok");
+      await openWorld(world.world_id);
+    } catch (error) {
+      feedback.textContent = error.message;
+      feedback.className = "editor-feedback world-error";
+    } finally {
+      submit.disabled = false;
+    }
+  });
+  section.append(form);
+  return section;
+}
+
 async function openWorld(worldId) {
   selectedWorld = worldId;
   worldDetail.hidden = false;
   worldDetail.replaceChildren(node("p", "muted", "Loading event history…"));
   try {
-    const [world, history] = await Promise.all([
+    const [world, history, actionData] = await Promise.all([
       api("/v1/mobile/worlds/" + encodeURIComponent(worldId)),
-      api("/v1/mobile/worlds/" + encodeURIComponent(worldId) + "/events?limit=20")
+      api("/v1/mobile/worlds/" + encodeURIComponent(worldId) + "/events?limit=20"),
+      api("/v1/mobile/worlds/" + encodeURIComponent(worldId) + "/actions?limit=20")
     ]);
     worldDetail.replaceChildren();
     const title = node("h3", "", world.snapshot?.world_name || ("World " + shortId(worldId)));
@@ -280,6 +346,7 @@ async function openWorld(worldId) {
     worldDetail.append(node("p", "world-meta", world.snapshot?.location + " · " + world.status + " · Last tick " + world.last_tick));
     worldDetail.append(node("p", "world-meta", "Event-chain head: " + shortId(world.last_event_hash)));
     worldDetail.append(renderWorldEditor(world));
+    worldDetail.append(renderActionQueue(world, Array.isArray(actionData.actions) ? actionData.actions : []));
     const heading = node("h4", "", "Recent tick history");
     worldDetail.append(heading);
     const events = Array.isArray(history.events) ? history.events : [];
@@ -293,6 +360,11 @@ async function openWorld(worldId) {
         const report = event.report || {};
         const encounter = report.encounter;
         row.append(node("p", "", encounter ? ("Encounter: " + (encounter.title || encounter.encounter_id || "An encounter occurred")) : "Quiet tick · no encounter"));
+        const consumed = Array.isArray(report.consumed_actions) ? report.consumed_actions : [];
+        if (consumed.length) {
+          const used = consumed.map(action => (Array.isArray(action.tags) ? action.tags.join(", ") : action.action_id)).join(" · ");
+          row.append(node("p", "world-meta", "Player context consumed: " + used));
+        }
         const decisions = Array.isArray(report.npc_decisions) ? report.npc_decisions : [];
         if (decisions.length) {
           const decisionList = node("ul", "world-decisions");
