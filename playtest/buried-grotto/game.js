@@ -182,7 +182,6 @@ function move(dx,dy){
     playerCombatAction(state,direction);refresh();return;
   }
   const result=movePlayer(state,dx,dy);
-  if(result.ok&&!result.combatStarted&&state.tick%3===0)tickWorld(state);
   refresh();
 }
 function collect(){const result=collectNearbyResource(state);if(!result.ok)state.log.unshift({tick:state.tick,text:"No resource within reach."});refresh();}
@@ -240,3 +239,4 @@ function bindControls(){
 }
 function frame(time){draw(time);requestAnimationFrame(frame);}
 bindControls();refresh();requestAnimationFrame(frame);
+setInterval(()=>{if(state.mode==="explore"&&!state.gameOver){tickWorld(state);updatePanels();}},900);
