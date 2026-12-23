@@ -696,9 +696,18 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
         )
     `).bind(stateJson, tick, eventHash, nextTickAt, now, worldId, tick - 1,
       body.worker_id.trim(), now, worldId, tick, eventHash);
+    const cleanupEvent = env.DB.prepare(`
+      DELETE FROM system_world_tick_events
+      WHERE world_id = ? AND tick = ?
+        AND NOT EXISTS (
+          SELECT 1 FROM system_worlds
+          WHERE world_id = ? AND last_tick = ? AND last_event_hash = ?
+        )
+    `).bind(worldId, tick, worldId, tick, eventHash);
     try {
-      const results = await env.DB.batch([insertEvent, updateWorld]);
-      if ((results[0].meta?.changes || 0) !== 1 || (results[1].meta?.changes || 0) !== 1) {
+      const results = await env.DB.batch([insertEvent, updateWorld, cleanupEvent]);
+      if ((results[0].meta?.changes || 0) !== 1 || (results[1].meta?.changes || 0) !== 1 ||
+          (results[2].meta?.changes || 0) !== 0) {
         return json({ error: "World lease or tick sequence changed before commit." }, 409);
       }
     } catch {
