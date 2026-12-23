@@ -90,10 +90,13 @@ def _npc_profile_from_dict(value: Any) -> NPCProfile:
             summary=_string(memory.get("summary"), "memory summary"),
             tags=_strings(memory.get("tags", []), "memory tags"),
         ))
+    faction_id = item.get("faction_id")
+    if faction_id is not None and not isinstance(faction_id, str):
+        raise ValueError("faction_id must be a string or null")
     return NPCProfile(
         npc_id=_string(item.get("npc_id"), "npc_id"),
         role=_string(item.get("role"), "role"),
-        faction_id=item.get("faction_id"),
+        faction_id=faction_id,
         traits=_strings(item.get("traits", []), "traits"),
         memories=tuple(memories),
     )
@@ -118,6 +121,8 @@ def _npc_goal_from_dict(value: Any) -> NPCGoal:
     item = _object(value, "npc goal")
     thresholds = _object(item.get("need_thresholds", {}), "need_thresholds")
     target = item.get("target")
+    if target is not None and not isinstance(target, str):
+        raise ValueError("NPC goal target must be a string or null")
     return NPCGoal(
         goal_id=_string(item.get("goal_id"), "goal_id"),
         action=_string(item.get("action"), "action"),
@@ -187,11 +192,11 @@ class WorldSnapshot:
         _string(self.location, "location")
         _integer(self.world_seed, "world_seed")
         _integer(self.tick, "tick", minimum=-1)
-        if not 0 <= self.hour <= 23:
+        if not 0 <= _integer(self.hour, "hour", minimum=0) <= 23:
             raise ValueError("Snapshot hour must be between 0 and 23")
-        if self.schema_version != 1:
+        if _integer(self.schema_version, "schema_version", minimum=1) != 1:
             raise ValueError("Unsupported world snapshot schema version")
-        if not -1000 <= self.seasonal_growth_per_1000 <= 1000:
+        if not -1000 <= _integer(self.seasonal_growth_per_1000, "seasonal_growth_per_1000") <= 1000:
             raise ValueError("Seasonal growth modifier must be between -1000 and 1000")
         if any(not isinstance(tag, str) for tag in (
             self.environment_tags + self.player_action_tags + self.nearby_activity_tags
