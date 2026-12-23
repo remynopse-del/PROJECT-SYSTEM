@@ -144,7 +144,7 @@ def test_claim_cannot_be_approved_when_no_inspected_source_supports_it(tmp_path)
     store.add_source(source)
     store.link_source(claim.claim_id, source.source_id, "contradicts", "section 9")
     store.review_source_link(claim.claim_id, source.source_id, "contradicts", "contradicts", "The section states the opposite.", "reviewer")
-    with pytest.raises(ValueError, match="At least one inspected source must support"):
+    with pytest.raises(ValueError, match="At least one inspected supporting source must support"):
         store.set_claim_review(claim.claim_id, "approved", "reviewer")
 
 
