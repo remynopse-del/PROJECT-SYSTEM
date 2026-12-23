@@ -123,6 +123,7 @@ export function createGameState(seed = 20261223) {
       { x: 3, y: 5, kind: "mushroom" }, { x: 12, y: 3, kind: "mushroom" },
       { x: 16, y: 8, kind: "crystal" }, { x: 8, y: 11, kind: "mushroom" },
       { x: 3, y: 11, kind: "crystal" }, { x: 18, y: 2, kind: "mushroom" },
+      { x: 8, y: 6, kind: "torch" }, { x: 16, y: 11, kind: "torch" },
     ],
     exit: { x: 18, y: 12 },
     combat: null, actionCounter: 0, log: [],
