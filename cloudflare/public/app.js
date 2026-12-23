@@ -121,6 +121,16 @@ async function openWorld(worldId) {
         const report = event.report || {};
         const encounter = report.encounter;
         row.append(node("p", "", encounter ? ("Encounter: " + (encounter.title || encounter.encounter_id || "An encounter occurred")) : "Quiet tick · no encounter"));
+        const decisions = Array.isArray(report.npc_decisions) ? report.npc_decisions : [];
+        if (decisions.length) {
+          const decisionList = node("ul", "world-decisions");
+          for (const decision of decisions.slice(0, 12)) {
+            const target = decision.target ? (" → " + decision.target) : "";
+            decisionList.append(node("li", "", (decision.npc_id || "NPC") + ": " + (decision.action || "idle") + target));
+          }
+          row.append(decisionList);
+          if (decisions.length > 12) row.append(node("small", "world-meta", (decisions.length - 12) + " more NPC decisions"));
+        }
         row.append(node("small", "world-hash", "Event " + shortId(event.event_hash) + " · State " + shortId(event.state_hash)));
         worldDetail.append(row);
       }
