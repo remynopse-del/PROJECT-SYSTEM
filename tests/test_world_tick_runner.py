@@ -122,3 +122,49 @@ def test_runner_releases_invalid_claim_and_records_failure(monkeypatch, tmp_path
     assert report["status"] == "partial"
     assert report["worlds_failed"] == 1
     assert failed and failed[0]["worker_id"] == "github-actions:12345:1"
+
+
+def test_runner_includes_claimed_action_tags_and_ids_in_tick(monkeypatch, tmp_path):
+    set_environment(monkeypatch, tmp_path)
+    current = snapshot()
+    claim_count = 0
+    journal = FakeJournal()
+
+    def fake_api(_base, _token, path, _payload):
+        nonlocal claim_count
+        if path == "/v1/world-ticks/claim":
+            claim_count += 1
+            if claim_count == 1:
+                return {
+                    "world": {
+                        "world_id": WORLD_ID,
+                        "snapshot": current.to_dict(),
+                        "last_tick": -1,
+                        "tick_interval_seconds": 3600,
+                        "actions": [
+                            {"action_id": "123e4567-e89b-42d3-a456-426614174001",
+                             "sequence": 1, "tags": ["player:observed_tracks", "location:old_road"]},
+                            {"action_id": "123e4567-e89b-42d3-a456-426614174002",
+                             "sequence": 2, "tags": ["player:asked_guard"]},
+                        ],
+                    }
+                }
+            return {"world": None}
+        raise AssertionError(f"Unexpected API path: {path}")
+
+    monkeypatch.setattr(runner, "api_request", fake_api)
+    monkeypatch.setattr(runner, "RemoteWorldTickJournal", lambda **_kwargs: journal)
+
+    report = runner.run_cycle(datetime(2026, 12, 23, tzinfo=timezone.utc))
+
+    request = journal.commits[0][2]
+    assert report["worlds_completed"] == 1
+    assert request["action_ids"] == [
+        "123e4567-e89b-42d3-a456-426614174001",
+        "123e4567-e89b-42d3-a456-426614174002",
+    ]
+    assert request["player_action_tags"] == (
+        "player_called", "player:observed_tracks", "location:old_road", "player:asked_guard"
+    )
+    assert journal.commits[0][4]["player_action_tags"] == []
+

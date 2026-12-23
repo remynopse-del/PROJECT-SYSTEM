@@ -395,6 +395,109 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     }, 201);
   }
 
+  const worldActionsMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})\/actions$/i);
+  if (worldActionsMatch && request.method === "POST") {
+    if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
+    const body = await bodyObject(request, 2048);
+    if (!body || Object.keys(body).some(key => !["idempotency_key", "tags"].includes(key)) ||
+        typeof body.idempotency_key !== "string" ||
+        !/^[A-Za-z0-9._:-]{1,100}$/.test(body.idempotency_key) ||
+        !Array.isArray(body.tags) || body.tags.length < 1 || body.tags.length > 8 ||
+        body.tags.some(tag => typeof tag !== "string" || !/^[a-z0-9:_-]{1,64}$/.test(tag)) ||
+        new Set(body.tags).size !== body.tags.length) {
+      return json({ error: "Only an idempotency_key and 1..8 unique lowercase context tags are accepted." }, 400);
+    }
+    const worldId = worldActionsMatch[1];
+    const owned = await env.DB.prepare(
+      "SELECT world_id FROM system_worlds WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldId, user.id).first();
+    if (!owned) return json({ error: "World not found." }, 404);
+    const idempotencyKey = body.idempotency_key;
+    const payloadJson = canonicalJson({ tags: body.tags });
+    const existing = await env.DB.prepare(
+      "SELECT action_id, payload_json, status, sequence, created_at, expires_at, consumed_tick " +
+      "FROM system_world_actions WHERE owner_id = ? AND world_id = ? AND idempotency_key = ?"
+    ).bind(user.id, worldId, idempotencyKey).first<{
+      action_id: string; payload_json: string; status: string; sequence: number;
+      created_at: string; expires_at: string; consumed_tick: number | null;
+    }>();
+    if (existing) {
+      if (existing.payload_json !== payloadJson) {
+        return json({ error: "That idempotency key was already used with a different action." }, 409);
+      }
+      return json({ action: {
+        action_id: existing.action_id, tags: JSON.parse(existing.payload_json).tags,
+        status: existing.status, sequence: existing.sequence, created_at: existing.created_at,
+        expires_at: existing.expires_at, consumed_tick: existing.consumed_tick
+      }, duplicate: true });
+    }
+    const now = new Date().toISOString();
+    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+    await env.DB.prepare(
+      "UPDATE system_world_actions SET status = 'expired' WHERE status = 'queued' " +
+      "AND expires_at <= ? AND (world_id = ? OR owner_id = ?)"
+    ).bind(now, worldId, user.id).run();
+    await env.DB.prepare(
+      "DELETE FROM system_world_actions WHERE owner_id = ? AND status != 'queued' AND created_at < datetime('now', '-30 days')"
+    ).bind(user.id).run();
+    const actionId = crypto.randomUUID();
+    try {
+      await env.DB.prepare(
+        "INSERT OR IGNORE INTO system_world_actions " +
+        "(action_id, world_id, owner_id, idempotency_key, payload_json, status, created_at, expires_at) " +
+        "VALUES (?, ?, ?, ?, ?, 'queued', ?, ?)"
+      ).bind(actionId, worldId, user.id, idempotencyKey, payloadJson, now, expiresAt).run();
+    } catch (error) {
+      if (String(error).includes("queued action limit")) {
+        return json({ error: "The world or account action queue is full. Wait for the next tick or expiry." }, 429);
+      }
+      throw error;
+    }
+    const saved = await env.DB.prepare(
+      "SELECT action_id, payload_json, status, sequence, created_at, expires_at, consumed_tick " +
+      "FROM system_world_actions WHERE owner_id = ? AND world_id = ? AND idempotency_key = ?"
+    ).bind(user.id, worldId, idempotencyKey).first<{
+      action_id: string; payload_json: string; status: string; sequence: number;
+      created_at: string; expires_at: string; consumed_tick: number | null;
+    }>();
+    if (!saved) return json({ error: "Could not persist player action." }, 500);
+    if (saved.payload_json !== payloadJson) {
+      return json({ error: "That idempotency key was already used with a different action." }, 409);
+    }
+    return json({ action: {
+      action_id: saved.action_id, tags: JSON.parse(saved.payload_json).tags,
+      status: saved.status, sequence: saved.sequence, created_at: saved.created_at,
+      expires_at: saved.expires_at, consumed_tick: saved.consumed_tick
+    }, duplicate: saved.action_id !== actionId }, 201);
+  }
+  if (worldActionsMatch && request.method === "GET") {
+    const worldId = worldActionsMatch[1];
+    const owned = await env.DB.prepare(
+      "SELECT world_id FROM system_worlds WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldId, user.id).first();
+    if (!owned) return json({ error: "World not found." }, 404);
+    const limit = Number(url.searchParams.get("limit") ?? 30);
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+      return json({ error: "limit must be between 1 and 100." }, 400);
+    }
+    await env.DB.prepare(
+      "UPDATE system_world_actions SET status = 'expired' WHERE owner_id = ? AND world_id = ? " +
+      "AND status = 'queued' AND expires_at <= ?"
+    ).bind(user.id, worldId, new Date().toISOString()).run();
+    const result = await env.DB.prepare(
+      "SELECT action_id, payload_json, status, sequence, created_at, expires_at, consumed_tick " +
+      "FROM system_world_actions WHERE owner_id = ? AND world_id = ? ORDER BY sequence DESC LIMIT ?"
+    ).bind(user.id, worldId, limit).all<{
+      action_id: string; payload_json: string; status: string; sequence: number;
+      created_at: string; expires_at: string; consumed_tick: number | null;
+    }>();
+    return json({ actions: (result.results || []).map(action => ({
+      action_id: action.action_id, tags: JSON.parse(action.payload_json).tags,
+      status: action.status, sequence: action.sequence, created_at: action.created_at,
+      expires_at: action.expires_at, consumed_tick: action.consumed_tick
+    })) });
+  }
+
   const worldSnapshotMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})\/snapshot$/i);
   if (request.method === "PUT" && worldSnapshotMatch) {
     if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
@@ -688,11 +791,22 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
       tick_interval_seconds: number; lease_until: string;
     }>();
     if (!row) return json({ world: null });
+    await env.DB.prepare(
+      "UPDATE system_world_actions SET status = 'expired' WHERE world_id = ? AND status = 'queued' AND expires_at <= ?"
+    ).bind(row.world_id, now).run();
+    const queuedActions = await env.DB.prepare(
+      "SELECT action_id, payload_json, sequence FROM system_world_actions " +
+      "WHERE world_id = ? AND status = 'queued' AND expires_at > ? ORDER BY sequence ASC LIMIT 20"
+    ).bind(row.world_id, now).all<{ action_id: string; payload_json: string; sequence: number }>();
     return json({
       world: {
         world_id: row.world_id, snapshot: JSON.parse(row.snapshot_json),
         last_tick: row.last_tick, tick_interval_seconds: row.tick_interval_seconds,
-        lease_until: row.lease_until
+        lease_until: row.lease_until,
+        actions: (queuedActions.results || []).map(action => ({
+          action_id: action.action_id, sequence: action.sequence,
+          tags: JSON.parse(action.payload_json).tags
+        }))
       }
     });
   }
@@ -737,6 +851,13 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
       }
     }
 
+    const rawActionIds = requestObject.action_ids === undefined ? [] : requestObject.action_ids;
+    if (!Array.isArray(rawActionIds) || rawActionIds.length > 20 ||
+        rawActionIds.some(id => typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) ||
+        new Set(rawActionIds).size !== rawActionIds.length) {
+      return json({ error: "Tick action_ids must be a unique array of at most 20 action UUIDs." }, 400);
+    }
+    const actionIds = rawActionIds as string[];
     let requestJson: string, reportJson: string, stateJson: string;
     try {
       requestJson = canonicalJson(requestObject);
@@ -769,7 +890,13 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
       request_hash: string; report_json: string; state_hash: string; event_hash: string;
     }>();
     if (existing) {
-      if (existing.request_hash === requestHash && existing.report_json === reportJson && existing.state_hash === stateHash) {
+      let priorReport: Record<string, unknown> | null = null;
+      try {
+        priorReport = JSON.parse(existing.report_json) as Record<string, unknown>;
+        delete priorReport.consumed_actions;
+      } catch { priorReport = null; }
+      if (existing.request_hash === requestHash && priorReport !== null &&
+          canonicalJson(priorReport) === canonicalJson(reportObject) && existing.state_hash === stateHash) {
         return json({ committed: true, replayed: true, world_id: worldId, tick, event_hash: existing.event_hash });
       }
       return json({ error: "A different event already exists for this world tick." }, 409);
@@ -785,13 +912,46 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
       return json({ error: "World tick sequence or seed does not match the stored snapshot." }, 409);
     }
 
+    const actionRows = actionIds.length ? await env.DB.prepare(
+      "SELECT action_id, payload_json, sequence FROM system_world_actions " +
+      "WHERE world_id = ? AND status = 'queued' AND expires_at > ? AND action_id IN (" +
+      actionIds.map(() => "?").join(",") + ") ORDER BY sequence ASC"
+    ).bind(worldId, now, ...actionIds).all<{ action_id: string; payload_json: string; sequence: number }>() : { results: [] };
+    const selectedActions = actionRows.results || [];
+    if (selectedActions.length !== actionIds.length ||
+        selectedActions.some((action, index) => action.action_id !== actionIds[index])) {
+      return json({ error: "Tick actions are no longer queued, have expired, or are not in FIFO order." }, 409);
+    }
+    const baseTags = Array.isArray(currentSnapshot.player_action_tags)
+      ? currentSnapshot.player_action_tags as string[] : [];
+    const queuedTags = selectedActions.flatMap(action => {
+      const payload = JSON.parse(action.payload_json) as { tags?: unknown };
+      return Array.isArray(payload.tags) ? payload.tags as string[] : [];
+    });
+    const expectedActionTags = [...new Set([...baseTags, ...queuedTags])];
+    if (canonicalJson(requestObject.player_action_tags ?? []) !== canonicalJson(expectedActionTags)) {
+      return json({ error: "Tick player_action_tags do not match the claimed queued actions." }, 400);
+    }
+
+    const committedReport = {
+      ...reportObject,
+      consumed_actions: selectedActions.map(action => ({
+        action_id: action.action_id,
+        tags: (JSON.parse(action.payload_json) as { tags: string[] }).tags
+      }))
+    };
+    reportJson = canonicalJson(committedReport);
+    if (new TextEncoder().encode(reportJson).byteLength > MAX_WORLD_REPORT_BYTES) {
+      return json({ error: "Tick report exceeds the 64 KiB limit after action metadata." }, 413);
+    }
     const previousHash = world.last_event_hash || "GENESIS";
     const eventHash = await sha256Hex(canonicalJson({
       world_id: worldId, tick, request_hash: requestHash,
       report: JSON.parse(reportJson), state_hash: stateHash,
       previous_hash: previousHash
     }));
-    const nextTickAt = new Date(Date.now() + world.tick_interval_seconds * 1000).toISOString();
+    const commitNow = new Date().toISOString();
+    const commitNextTickAt = new Date(Date.now() + world.tick_interval_seconds * 1000).toISOString();
     const insertEvent = env.DB.prepare(`
       INSERT INTO system_world_tick_events
         (world_id, tick, request_hash, report_json, state_hash, previous_hash, event_hash, created_at)
@@ -801,8 +961,12 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
         WHERE world_id = ? AND status = 'active' AND last_tick = ?
           AND lease_owner = ? AND lease_until > ?
       )
-    `).bind(worldId, tick, requestHash, reportJson, stateHash, previousHash, eventHash, now,
-      worldId, tick - 1, body.worker_id.trim(), now);
+    `).bind(worldId, tick, requestHash, reportJson, stateHash, previousHash, eventHash, commitNow,
+      worldId, tick - 1, body.worker_id.trim(), commitNow);
+    const consumedActionsGuard = actionIds.length
+      ? "AND (SELECT COUNT(*) FROM system_world_actions WHERE world_id = ? AND status = 'consumed' " +
+        "AND consumed_tick = ? AND action_id IN (" + actionIds.map(() => "?").join(",") + ")) = ?"
+      : "";
     const updateWorld = env.DB.prepare(`
       UPDATE system_worlds SET snapshot_json = ?, last_tick = ?, last_event_hash = ?,
         next_tick_at = ?, lease_owner = NULL, lease_until = NULL,
@@ -813,8 +977,10 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
           SELECT 1 FROM system_world_tick_events
           WHERE world_id = ? AND tick = ? AND event_hash = ?
         )
-    `).bind(stateJson, tick, eventHash, nextTickAt, now, worldId, tick - 1,
-      body.worker_id.trim(), now, worldId, tick, eventHash);
+        ${consumedActionsGuard}
+    `).bind(stateJson, tick, eventHash, commitNextTickAt, commitNow, worldId, tick - 1,
+      body.worker_id.trim(), commitNow, worldId, tick, eventHash,
+      ...(actionIds.length ? [worldId, tick, ...actionIds, actionIds.length] : []));
     const cleanupEvent = env.DB.prepare(`
       DELETE FROM system_world_tick_events
       WHERE world_id = ? AND tick = ?
@@ -823,11 +989,29 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
           WHERE world_id = ? AND last_tick = ? AND last_event_hash = ?
         )
     `).bind(worldId, tick, worldId, tick, eventHash);
+    const workerId = (body.worker_id as string).trim();
+    const actionSetGuard = actionIds.length
+      ? "AND (SELECT COUNT(*) FROM system_world_actions WHERE world_id = ? AND action_id IN (" +
+        actionIds.map(() => "?").join(",") + ") AND expires_at > ? " +
+        "AND (status = 'queued' OR (status = 'consumed' AND consumed_tick = ?))) = ?"
+      : "";
+    const consumeActions = selectedActions.map(action => env.DB.prepare(
+      "UPDATE system_world_actions SET status = 'consumed', consumed_tick = ?, consumed_at = ? " +
+      "WHERE world_id = ? AND action_id = ? AND status = 'queued' AND expires_at > ? " +
+      "AND EXISTS (SELECT 1 FROM system_worlds WHERE world_id = ? AND status = 'active' " +
+      "AND last_tick = ? AND lease_owner = ? AND lease_until > ?) " + actionSetGuard
+    ).bind(tick, commitNow, worldId, action.action_id, commitNow,
+      worldId, tick - 1, workerId, commitNow,
+      ...(actionIds.length ? [worldId, ...actionIds, commitNow, tick, actionIds.length] : [])));
     try {
-      const results = await env.DB.batch([insertEvent, updateWorld, cleanupEvent]);
-      if ((results[0].meta?.changes || 0) !== 1 || (results[1].meta?.changes || 0) !== 1 ||
-          (results[2].meta?.changes || 0) !== 0) {
-        return json({ error: "World lease or tick sequence changed before commit." }, 409);
+      const results = await env.DB.batch([insertEvent, ...consumeActions, updateWorld, cleanupEvent]);
+      const eventChanged = (results[0].meta?.changes || 0) === 1;
+      const actionsChanged = results.slice(1, 1 + consumeActions.length)
+        .every(result => (result.meta?.changes || 0) === 1);
+      const worldIndex = 1 + consumeActions.length;
+      if (!eventChanged || !actionsChanged || (results[worldIndex].meta?.changes || 0) !== 1 ||
+          (results[worldIndex + 1].meta?.changes || 0) !== 0) {
+        return json({ error: "World lease, queued actions, or tick sequence changed before commit." }, 409);
       }
     } catch {
       const retry = await env.DB.prepare(
@@ -843,7 +1027,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
     return json({
       committed: true, replayed: false, world_id: worldId, tick,
       request_hash: requestHash, state_hash: stateHash,
-      previous_hash: previousHash, event_hash: eventHash, next_tick_at: nextTickAt
+      previous_hash: previousHash, event_hash: eventHash, next_tick_at: commitNextTickAt
     });
   }
 
