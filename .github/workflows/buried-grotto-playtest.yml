@@ -1,0 +1,29 @@
+name: Buried Grotto browser playtest
+
+on:
+  push:
+    branches: ["feature/**"]
+    paths:
+      - "playtest/buried-grotto/**"
+      - ".github/workflows/buried-grotto-playtest.yml"
+  pull_request:
+    paths:
+      - "playtest/buried-grotto/**"
+      - ".github/workflows/buried-grotto-playtest.yml"
+  workflow_dispatch:
+
+jobs:
+  browser-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check browser modules
+        run: |
+          node --check playtest/buried-grotto/core.js
+          node --check playtest/buried-grotto/game.js
+      - name: Test deterministic gameplay core
+        working-directory: playtest/buried-grotto
+        run: npm test
