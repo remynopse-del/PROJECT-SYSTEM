@@ -22,12 +22,12 @@
 
 ## Required configuration
 
-The workflow reads only these existing GitHub Actions secrets:
+Before enabling the workflow, configure these GitHub Actions repository secrets:
 
 - `SCOFOX_CONTROL_URL`: HTTPS Worker base URL.
-- `SCOFOX_API_TOKEN`: the existing server-to-server `SYSTEM_API_TOKEN` value.
+- `SCOFOX_API_TOKEN`: must match the Worker-side `SYSTEM_API_TOKEN` value.
 
-The token is sent only in the Authorization header. It is never placed in the workflow file, report artifact, or PWA.
+The workflow references these names, but secret values have not been inspected or changed. The token is sent only in the Authorization header. It is never placed in the workflow file, report artifact, or PWA.
 
 ## Release dependencies
 
