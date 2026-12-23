@@ -1,12 +1,15 @@
 """Command-line entry point for PROJECT-SYSTEM."""
 import argparse
 import json
+import os
 from pathlib import Path
 from .models import Claim, Classification
 from .sources import Source
 from .store import KnowledgeStore
 from .providers import PROVIDERS
 from .review import inspect_claim
+from .projection import reviewed_projection
+from .sync import sync_reviewed_knowledge
 from .simulation import WorldSimulation, SimulationError
 
 DEFAULT_DB = Path(".project-system/knowledge.db")
@@ -33,8 +36,27 @@ def main() -> None:
     source.add_argument("--access-notes", default="")
     source.add_argument("--origin-id", default="", help="Shared identifier for the original report/evidence chain")
     commands.add_parser("list-sources", help="List registered sources")
+    link = commands.add_parser("link-source", help="Link a source to a claim with provenance relationship and locator")
+    link.add_argument("--claim-id", required=True)
+    link.add_argument("--source-id", required=True)
+    link.add_argument("--relationship", choices=["supports", "contradicts", "context"], required=True)
+    link.add_argument("--locator", default="")
     review = commands.add_parser("review-claim", help="Review linked evidence for a claim")
     review.add_argument("--claim-id", required=True)
+    source_review = commands.add_parser("review-source-link", help="Record a human inspection of one linked source locator")
+    source_review.add_argument("--claim-id", required=True)
+    source_review.add_argument("--source-id", required=True)
+    source_review.add_argument("--relationship", choices=["supports", "contradicts", "context"], required=True)
+    source_review.add_argument("--assessment", choices=["supports", "contradicts", "context", "insufficient"], required=True)
+    source_review.add_argument("--rationale", required=True)
+    source_review.add_argument("--reviewer", required=True)
+    set_review = commands.add_parser("set-claim-review", help="Record human approval status for mobile retrieval")
+    set_review.add_argument("--claim-id", required=True)
+    set_review.add_argument("--status", choices=["pending", "approved", "rejected"], required=True)
+    set_review.add_argument("--reviewer", required=True)
+    commands.add_parser("export-reviewed", help="Export approved claim metadata and source provenance as JSON")
+    sync_reviewed = commands.add_parser("sync-reviewed", help="Sync the approved snapshot to the secure Scofox control plane")
+    sync_reviewed.add_argument("--endpoint", default=os.environ.get("SCOFOX_CONTROL_URL"))
     catalog = commands.add_parser("search-catalog", help="Search permitted scholarly metadata APIs")
     catalog.add_argument("--provider", choices=sorted(PROVIDERS), required=True)
     catalog.add_argument("--query", required=True)
@@ -88,6 +110,40 @@ def main() -> None:
         print("Registered" if store.add_source(item) else "Already registered", item.source_id)
     elif args.command == "list-sources":
         print(json.dumps(store.list_sources(), indent=2))
+    elif args.command == "link-source":
+        try:
+            store.link_source(args.claim_id, args.source_id, args.relationship, args.locator)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"Linked {args.source_id} to {args.claim_id} as {args.relationship}")
+    elif args.command == "review-source-link":
+        try:
+            store.review_source_link(
+                args.claim_id, args.source_id, args.relationship,
+                args.assessment, args.rationale, args.reviewer,
+            )
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"Recorded {args.assessment} inspection for {args.source_id}")
+    elif args.command == "set-claim-review":
+        try:
+            store.set_claim_review(args.claim_id, args.status, args.reviewer)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(f"Set {args.claim_id} review status to {args.status}")
+    elif args.command == "export-reviewed":
+        print(json.dumps(reviewed_projection(store), indent=2, ensure_ascii=False))
+    elif args.command == "sync-reviewed":
+        token = os.environ.get("SCOFOX_API_TOKEN", "")
+        if not args.endpoint:
+            parser.error("Set SCOFOX_CONTROL_URL or pass --endpoint")
+        if not token:
+            parser.error("Set SCOFOX_API_TOKEN in the environment; never pass it as a command-line argument")
+        try:
+            result = sync_reviewed_knowledge(store, args.endpoint, token)
+        except (ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2))
     elif args.command == "review-claim":
         claim = next((c for c in store.list_claims() if c["claim_id"] == args.claim_id), None)
         if claim is None:
