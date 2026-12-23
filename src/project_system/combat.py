@@ -120,7 +120,7 @@ class CombatEncounter:
         if trigger == "enemy_detected_player" and opening_action is not None:
             raise ValueError("Detection does not consume an opening action")
         if trigger != "enemy_detected_player" and opening_action is None:
-            raise ValueError("Attack-triggered combat must preserve its initiating action")
+            raise ValueError("Attack-triggered combat must preserve its opening action")
         if opening_action is not None:
             if (not opening_action.action_id.strip() or opening_action.actor_id not in actors\n                    or opening_action.kind not in ("melee", "ranged", "ability")):
                 raise ValueError("Opening action must have a valid ID and combatant")
