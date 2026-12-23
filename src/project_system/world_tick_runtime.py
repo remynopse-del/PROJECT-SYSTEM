@@ -53,6 +53,8 @@ class WorldTickRuntime:
         world_id: str,
         request: WorldTickRequest,
         current_state: Mapping[str, Any],
+        *,
+        action_ids: tuple[str, ...] = (),
     ) -> WorldTickExecution:
         if not isinstance(world_id, str) or not world_id.strip():
             raise ValueError("World ID must be a non-empty string")
@@ -93,10 +95,12 @@ class WorldTickRuntime:
             "recent_encounters": dict(report.recent_encounters),
             "seasonal_growth_per_1000": request.seasonal_growth_per_1000,
         })
+        request_payload = asdict(request)
+        request_payload["action_ids"] = list(action_ids)
         committed = self.journal.commit(
             world_id=world_id,
             tick=request.tick,
-            request=asdict(request),
+            request=request_payload,
             report=asdict(report),
             state=next_state,
         )
@@ -108,9 +112,12 @@ class WorldTickRuntime:
         *,
         hour: int | None = None,
         player_action_tags: tuple[str, ...] | None = None,
+        action_ids: tuple[str, ...] = (),
     ) -> tuple[WorldTickExecution, WorldSnapshot]:
         """Advance a recovered typed snapshot and return its typed successor."""
         request = snapshot.to_request(hour=hour, player_action_tags=player_action_tags)
-        execution = self.advance(snapshot.world_id, request, snapshot.to_dict())
+        execution = self.advance(
+            snapshot.world_id, request, snapshot.to_dict(), action_ids=action_ids
+        )
         next_snapshot = WorldSnapshot.from_dict(execution.state)
         return execution, next_snapshot
