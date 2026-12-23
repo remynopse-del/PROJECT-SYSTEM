@@ -54,3 +54,6 @@
 .world-event p{font-size:.8rem;margin:2px 0;color:#dce7f5}
 .world-hash{font-family:ui-monospace,monospace}
 @media(max-width:650px){.worlds-panel{padding:16px 12px}.worlds-heading{align-items:flex-start}.worlds-heading .secondary-button{white-space:nowrap}.world-form-grid{grid-template-columns:1fr}.world-list{grid-template-columns:1fr}.world-create{padding:13px}}
+
+.world-decisions{margin:4px 0 5px;padding-left:20px;color:#c6d7eb;font-size:.76rem;line-height:1.5}
+.world-decisions li{padding:1px 0}
