@@ -48,7 +48,6 @@ jobs:
           }
           with open("scofox-world-tick-report.json", "w", encoding="utf-8") as output:
               json.dump(report, output, indent=2)
-              output.write("\\n")
           PY
       - name: Upload bounded run report
         if: always()
