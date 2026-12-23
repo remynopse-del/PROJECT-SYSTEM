@@ -201,34 +201,41 @@ class WorldTickJournal:
 
     def verify(self, world_id: str) -> bool:
         """Verify contiguous ticks, every event hash, and the latest state pointer."""
-        events = self.list_events(world_id, limit=1000)
         previous_hash = "GENESIS"
-        for expected_tick, event in enumerate(events):
-            if event["tick"] != expected_tick or event["previous_hash"] != previous_hash:
-                return False
-            unsigned = {
-                "world_id": world_id,
-                "tick": event["tick"],
-                "request_hash": event["request_hash"],
-                "report": event["report"],
-                "state": event["state"],
-                "previous_hash": event["previous_hash"],
-            }
-            calculated = self._hash(unsigned)
-            if calculated != event["event_hash"]:
-                return False
-            previous_hash = calculated
+        expected_tick = 0
+        latest_state_json: str | None = None
+        while True:
+            events = self.list_events(world_id, after_tick=expected_tick - 1, limit=1000)
+            for event in events:
+                if event["tick"] != expected_tick or event["previous_hash"] != previous_hash:
+                    return False
+                unsigned = {
+                    "world_id": world_id,
+                    "tick": event["tick"],
+                    "request_hash": event["request_hash"],
+                    "report": event["report"],
+                    "state": event["state"],
+                    "previous_hash": event["previous_hash"],
+                }
+                calculated = self._hash(unsigned)
+                if calculated != event["event_hash"]:
+                    return False
+                previous_hash = calculated
+                latest_state_json = self._canonical(event["state"])
+                expected_tick += 1
+            if len(events) < 1000:
+                break
 
         with self._connect() as db:
             head = db.execute(
                 "SELECT last_tick, event_hash, state_json FROM world_tick_heads WHERE world_id = ?",
                 (world_id,),
             ).fetchone()
-        if not events:
+        if expected_tick == 0:
             return head is None
         return bool(
             head is not None
-            and head["last_tick"] == events[-1]["tick"]
+            and head["last_tick"] == expected_tick - 1
             and head["event_hash"] == previous_hash
-            and head["state_json"] == self._canonical(events[-1]["state"])
+            and head["state_json"] == latest_state_json
         )
