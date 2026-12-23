@@ -14,7 +14,7 @@ Open `index.html` in a modern browser, or publish this folder as a static site.
 - Preview the selected frames at a configurable FPS.
 - Add multiple characters, drag them around, rename, resize, change mood and remove.
 - Edit the first/last frame index for each mood (idle, happy, sad, angry, sleepy, surprised).
-- Save in browser local storage and export a portable JSON project with embedded image data.
+- Save in browser local storage, export a portable JSON project with embedded image data, and import a previously exported JSON project.
 - Responsive layout intended for Android-sized screens.
 
 ## Importer behaviour and limits
@@ -31,6 +31,6 @@ Project export uses `format: "room-studio-project"`, `version: 1`, room dimensio
 1. Automatic pose-boundary suggestions with user confirmation.
 2. A visual timeline with frame ordering, looping and per-mood preview.
 3. Character facing directions, movement behaviours, collision and interactions.
-4. IndexedDB asset storage, project import, and robust large-project persistence.
+4. IndexedDB asset storage and robust large-project persistence.
 5. Godot-side JSON importer and shared room/character schema.
 6. Browser and Android playtest; verify touch crop selection, large collages, save/export and restore.
