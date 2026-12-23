@@ -436,6 +436,9 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
             ))) {
           return json({ error: "source inspection record failed validation." }, 400);
         }
+        if (hasSourceReview && assessment !== source.relationship && assessment !== "insufficient") {
+          return json({ error: "source inspection assessment must match its declared relationship or be insufficient." }, 400);
+        }
         if (typeof urlValue === "string") {
           try {
             const parsed = new URL(urlValue);
@@ -456,8 +459,10 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
           source_reviewed_by: hasSourceReview ? sourceReviewedBy : null
         });
       }
-      if (body.schema_version === 2 && !sources.some(source => source.reviewed_assessment === "supports")) {
-        return json({ error: "version 2 claims require at least one inspected supporting source." }, 400);
+      if (body.schema_version === 2 && !sources.some(
+        source => source.relationship === "supports" && source.reviewed_assessment === "supports"
+      )) {
+        return json({ error: "version 2 claims require at least one source inspected as supporting." }, 400);
       }
       const sourcesJson = JSON.stringify(sources);
       if (sourcesJson.length > 12000) return json({ error: "source metadata for one claim is too large." }, 413);
