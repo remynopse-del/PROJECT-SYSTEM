@@ -37,3 +37,11 @@ CREATE TABLE IF NOT EXISTS system_world_tick_events (
 
 CREATE INDEX IF NOT EXISTS system_world_tick_events_created_idx
   ON system_world_tick_events(world_id, created_at DESC);
+
+-- Enforce the per-owner world cap inside the database to avoid concurrent-create races.
+CREATE TRIGGER IF NOT EXISTS system_worlds_owner_limit
+BEFORE INSERT ON system_worlds
+WHEN (SELECT COUNT(*) FROM system_worlds WHERE owner_id = NEW.owner_id) >= 3
+BEGIN
+  SELECT RAISE(ABORT, 'world limit reached');
+END;
