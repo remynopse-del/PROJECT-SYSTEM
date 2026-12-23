@@ -18,7 +18,7 @@ The local SQLite ledger remains the authoring and review source of truth. Mobile
 
    `project-system review-source-link --claim-id CLAIM_ID --source-id SOURCE_ID --relationship supports --assessment supports --rationale "The inspected passage directly supports the scoped wording." --reviewer "reviewer-id"`
 
-   `--assessment` may be `supports`, `contradicts`, `context`, or `insufficient`. The assessment describes what the inspected passage establishes. Preserve contradictions; do not relabel or hide them to make a claim pass review.
+   `--assessment` may be `supports`, `contradicts`, `context`, or `insufficient`. The assessment must match the linked relationship or be marked `insufficient`; a contradictory or contextual link can never count as support. Preserve contradictions; do not relabel or hide them to make a claim pass review.
 5. Only after every linked source has an inspection record, mark the claim eligible for mobile retrieval:
 
    `project-system set-claim-review --claim-id CLAIM_ID --status approved --reviewer "reviewer-id"`
