@@ -187,3 +187,8 @@ button:active{transform:translateY(1px)}
 .quest-meter{height:6px;background:#0c1412;border:1px solid #5c694e;border-radius:2px;overflow:hidden}
 .quest-meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,#728b57,#c4bd7d);box-shadow:0 0 8px #a9bd72aa;transition:width .2s}
 @media(max-width:560px){.essence-sockets{gap:5px}.essence-socket{padding:8px 1px 6px}.essence-socket b{width:27px;height:27px}.system-data-grid{gap:5px}}
+
+
+.essence-socket.occupied{border-color:#b9a064;background:linear-gradient(145deg,#3a3524,#202820);box-shadow:inset 0 0 14px #c8a45b20,0 0 10px #bfa25b16}
+.essence-socket.occupied b{color:#f0d18b;border-color:#d4b46f;background:radial-gradient(circle,#c9a65c66,#342e20 72%);box-shadow:0 0 12px #d5b36c55}
+.essence-socket.occupied span{color:#e2ca91}
