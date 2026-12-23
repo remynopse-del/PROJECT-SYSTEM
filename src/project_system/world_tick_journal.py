@@ -7,6 +7,7 @@ snapshot to JSON-compatible mappings before committing them together.
 from __future__ import annotations
 
 import hashlib
+from contextlib import closing
 import json
 import sqlite3
 from pathlib import Path
@@ -47,7 +48,7 @@ class WorldTickJournal:
         return hashlib.sha256(encoded).hexdigest()
 
     def _initialise(self) -> None:
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             db.execute("""
                 CREATE TABLE IF NOT EXISTS world_tick_events (
                     world_id TEXT NOT NULL,
@@ -95,7 +96,7 @@ class WorldTickJournal:
         report_json = self._canonical(report)
         state_json = self._canonical(state)
 
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             db.execute("BEGIN IMMEDIATE")
             try:
                 existing = db.execute(
@@ -172,7 +173,7 @@ class WorldTickJournal:
 
     def load_state(self, world_id: str) -> dict[str, Any] | None:
         """Return the latest committed snapshot, or None for a new world."""
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             row = db.execute(
                 "SELECT state_json FROM world_tick_heads WHERE world_id = ?",
                 (world_id,),
@@ -184,7 +185,7 @@ class WorldTickJournal:
     ) -> list[dict[str, Any]]:
         if after_tick < -1 or not 1 <= limit <= 1000:
             raise WorldTickJournalError("Event cursor or page size is invalid")
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             rows = db.execute(
                 """SELECT tick, request_hash, report_json, state_json,
                           previous_hash, event_hash
@@ -226,7 +227,7 @@ class WorldTickJournal:
             if len(events) < 1000:
                 break
 
-        with self._connect() as db:
+        with closing(self._connect()) as db:
             head = db.execute(
                 "SELECT last_tick, event_hash, state_json FROM world_tick_heads WHERE world_id = ?",
                 (world_id,),
