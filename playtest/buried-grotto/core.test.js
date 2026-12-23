@@ -111,3 +111,31 @@ test("seeded cave generation is repeatable but varies between seeds", () => {
     assert.equal(first.map[y][x], ".");
   }
 });
+
+test("an unseen hostile hit starts combat and preserves that hit exactly once", async () => {
+  const { hostileHitFromExploration } = await import("./core.js");
+  const state = createGameState();
+  state.player.x = 13;
+  state.player.y = 7;
+  state.player.lantern = 0;
+  state.player.noise = 0;
+  const result = hostileHitFromExploration(state, 5);
+  assert.equal(result.combatStarted, true);
+  assert.equal(state.combat.trigger, "hostile_hit_player");
+  assert.equal(state.player.hp, 19);
+  assert.deepEqual(state.combat.committedActionIds, ["action-1"]);
+  assert.equal(state.combat.order[state.combat.turnIndex], "player");
+});
+
+test("tactical movement consumes the player's turn and remains grid-legal", () => {
+  const state = createGameState();
+  state.player.x = 13;
+  state.player.y = 7;
+  beginDetectedCombat(state);
+  assert.equal(state.combat.order[state.combat.turnIndex], "player");
+  const result = playerCombatAction(state, "move-up");
+  assert.equal(result.ok, true);
+  assert.deepEqual([state.player.x, state.player.y], [13, 6]);
+  assert.equal(state.combat.order[state.combat.turnIndex], "player");
+  assert.equal(state.combat.round, 2);
+});
