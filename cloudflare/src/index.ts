@@ -152,6 +152,7 @@ function validWorldSnapshot(value: unknown, initial = false): value is Record<st
       !Number.isInteger(value.tick) || (initial ? value.tick !== -1 : (value.tick as number) < 0) ||
       !Number.isInteger(value.hour) || (value.hour as number) < 0 || (value.hour as number) > 23 ||
       typeof value.location !== "string" || !value.location.trim() || value.location.length > 200 ||
+      (value.world_name !== undefined && (typeof value.world_name !== "string" || !value.world_name.trim() || value.world_name.length > 60)) ||
       !Number.isInteger(value.seasonal_growth_per_1000 ?? 0) ||
       (Number(value.seasonal_growth_per_1000 ?? 0) < -1000) ||
       (Number(value.seasonal_growth_per_1000 ?? 0) > 1000) ||
