@@ -91,3 +91,53 @@ Use original project assets or files whose licences permit the intended game use
 - Validate both manifests and compare animation baselines at 1x pixel scale.
 - Convert the Buried Grotto's current tile data into explicit visual terrain IDs without changing collision or seeded topology.
 - Only then move the browser playtest renderer to imported atlases and mirror the resources in Godot.
+
+
+## Reference study: Core Keeper + Dimraeth
+
+This section records the user's explicit visual direction after inspecting the Core Keeper video sent to the project email and the public Dimraeth press material. Treat both as visual studies, not assets to extract or reproduce.
+
+### Core Keeper — primary visual direction
+
+The emailed file `AD _ Why 4 MILLION Players Are Obsessed With This Indie Masterpiece - CORE KEEPER.mp4` was retrieved from Gmail and inspected. It is a 30.45-second, portrait-format, compressed montage with advertising/watermark overlays, so it is useful for broad visual cues but not a clean source for precise frame tracing.
+
+Carry these qualities into original Buried Grotto art:
+- Strong, readable top-down tile composition with clear walkable ground, walls and resource silhouettes.
+- Dense but organised environmental dressing: small stones, roots, plants, ore, machinery/ruins and props that make spaces feel inhabited.
+- Warm orange/brown underground light against cool blue/green mineral and water accents.
+- Distinct biomes and local palettes; use clusters and value contrast to make paths, hazards, resources and exits legible.
+- Small looping ambient motion for foliage, water, flames, particles and environmental objects.
+- Combat and gathering effects that are brief, high-contrast and readable at phone scale.
+
+### Dimraeth — secondary reference for atmosphere and effects
+
+Official references:
+- [Dimraeth official website](https://dimraeth.com/)
+- [Dimraeth official press kit](https://dimraeth.com/press/)
+- [Dimraeth Steam page and screenshots](https://store.steampowered.com/app/2402680/Dimraeth/)
+- [Mudtek character/art production devlog](https://www.youtube.com/watch?v=r9pYOkwoolg)
+
+Use Dimraeth as a secondary study for:
+- Layered foliage and strong foreground/background depth.
+- Directional shafts of light, soft shadow pooling and selective bloom around magical sources.
+- Dark-violet/cool-blue cavern palettes contrasted with vivid crystal and spell colours.
+- Weighty attack arcs, elemental impacts, ground decals and distinct enemy silhouettes.
+- Environmental storytelling through ancient structures, roots, ruins, paths, props and landmarks.
+- Carefully composed pixel-art scenes where lighting directs the eye without obscuring navigation.
+
+Dimraeth commonly presents a diagonal/isometric view, while Buried Grotto currently uses a top-down layout. Borrow its lighting, composition, material treatment and effects; do not change the game's camera projection just to imitate a reference. If an isometric experiment is ever considered, it must be a separately reviewed prototype because it affects tile geometry, occlusion, collision and pathfinding.
+
+### Combined art direction for Buried Grotto
+
+- **Base language:** Core Keeper-like readable top-down pixel environment, with original tile and prop designs.
+- **Atmosphere:** Dimraeth-like depth, light shafts, shadow layering and selective magical glow, adapted to the existing camera.
+- **Lighting hierarchy:** ambient cave fill < local lantern/torch pools < rare magical/crystal highlights. Keep player, hostile and interactable silhouettes readable in all three.
+- **Palette:** earthy ochres and umbers for ordinary cave materials; restrained teal/blue for water and mineral light; rare saturated magenta/violet for unusual corruption or magic. Avoid making every object glow.
+- **Animation:** short loops with stable pivots; weighted starts/stops; directional attack anticipation, impact and recovery; subtle environmental idle motion.
+- **Maps:** readable paths first, then layered decoration. Use wall/ground edge transitions, clustered props, landmark rooms and distinct resource patches. Keep collision and navigation separate from decorative overlays.
+- **Mobile performance:** cap simultaneous particles and lights, use pooled effects, prefer small sprite animations over expensive per-object shader effects, and provide a reduced-effects option.
+- **Gameplay separation:** visuals never change enemy detection, damage, stats, drop rates, progression, or book-grounded descriptions.
+
+### Asset-use boundary
+
+The emailed Core Keeper video and Dimraeth public screenshots/videos are inspiration and analysis references only. Do not copy, rip, trace, republish, or ship their sprites, tiles, UI, maps, sound, animation frames, logos or other proprietary content. Make new assets with our own silhouettes, tile shapes, palettes, effects and layouts. Check the licence and provenance of any third-party tool or asset before using it in a shipped build.
