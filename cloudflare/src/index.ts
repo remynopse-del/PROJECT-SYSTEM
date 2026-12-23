@@ -323,7 +323,7 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     }, 201);
   }
 
-  const worldEventsMatch = path.match(/^\\/v1\\/mobile\\/worlds\\/([0-9a-f-]{36})\\/events$/i);
+  const worldEventsMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})\/events$/i);
   if (request.method === "GET" && worldEventsMatch) {
     const worldId = worldEventsMatch[1];
     const owned = await env.DB.prepare(
@@ -350,7 +350,7 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     })) });
   }
 
-  const worldControlMatch = path.match(/^\\/v1\\/mobile\\/worlds\\/([0-9a-f-]{36})\\/(pause|resume)$/i);
+  const worldControlMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})\/(pause|resume)$/i);
   if (request.method === "POST" && worldControlMatch) {
     if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
     const worldId = worldControlMatch[1], action = worldControlMatch[2];
@@ -373,7 +373,7 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     return json({ world_id: worldId, status: action === "resume" ? "active" : "paused" });
   }
 
-  const worldMatch = path.match(/^\\/v1\\/mobile\\/worlds\\/([0-9a-f-]{36})$/i);
+  const worldMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})$/i);
   if (request.method === "GET" && worldMatch) {
     const world = await env.DB.prepare(
       "SELECT world_id, status, snapshot_json, tick_interval_seconds, last_tick, next_tick_at, " +
@@ -570,7 +570,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
     });
   }
 
-  const worldCompleteMatch = url.pathname.match(/^\\/v1\\/world-ticks\\/([0-9a-f-]{36})\\/complete$/i);
+  const worldCompleteMatch = url.pathname.match(/^\/v1\/world-ticks\/([0-9a-f-]{36})\/complete$/i);
   if (request.method === "POST" && worldCompleteMatch) {
     const worldId = worldCompleteMatch[1];
     const body = await bodyObject(request, MAX_WORLD_BODY_BYTES);
@@ -686,7 +686,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
     });
   }
 
-  const worldFailMatch = url.pathname.match(/^\\/v1\\/world-ticks\\/([0-9a-f-]{36})\\/fail$/i);
+  const worldFailMatch = url.pathname.match(/^\/v1\/world-ticks\/([0-9a-f-]{36})\/fail$/i);
   if (request.method === "POST" && worldFailMatch) {
     const body = await bodyObject(request);
     if (!body || typeof body.worker_id !== "string" || !body.worker_id.trim()) {
