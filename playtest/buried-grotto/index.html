@@ -46,17 +46,51 @@
     </section>
 
     <aside class="side-panel">
-      <section class="card status-card">
-        <div class="card-title"><h2>Adventurer status</h2><span id="rank">NORMAL</span></div>
-        <div class="stat-line"><span>Health</span><strong id="health-text">24 / 24</strong></div>
-        <div class="meter"><span id="health-bar" class="health-fill"></span></div>
-        <div class="stat-line"><span>Mana</span><strong id="mana-text">8 / 8</strong></div>
-        <div class="meter"><span id="mana-bar" class="mana-fill"></span></div>
-        <div class="stat-grid">
-          <div><small>Essences</small><strong id="essences">0 / 4</strong></div>
-          <div><small>World tick</small><strong id="tick">0</strong></div>
+      <section class="card status-card system-status">
+        <div class="system-window-heading">
+          <span class="system-kicker">✧ SYSTEM RECORD ✧</span>
+          <span id="rank" class="rank-seal">NORMAL</span>
         </div>
-        <p class="fine-print">Progression is intentionally slow. No enemy level-scaling is applied.</p>
+        <div class="character-heading">
+          <div class="character-sigil">✦</div>
+          <div><h2>Adventurer</h2><p id="character-subtitle">Unregistered · Rank Normal</p></div>
+        </div>
+        <div class="system-rule"></div>
+        <div class="resource-block">
+          <div class="stat-line"><span><i class="resource-gem health-gem"></i> Health</span><strong id="health-text">24 / 24</strong></div>
+          <div class="meter system-meter"><span id="health-bar" class="health-fill"></span></div>
+          <div class="stat-line"><span><i class="resource-gem mana-gem"></i> Mana</span><strong id="mana-text">8 / 8</strong></div>
+          <div class="meter system-meter"><span id="mana-bar" class="mana-fill"></span></div>
+        </div>
+        <div class="system-data-grid">
+          <div><small>Movement speed</small><strong id="speed-value">6</strong></div>
+          <div><small>World cycle</small><strong id="tick">0</strong></div>
+          <div><small>Lantern</small><strong id="lantern-value">Lit</strong></div>
+          <div><small>Level</small><strong>Unassigned</strong></div>
+        </div>
+        <p class="system-footnote">Attributes and level have not been established. Advancement is earned through play; hostile statistics do not scale with the player.</p>
+      </section>
+
+      <section class="card essence-card">
+        <div class="card-title"><h2>Essence Configuration</h2><span id="essences">0 / 4</span></div>
+        <p class="panel-subtitle">Four essence slots · awaiting discovery</p>
+        <div class="essence-sockets" aria-label="Four empty essence slots">
+          <div class="essence-socket"><b>Ⅰ</b><span>Empty</span></div>
+          <div class="essence-socket"><b>Ⅱ</b><span>Empty</span></div>
+          <div class="essence-socket"><b>Ⅲ</b><span>Empty</span></div>
+          <div class="essence-socket"><b>Ⅳ</b><span>Empty</span></div>
+        </div>
+        <p class="system-footnote">No essence has been assigned in this prototype. Slots are not filled automatically.</p>
+      </section>
+
+      <section class="card quest-card">
+        <div class="card-title"><h2>Active Directive</h2><span class="quest-status">IN PROGRESS</span></div>
+        <h3>Buried Grotto Survey</h3>
+        <p class="panel-subtitle">A local exploration record. Not a book-canon quest.</p>
+        <div class="quest-objective"><span>Recover cave materials</span><strong id="quest-materials">0 / 8</strong></div>
+        <div class="quest-meter"><span id="quest-materials-bar"></span></div>
+        <div class="quest-objective"><span>Hostile specimen</span><strong id="quest-threat">Unresolved</strong></div>
+        <div class="quest-objective"><span>Eastern exit distance</span><strong id="quest-exit">60 tiles</strong></div>
       </section>
 
       <section id="combat-card" class="card combat-card hidden">
