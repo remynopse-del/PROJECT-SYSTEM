@@ -105,6 +105,19 @@ class KnowledgeStore:
                 (query, limit)).fetchall()
         return [dict(row) for row in rows]
 
+    def search_reviewed_claims(self, query: str, limit: int = 20) -> list[dict]:
+        """Search only claims explicitly approved after source-link inspection."""
+        if not query.strip():
+            raise ValueError("Search query cannot be empty")
+        if not 1 <= limit <= 100:
+            raise ValueError("Limit must be between 1 and 100")
+        with self._connect() as db:
+            rows = db.execute("""SELECT c.* FROM claims_fts f
+                JOIN claims c ON c.claim_id = f.claim_id
+                WHERE claims_fts MATCH ? AND c.review_status = 'approved'
+                ORDER BY rank LIMIT ?""", (query, limit)).fetchall()
+        return [dict(row) for row in rows]
+
     def add_source(self, source: Source) -> bool:
         with self._connect() as db:
             cursor = db.execute("""INSERT OR IGNORE INTO sources
