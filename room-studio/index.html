@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Room Studio — Character & Room Editor</title>
+<style>
+:root{color-scheme:dark;--bg:#111820;--panel:#1b2732;--line:#344554;--ink:#edf4f8;--muted:#9fb0bd;--accent:#86d5bd;--gold:#f1c77b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:auto;min-height:58px;padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#151f28;position:sticky;top:0;z-index:5}
+h1{font-size:17px;margin:0}small,.muted{color:var(--muted)}button,.filebtn,select,input{font:inherit;color:var(--ink);background:#263541;border:1px solid #435766;border-radius:9px;padding:9px 11px}button,.filebtn{cursor:pointer}button:hover,.filebtn:hover{border-color:var(--accent)}button.primary{background:#245747;border-color:#3d8a70}button.active{outline:2px solid var(--accent)}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:calc(100vh - 58px)}aside{padding:14px;border-right:1px solid var(--line);background:#17222b;display:flex;flex-direction:column;gap:13px}
+section{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0}
+label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}input[type=file]{width:100%;font-size:12px}input[type=number]{width:76px}select{width:100%}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.row>*{flex:1}.row button{flex:initial}.help{font-size:11px;color:var(--muted);line-height:1.45}
+main{min-width:0;padding:14px;display:flex;flex-direction:column;gap:12px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar .spacer{flex:1}
+.viewport{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#0b1117;min-height:360px;height:calc(100vh - 180px);touch-action:pan-x pan-y}
+#room{display:block;background:#263d3d;image-rendering:pixelated;touch-action:pan-x pan-y}
+.character-list{display:flex;flex-direction:column;gap:6px}.char-item{display:flex;align-items:center;gap:8px;padding:7px;border-radius:8px;background:#24323d;cursor:pointer}.char-item.selected{outline:1px solid var(--accent)}.char-item canvas{width:42px;height:42px;object-fit:contain;background:#111a20;border-radius:6px}.char-item span{flex:1}
+.preview{width:100%;height:90px;object-fit:contain;background:#101820;border:1px solid var(--line);border-radius:8px;image-rendering:pixelated}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}aside section:first-child{grid-column:1/-1}main{padding:9px}.viewport{height:62vh;min-height:330px}header{position:relative}}
+</style>
+</head>
+<body>
+<header><div><h1>Room Studio</h1><small>Standalone room editor · built for later PROJECT SYSTEM integration</small></div><div class="row" style="flex:initial"><button id="saveBtn">Save room</button><button id="exportBtn" class="primary">Export project</button></div></header>
+<div class="layout">
+<aside>
+<section><h2>Room</h2><label>Background image<input id="bgFile" type="file" accept="image/*"></label><div class="row"><button id="bgForest">Forest</button><button id="bgNight">Night</button><button id="bgPlain">Plain</button></div><div class="row"><label>Width (px)<input id="roomW" type="number" min="800" max="8000" step="100" value="2400"></label><label>Height (px)<input id="roomH" type="number" min="500" max="5000" step="100" value="1400"></label></div><button id="resizeRoom">Resize room</button><p class="help">Scroll around the large room. Drag a character to reposition it. Background and character images stay in this browser unless you export the project.</p></section>
+<section><h2>Add a character</h2><label>Character name<input id="charName" value="New character" maxlength="32"></label><label>Pose collage / sprite sheet<input id="spriteFile" type="file" accept="image/*"></label><div class="row"><label>Columns<input id="cols" type="number" min="1" max="32" value="4"></label><label>Rows<input id="rows" type="number" min="1" max="32" value="4"></label></div><button id="sliceBtn" class="primary">Split collage & add</button><p class="help">Best results: evenly spaced frames on a transparent background. Set rows and columns to match the sheet. This first importer uses a regular grid; it does not yet infer irregular pose boundaries automatically.</p><img id="sheetPreview" class="preview" alt="Uploaded sheet preview"><div class="row"><label>Preview frame rate<input id="fps" type="number" min="1" max="24" value="8"></label><button id="playPreview">Preview</button></div></section>
+<section><h2>Characters in room</h2><div id="characterList" class="character-list"><span class="muted">No characters yet. Upload a collage above.</span></div></section>
+<section><h2>Selected character</h2><label>Name<input id="selectedName" placeholder="Select a character"></label><label>Mood / animation<select id="mood"><option value="idle">Idle</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="angry">Angry</option><option value="sleepy">Sleepy</option><option value="surprised">Surprised</option></select></label><p class="help">Mood slots initially map to different portions of the uploaded frames. You can change the frame range in a later animation editor; the first build provides basic mood cycling and idle fallback.</p><div class="row"><button id="smaller">− Size</button><button id="bigger">+ Size</button><button id="removeChar">Remove</button></div></section>
+</aside>
+<main>
+<div class="toolbar"><button id="zoomOut">−</button><button id="zoomIn">+</button><button id="centerRoom">Center room</button><span id="roomInfo" class="muted">2400 × 1400 room</span><span class="spacer"></span><span class="muted">Drag characters · scroll to explore</span></div>
+<div class="viewport" id="viewport"><canvas id="room" width="2400" height="1400"></canvas></div>
+<p class="help">Room Studio prototype 0.1 · Local-first. Export creates a JSON project file containing uploaded images as data URLs, room dimensions, character positions, frame grids and mood settings.</p>
+</main>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), canvas=$('room'),ctx=canvas.getContext('2d'),view=$('viewport');
+let W=2400,H=1400,zoom=.55,bg=null,bgKind='forest',chars=[],selected=null,drag=null,previewFrames=[],previewTimer=null;
+const palettes={forest:['#23483f','#315f4b','#63805a','#b4a36c'],night:['#111c38','#1e3150','#394f6c','#8193a7'],plain:['#34424d','#42525d','#52636c','#75818a']};
+function paintBackground(){ctx.fillStyle=palettes[bgKind][0];ctx.fillRect(0,0,W,H);if(bg){ctx.drawImage(bg,0,0,W,H)}else{const p=palettes[bgKind];ctx.fillStyle=p[1];ctx.fillRect(0,H*.66,W,H*.34);ctx.fillStyle=p[2];for(let i=0;i<16;i++){let x=(i*197)%W;ctx.beginPath();ctx.arc(x, H*.22+(i%4)*35, 90+(i%3)*28,0,Math.PI*2);ctx.fill()}ctx.fillStyle=p[3];ctx.fillRect(0,H*.65,W,10);ctx.globalAlpha=.15;for(let x=0;x<W;x+=100){ctx.fillRect(x,0,1,H)}ctx.globalAlpha=1}}
+function frameFor(c){let mood=c.mood||'idle',range=c.moods[mood]||c.moods.idle||[0,c.frames.length-1],count=Math.max(1,range[1]-range[0]+1);return range[0]+(Math.floor(performance.now()/1000*c.fps)%count)}
+function draw(){canvas.width=W;canvas.height=H;ctx.imageSmoothingEnabled=false;paintBackground();for(const c of chars){let f=c.frames[frameFor(c)]||c.frames[0];if(!f)continue;let w=c.width,h=c.height;ctx.save();ctx.globalAlpha=c.id===selected?.96:1;ctx.drawImage(f,c.x-w/2,c.y-h,w,h);if(c.id===selected){ctx.strokeStyle='#8de2c8';ctx.lineWidth=3;ctx.strokeRect(c.x-w/2,c.y-h,w,h)}ctx.restore()}requestAnimationFrame(draw)}
+function setZoom(z){zoom=Math.max(.2,Math.min(1.2,z));canvas.style.width=(W*zoom)+'px';canvas.style.height=(H*zoom)+'px'}
+function updateRoom(){W=Math.max(800,+$('roomW').value||2400);H=Math.max(500,+$('roomH').value||1400);canvas.width=W;canvas.height=H;$('roomInfo').textContent=W+' × '+H+' room';setZoom(zoom)}
+function loadImage(file){return new Promise((res,rej)=>{let im=new Image(),url=URL.createObjectURL(file);im.onload=()=>{URL.revokeObjectURL(url);res(im)};im.onerror=rej;im.src=url})}
+function imageDataURL(img){let c=document.createElement('canvas');c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;c.getContext('2d').drawImage(img,0,0);return c.toDataURL('image/png')}
+$('bgFile').onchange=async e=>{if(e.target.files[0]){bg=await loadImage(e.target.files[0]);bgKind='custom'}};
+['bgForest','bgNight','bgPlain'].forEach((id,i)=>$(id).onclick=()=>{bg=null;bgKind=['forest','night','plain'][i]});
+$('resizeRoom').onclick=()=>{updateRoom();chars.forEach(c=>{c.x=Math.min(c.x,W);c.y=Math.min(c.y,H)})};
+let sheet=null;$('spriteFile').onchange=async e=>{if(e.target.files[0]){sheet=await loadImage(e.target.files[0]);$('sheetPreview').src=imageDataURL(sheet)}};
+function buildMoods(n,rows){let chunk=Math.max(1,Math.ceil(n/6)),out={};['idle','happy','sad','angry','sleepy','surprised'].forEach((m,i)=>{let a=Math.min(n-1,i*chunk),b=Math.min(n-1,(i+1)*chunk-1);out[m]=[a,b]});out.idle=[0,n-1];return out}
+$('sliceBtn').onclick=async()=>{if(!sheet){alert('Upload a pose collage first.');return}let cols=Math.max(1,Math.min(32,+$('cols').value||4)),rows=Math.max(1,Math.min(32,+$('rows').value||4)),fw=Math.floor(sheet.width/cols),fh=Math.floor(sheet.height/rows),frames=[];if(!fw||!fh)return;for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let c=document.createElement('canvas');c.width=fw;c.height=fh;c.getContext('2d').drawImage(sheet,x*fw,y*fh,fw,fh,0,0,fw,fh);let im=new Image();im.src=c.toDataURL('image/png');await im.decode();frames.push(im)}let name=$('charName').value.trim()||'Character';let c={id:crypto.randomUUID(),name,frames,moods:buildMoods(frames.length,rows),mood:'idle',fps:Math.max(1,+$('fps').value||8),x:W/2+(chars.length%5)*90,y:H*.72+(chars.length%3)*30,width:Math.max(40,Math.min(150,fw*2)),height:Math.max(50,Math.min(180,fh*2)),frameW:fw,frameH:fh,cols,rows};chars.push(c);selected=c.id;renderList();syncSelected()};
+function renderList(){$('characterList').innerHTML='';if(!chars.length){$('characterList').textContent='No characters yet. Upload a collage above.';return}chars.forEach(c=>{let d=document.createElement('div');d.className='char-item'+(c.id===selected?' selected':'');let thumb=document.createElement('canvas');thumb.width=thumb.height=48;let t=thumb.getContext('2d'),f=c.frames[0];t.drawImage(f,0,0,48,48);let s=document.createElement('span');s.textContent=c.name;d.append(thumb,s);d.onclick=()=>{selected=c.id;renderList();syncSelected()};$('characterList').append(d)})}
+function current(){return chars.find(c=>c.id===selected)}
+function syncSelected(){let c=current();$('selectedName').value=c?.name||'';$('mood').value=c?.mood||'idle'}
+$('selectedName').onchange=()=>{let c=current();if(c){c.name=$('selectedName').value;renderList()}};
+$('mood').onchange=()=>{let c=current();if(c)c.mood=$('mood').value};
+$('smaller').onclick=()=>{let c=current();if(c){c.width*=.85;c.height*=.85}};
+$('bigger').onclick=()=>{let c=current();if(c){c.width*=1.15;c.height*=1.15}};
+$('removeChar').onclick=()=>{chars=chars.filter(c=>c.id!==selected);selected=chars[0]?.id||null;renderList();syncSelected()};
+$('zoomIn').onclick=()=>setZoom(zoom*1.15);$('zoomOut').onclick=()=>setZoom(zoom/1.15);$('centerRoom').onclick=()=>{view.scrollLeft=(W*zoom-view.clientWidth)/2;view.scrollTop=(H*zoom-view.clientHeight)/2};
+function pos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+canvas.addEventListener('pointerdown',e=>{let p=pos(e);for(let i=chars.length-1;i>=0;i--){let c=chars[i];if(Math.abs(p.x-c.x)<c.width/2&&p.y<c.y&&p.y>c.y-c.height){selected=c.id;drag={id:c.id,dx:p.x-c.x,dy:p.y-c.y};canvas.setPointerCapture(e.pointerId);renderList();syncSelected();break}}});
+canvas.addEventListener('pointermove',e=>{if(drag){let p=pos(e),c=chars.find(x=>x.id===drag.id);if(c){c.x=Math.max(0,Math.min(W,p.x-drag.dx));c.y=Math.max(c.height,Math.min(H,p.y-drag.dy))}}});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+function serialise(){return {format:'room-studio-project',version:1,room:{width:W,height:H,background:bg?imageDataURL(bg):null,backgroundPreset:bgKind},characters:chars.map(c=>({id:c.id,name:c.name,frames:c.frames.map(imageDataURL),moods:c.moods,mood:c.mood,fps:c.fps,x:c.x,y:c.y,width:c.width,height:c.height,frameW:c.frameW,frameH:c.frameH,cols:c.cols,rows:c.rows}))}}
+function saveBlob(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('exportBtn').onclick=()=>saveBlob(new Blob([JSON.stringify(serialise())],{type:'application/json'}),'room-studio-project.json');
+$('saveBtn').onclick=()=>{try{localStorage.setItem('room-studio-autosave',JSON.stringify(serialise()));alert('Room saved in this browser. Use Export project for a portable backup.')}catch(e){alert('Browser storage is full. Export the project instead.')}};
+function restore(){let raw=localStorage.getItem('room-studio-autosave');if(!raw)return;try{importProject(JSON.parse(raw))}catch(e){console.warn('Could not restore autosave',e)}}
+async function fromData(url){return new Promise((res,rej)=>{let i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url})}
+async function importProject(p){if(p.format!=='room-studio-project')throw Error('Not a Room Studio project');W=p.room.width;H=p.room.height;$('roomW').value=W;$('roomH').value=H;bg=p.room.background?await fromData(p.room.background):null;bgKind=p.room.backgroundPreset||'plain';chars=[];for(let c of p.characters){let frames=[];for(let f of c.frames)frames.push(await fromData(f));chars.push({...c,frames})}selected=chars[0]?.id||null;updateRoom();renderList();syncSelected()}
+$('playPreview').onclick=()=>{if(previewTimer){clearInterval(previewTimer);previewTimer=null;$('playPreview').textContent='Preview';return}if(!sheet){alert('Upload a collage first.');return}let cols=Math.max(1,+$('cols').value||4),rows=Math.max(1,+$('rows').value||4),fw=Math.floor(sheet.width/cols),fh=Math.floor(sheet.height/rows),frames=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let c=document.createElement('canvas');c.width=fw;c.height=fh;c.getContext('2d').drawImage(sheet,x*fw,y*fh,fw,fh,0,0,fw,fh);frames.push(c)}let i=0,pc=$('sheetPreview'),c=document.createElement('canvas');c.width=fw;c.height=fh;pc.replaceWith(c);c.id='sheetPreview';c.className='preview';previewTimer=setInterval(()=>{let g=c.getContext('2d');g.clearRect(0,0,fw,fh);g.drawImage(frames[i++%frames.length],0,0)},1000/Math.max(1,+$('fps').value||8));$('playPreview').textContent='Stop preview'};
+restore();setZoom(zoom);renderList();syncSelected();requestAnimationFrame(draw);
+})();
+</script>
+</body></html>
