@@ -17,30 +17,37 @@ function tileAt(x,y){return state.map[y]?.[x] ?? "#"}
 
 function drawFloor(x,y){
   const variant=state.floor[y][x];
-  const colors=["#51463d","#574a40","#4d443d","#594b40"];
-  rect(x*tile,y*tile,tile,tile,colors[variant]);
-  rect(x*tile+2,y*tile+2,28,28,"#ffffff06");
+  const colors=["#694a36","#76523a","#604635","#805a3d"];
+  const base=colors[variant];
+  rect(x*tile,y*tile,tile,tile,base);
+  rect(x*tile+1,y*tile+1,30,30,"#d59a6330");
+  rect(x*tile,y*tile+29,tile,3,"#2a211c55");
   const seed=(x*73+y*131+state.seed)>>>0;
-  for(let i=0;i<3;i++){
-    const px=x*tile+4+((seed>>(i*4))&19), py=y*tile+5+((seed>>(i*5+3))&18);
-    rect(px,py,2,2,i===0?"#75635455":"#241f1b55");
+  for(let i=0;i<8;i++){
+    const px=x*tile+3+((seed>>(i*3%24))&25), py=y*tile+3+((seed>>(i*5%24))&24);
+    const color=i%3===0?"#b47b4b55":i%3===1?"#38282055":"#d2a06a35";
+    rect(px,py,i%2?2:3,2,color);
   }
-  rect(x*tile,y*tile+30,tile,2,"#241f1b22");
+  if((x+y)%3===0){rect(x*tile+5,y*tile+12,8,2,"#a67a4e55");rect(x*tile+18,y*tile+22,7,2,"#35261f55");}
+  rect(x*tile+1,y*tile+1,30,1,"#d6a16b22");
 }
 function drawWall(x,y){
-  rect(x*tile,y*tile,tile,tile,"#333b39");
-  rect(x*tile+1,y*tile+1,30,13,"#60645c");
-  rect(x*tile+2,y*tile+15,28,14,"#4c5550");
-  rect(x*tile+4,y*tile+3,10,2,"#818073");
-  rect(x*tile+17,y*tile+17,10,2,"#778078");
-  rect(x*tile+15,y*tile+1,2,13,"#252d2b");
-  rect(x*tile+1,y*tile+14,30,2,"#252d2b");
+  rect(x*tile,y*tile,tile,tile,"#211e1b");
+  rect(x*tile+1,y*tile+1,30,13,"#594537");
+  rect(x*tile+2,y*tile+15,28,14,"#3f342d");
+  rect(x*tile+4,y*tile+3,10,2,"#8a6849");
+  rect(x*tile+17,y*tile+17,10,2,"#70513b");
+  rect(x*tile+15,y*tile+1,2,13,"#2b241f");
+  rect(x*tile+1,y*tile+14,30,2,"#2a211c");
+  rect(x*tile+3,y*tile+25,8,3,"#6b4c38");
+  rect(x*tile+23,y*tile+4,5,4,"#302720");
 }
 function drawWater(x,y,time){
-  rect(x*tile,y*tile,tile,tile,"#243f43");
-  rect(x*tile+3,y*tile+5,11,3,"#5b9290");
-  rect(x*tile+17,y*tile+19,9,2,"#4d7777");
-  rect(x*tile+((Math.floor(time/450)+x*3)%22)+3,y*tile+12,4,2,"#86b5a0");
+  rect(x*tile,y*tile,tile,tile,"#1d4545");
+  rect(x*tile+3,y*tile+5,11,3,"#4f8e83");
+  rect(x*tile+17,y*tile+19,9,2,"#3c7770");
+  rect(x*tile+((Math.floor(time/450)+x*3)%22)+3,y*tile+12,4,2,"#a1d0a0");
+  rect(x*tile+5,y*tile+25,8,2,"#315e58");
 }
 function drawResource(item,time){
   if(item.collected)return;
@@ -60,15 +67,21 @@ function drawResource(item,time){
 function drawDecoration(item,time){
   const x=item.x*tile,y=item.y*tile;
   if(item.kind==="mushroom"){
-    rect(x+14,y+16,4,10,"#a18b70");rect(x+10,y+13,12,5,"#a75f57");
-    rect(x+12,y+11,8,3,"#d18b6e");rect(x+13,y+13,2,2,"#f0d6ad");
+    rect(x+14,y+16,4,10,"#a18b70");rect(x+10,y+13,12,5,"#a94f3e");
+    rect(x+12,y+11,8,3,"#d77c4f");rect(x+13,y+13,2,2,"#f7d7a1");
+    rect(x+9,y+15,3,2,"#7d392f");rect(x+20,y+15,3,2,"#7d392f");
+  }else if(item.kind==="torch"){
+    const flicker=Math.sin(time/83+item.x*4)*2;
+    rect(x+14,y+12,4,15,"#6a4430");rect(x+11,y+21,10,4,"#3b3027");
+    rect(x+13,y+6+flicker,6,8,"#e18a3e");rect(x+14,y+4+flicker,4,7,"#ffd47a");
+    rect(x+15,y+7+flicker,2,4,"#fff0b1");
   }else{
-    const pulse=0.65+Math.sin(time/500+item.x)*.2;
-    const g=ctx.createRadialGradient(x+16,y+16,1,x+16,y+16,17);
-    g.addColorStop(0,`rgba(116,187,173,${pulse*.38})`);g.addColorStop(1,"#00000000");
-    ctx.fillStyle=g;ctx.fillRect(x,y,tile,tile);
-    rect(x+13,y+8,6,17,"#6c9c8a");rect(x+10,y+13,12,7,"#b6d4a4");
-    rect(x+14,y+11,4,10,"#e1e4b8");
+    const pulse=0.7+Math.sin(time/500+item.x)*.2;
+    const g=ctx.createRadialGradient(x+16,y+16,1,x+16,y+16,22);
+    g.addColorStop(0,`rgba(94,220,190,${pulse*.5})`);g.addColorStop(1,"#00000000");
+    ctx.fillStyle=g;ctx.fillRect(x-6,y-6,tile+12,tile+12);
+    rect(x+13,y+8,6,17,"#4b9b8d");rect(x+10,y+13,12,7,"#8ddac0");
+    rect(x+14,y+11,4,10,"#e1f6cf");rect(x+8,y+18,3,3,"#4c8e7a");
   }
 }
 function drawExit(){
@@ -78,42 +91,52 @@ function drawExit(){
 }
 function drawPlayer(time){
   const x=state.player.x*tile,y=state.player.y*tile;
-  rect(x+8,y+23,16,5,"#1a1d1b66");
-  rect(x+10,y+13,12,14,"#455c63");rect(x+8,y+18,16,8,"#31484d");
-  rect(x+11,y+7,10,10,"#d2a77d");rect(x+10,y+4,12,5,"#4a3730");
-  rect(x+9,y+11,3,5,"#4b3831");rect(x+14,y+10,2,2,"#211f1b");
-  rect(x+22,y+15,4,4,"#b4a36c");rect(x+23,y+12,3,4,"#f2d98a");
-  if(Math.sin(time/160)>0.6)rect(x+24,y+10,2,2,"#fff1b5");
+  rect(x+7,y+24,18,5,"#120f0d88");
+  rect(x+10,y+17,5,11,"#46342e");rect(x+18,y+17,5,11,"#46342e");
+  rect(x+8,y+12,16,13,"#465b54");rect(x+10,y+15,12,10,"#59796a");
+  rect(x+7,y+14,5,9,"#7b4f69");rect(x+20,y+14,5,9,"#7b4f69");
+  rect(x+10,y+7,12,10,"#d19a70");rect(x+9,y+4,14,7,"#503c4d");
+  rect(x+11,y+2,10,5,"#6f4a68");rect(x+13,y+9,2,2,"#241e20");rect(x+19,y+9,2,2,"#241e20");
+  rect(x+22,y+15,5,5,"#c47b42");rect(x+23,y+12,4,5,"#f4c56e");
+  rect(x+24,y+11,2,3,"#fff0b3");
+  if(Math.sin(time/130)>0.5)rect(x+26,y+10,2,2,"#fff8d6");
 }
 function drawMandrake(time){
   if(!state.monster.alive)return;
   const x=state.monster.x*tile,y=state.monster.y*tile;
-  rect(x+8,y+23,17,5,"#171d19aa");
-  rect(x+12,y+12,10,15,"#566f42");rect(x+8,y+15,17,7,"#70894d");
-  rect(x+11,y+7,13,10,"#b47a60");rect(x+13,y+5,9,7,"#d09a72");
-  rect(x+15,y+9,2,2,"#2b2421");rect(x+21,y+9,2,2,"#2b2421");
-  rect(x+5,y+17,7,3,"#788f4d");rect(x+1,y+18,6,2,"#647e45");
-  rect(x+21,y+18,7,3,"#788f4d");rect(x+26,y+20,5,2,"#647e45");
-  rect(x+14,y+24,3,6,"#6d5b42");rect(x+20,y+24,3,6,"#6d5b42");
-  if(state.mode==="combat"&&Math.floor(time/250)%2===0)rect(x+10,y+3,16,2,"#d18a68");
+  rect(x+6,y+24,21,5,"#100e0b99");
+  rect(x+12,y+13,10,15,"#4f7139");rect(x+8,y+16,17,7,"#6e9148");
+  rect(x+10,y+8,14,11,"#a95b42");rect(x+12,y+5,11,8,"#d18454");
+  rect(x+14,y+9,2,2,"#2a201c");rect(x+21,y+9,2,2,"#2a201c");
+  rect(x+5,y+16,8,3,"#78984a");rect(x+1,y+18,7,2,"#587b3e");
+  rect(x+21,y+17,7,3,"#78984a");rect(x+26,y+20,5,2,"#587b3e");
+  rect(x+13,y+24,3,6,"#72543b");rect(x+20,y+24,3,6,"#72543b");
+  rect(x+15,y+3,5,3,"#e2b06b");rect(x+17,y+1,2,3,"#f4d28b");
+  if(state.mode==="combat"&&Math.floor(time/220)%2===0)rect(x+8,y+3,17,2,"#db9870");
 }
 function drawLighting(time){
-  const px=state.player.x*tile+16,py=state.player.y*tile+16;
-  const radius=state.mode==="combat"?145:190;
-  const light=ctx.createRadialGradient(px,py,18,px,py,radius);
-  light.addColorStop(0,"rgba(5,8,10,0)");
-  light.addColorStop(.55,"rgba(5,8,10,.12)");
-  light.addColorStop(1,"rgba(5,8,10,.77)");
-  ctx.fillStyle=light;ctx.fillRect(0,0,width,height);
-  for(const d of state.decorations.filter(x=>x.kind==="crystal")){
-    const cx=d.x*tile+16,cy=d.y*tile+16;
-    const g=ctx.createRadialGradient(cx,cy,1,cx,cy,54);
-    g.addColorStop(0,"rgba(117,190,169,.15)");g.addColorStop(1,"rgba(117,190,169,0)");
-    ctx.fillStyle=g;ctx.fillRect(cx-55,cy-55,110,110);
+  rect(0,0,width,height,"rgba(10,7,5,.28)");
+  ctx.save();ctx.globalCompositeOperation="lighter";
+  const lights=[
+    {x:state.player.x*tile+25,y:state.player.y*tile+17,r:185,color:"rgba(255,170,83,.27)"},
+    ...state.decorations.filter(d=>d.kind==="torch").map(d=>({x:d.x*tile+16,y:d.y*tile+12,r:125,color:"rgba(255,153,62,.22)"})),
+    ...state.decorations.filter(d=>d.kind==="crystal").map(d=>({x:d.x*tile+16,y:d.y*tile+16,r:105,color:"rgba(70,224,190,.22)"})),
+  ];
+  for(const source of lights){
+    const g=ctx.createRadialGradient(source.x,source.y,2,source.x,source.y,source.r);
+    g.addColorStop(0,source.color);g.addColorStop(.35,source.color.replace(/\.\d+\)$/, ".08)"));g.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=g;ctx.fillRect(source.x-source.r,source.y-source.r,source.r*2,source.r*2);
   }
-  const vignette=ctx.createRadialGradient(width/2,height/2,110,width/2,height/2,460);
-  vignette.addColorStop(0,"#00000000");vignette.addColorStop(1,"#080c0d66");
+  ctx.restore();
+  const vignette=ctx.createRadialGradient(width/2,height/2,100,width/2,height/2,460);
+  vignette.addColorStop(0,"#00000000");vignette.addColorStop(1,"#070807b8");
   ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
+  for(let i=0;i<18;i++){
+    const seed=(i*7919+state.seed)>>>0;
+    const px=(seed%width),py=((seed>>>8)%height);
+    const drift=(time/90+i*17)%16;
+    rect(px+(i%3)-1,py+drift,2,2,i%4===0?"#f1c97b99":"#9fd5a477");
+  }
 }
 function draw(time){
   rect(0,0,width,height,"#202a27");
