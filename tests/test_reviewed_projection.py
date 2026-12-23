@@ -146,3 +146,32 @@ def test_claim_cannot_be_approved_when_no_inspected_source_supports_it(tmp_path)
     store.review_source_link(claim.claim_id, source.source_id, "contradicts", "contradicts", "The section states the opposite.", "reviewer")
     with pytest.raises(ValueError, match="At least one inspected source must support"):
         store.set_claim_review(claim.claim_id, "approved", "reviewer")
+
+
+def test_source_assessment_cannot_reverse_its_linked_relationship(tmp_path):
+    store = KnowledgeStore(tmp_path / "knowledge.db")
+    claim = Claim("A claim with explicitly linked evidence")
+    store.add_claim(claim)
+    source = Source(title="Counter-source", url="https://example.org/counter")
+    store.add_source(source)
+    store.link_source(claim.claim_id, source.source_id, "contradicts", "section 2")
+    with pytest.raises(ValueError, match="match the linked relationship"):
+        store.review_source_link(
+            claim.claim_id, source.source_id, "contradicts", "supports",
+            "This deliberately mismatched assessment must be rejected.", "reviewer",
+        )
+
+
+def test_contradictory_link_cannot_satisfy_support_approval_gate(tmp_path):
+    store = KnowledgeStore(tmp_path / "knowledge.db")
+    claim = Claim("A claim with no actual supporting assessment")
+    store.add_claim(claim)
+    source = Source(title="Counter-source", url="https://example.org/counter")
+    store.add_source(source)
+    store.link_source(claim.claim_id, source.source_id, "contradicts", "section 2")
+    store.review_source_link(
+        claim.claim_id, source.source_id, "contradicts", "contradicts",
+        "The inspected passage states the opposite.", "reviewer",
+    )
+    with pytest.raises(ValueError, match="inspected supporting source"):
+        store.set_claim_review(claim.claim_id, "approved", "reviewer")
