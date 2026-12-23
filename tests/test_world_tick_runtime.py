@@ -71,3 +71,7 @@ def test_runtime_rejects_wrong_tick_world_or_seed(tmp_path):
     wrong_seed = {**initial_state(), "world_seed": 99}
     with pytest.raises(ValueError, match="seed"):
         runtime.advance("forest", make_request(0), wrong_seed)
+
+    wrong_version = {**initial_state(), "schema_version": 2}
+    with pytest.raises(ValueError, match="schema version"):
+        runtime.advance("forest", make_request(0), wrong_version)
