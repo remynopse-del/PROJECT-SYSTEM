@@ -2,6 +2,10 @@
 
 **Status: implementation in an unmerged pull request.** The D1 migration and Worker API must be released before the workflow can process a world. No world is currently active.
 
+## Phone interface
+
+The authenticated `/app` PWA includes a persistent-world screen for creating, listing, inspecting, pausing, and resuming worlds. It calls only the owner-scoped `/v1/mobile/worlds` endpoints; no bearer token is present in browser code. New worlds contain an empty authored simulation (no invented NPCs, monsters, habitats, or encounters) and are paused by default. The user can inspect the most recent tick summaries and hash-chain identifiers. The history is an audit summary, not a full world replay log.
+
 ## How it runs
 
 - `.github/workflows/scofox-world-ticks.yml` polls every five minutes and also supports manual dispatch.
@@ -27,7 +31,7 @@ Before enabling the workflow, configure these GitHub Actions repository secrets:
 - `SCOFOX_CONTROL_URL`: HTTPS Worker base URL.
 - `SCOFOX_API_TOKEN`: must match the Worker-side `SYSTEM_API_TOKEN` value.
 
-The workflow references these names, but secret values have not been inspected or changed. The token is sent only in the Authorization header. It is never placed in the workflow file, report artifact, or PWA.
+The workflow references these names, but secret values have not been inspected or changed. Until both are configured, scheduled runs produce a `blocked_missing_configuration` report and do not call the API. The token is sent only in the Authorization header. It is never placed in the workflow file, report artifact, or PWA.
 
 ## Release dependencies
 
