@@ -113,3 +113,27 @@ def test_input_rejects_duplicate_npc_and_future_cooldown_ticks():
         assert "Recent encounter ticks" in str(exc)
     else:
         raise AssertionError("Future encounter ticks should be rejected")
+
+
+def test_npc_can_react_to_player_action_tags():
+    from project_system.npc import NPCContext, NPCGoal, NPCProfile
+    from project_system.world_tick import NPCAgent
+
+    actor = NPCAgent(
+        NPCProfile("companion-1", "companion"),
+        NPCContext(0, 10, "Crossroads"),
+        (NPCGoal("answer_call", "approach_player", 8,
+                 required_tags=("player_called",)),),
+    )
+    request = WorldTickRequest(
+        world_seed=3,
+        tick=4,
+        hour=10,
+        location="Crossroads",
+        npcs=(actor,),
+        player_action_tags=("player_called",),
+    )
+
+    report = WorldTickEngine().advance(request)
+
+    assert report.npc_decisions[0].action == "approach_player"
