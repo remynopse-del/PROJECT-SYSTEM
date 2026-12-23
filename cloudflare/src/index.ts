@@ -338,15 +338,15 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
       "SELECT world_id FROM system_worlds WHERE world_id = ? AND owner_id = ?"
     ).bind(worldId, user.id).first();
     if (!owned) return json({ error: "World not found." }, 404);
-    const afterTick = Number(url.searchParams.get("after_tick") ?? -1);
+    const beforeTick = Number(url.searchParams.get("before_tick") ?? Number.MAX_SAFE_INTEGER);
     const limit = Number(url.searchParams.get("limit") ?? 20);
-    if (!Number.isInteger(afterTick) || afterTick < -1 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
+    if (!Number.isSafeInteger(beforeTick) || beforeTick < 0 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
       return json({ error: "Invalid event cursor or page size." }, 400);
     }
     const result = await env.DB.prepare(
       "SELECT tick, request_hash, report_json, state_hash, previous_hash, event_hash, created_at " +
-      "FROM system_world_tick_events WHERE world_id = ? AND tick > ? ORDER BY tick DESC LIMIT ?"
-    ).bind(worldId, afterTick, limit).all<{
+      "FROM system_world_tick_events WHERE world_id = ? AND tick < ? ORDER BY tick DESC LIMIT ?"
+    ).bind(worldId, beforeTick, limit).all<{
       tick: number; request_hash: string; report_json: string; state_hash: string;
       previous_hash: string; event_hash: string; created_at: string;
     }>();
