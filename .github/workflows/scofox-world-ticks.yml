@@ -26,6 +26,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install project
+        if: ${{ env.SCOFOX_CONTROL_URL != '' && env.SCOFOX_API_TOKEN != '' }}
         run: python -m pip install -e .
       - name: Process due worlds
         if: ${{ env.SCOFOX_CONTROL_URL != '' && env.SCOFOX_API_TOKEN != '' }}
