@@ -29,6 +29,13 @@ type JobRow = {
   result_json: string | null; last_error: string | null;
 };
 
+type WorldRow = {
+  world_id: string; owner_id: string; status: string; snapshot_json: string;
+  tick_interval_seconds: number; last_tick: number; last_event_hash: string;
+  next_tick_at: string; lease_owner: string | null; lease_until: string | null;
+  failure_count: number; last_error: string | null; created_at: string; updated_at: string;
+};
+
 const ALLOWED_TYPES = new Set(["research.metadata", "research.review", "system.healthcheck"]);
 const MAX_BODY_BYTES = 16 * 1024;
 const json = (data: unknown, status = 200) =>
@@ -128,6 +135,57 @@ const KNOWLEDGE_CLASSIFICATIONS = new Set([
 const KNOWLEDGE_RELATIONSHIPS = new Set(["supports", "contradicts", "context"]);
 const KNOWLEDGE_SOURCE_ASSESSMENTS = new Set(["supports", "contradicts", "context", "insufficient"]);
 const MAX_KNOWLEDGE_BODY_BYTES = 64 * 1024;
+const MAX_WORLD_BODY_BYTES = 768 * 1024;
+const MAX_WORLD_REQUEST_BYTES = 256 * 1024;
+const MAX_WORLD_SNAPSHOT_BYTES = 256 * 1024;
+const MAX_WORLD_REPORT_BYTES = 64 * 1024;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === "object" && !Array.isArray(value));
+}
+
+function validWorldSnapshot(value: unknown, initial = false): value is Record<string, unknown> {
+  if (!isRecord(value)) return false;
+  if (value.schema_version !== 1 || typeof value.world_id !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.world_id) ||
+      !Number.isSafeInteger(value.world_seed) ||
+      !Number.isInteger(value.tick) || (initial ? value.tick !== -1 : (value.tick as number) < 0) ||
+      !Number.isInteger(value.hour) || (value.hour as number) < 0 || (value.hour as number) > 23 ||
+      typeof value.location !== "string" || !value.location.trim() || value.location.length > 200 ||
+      (value.world_name !== undefined && (typeof value.world_name !== "string" || !value.world_name.trim() || value.world_name.length > 60)) ||
+      !Number.isInteger(value.seasonal_growth_per_1000 ?? 0) ||
+      (Number(value.seasonal_growth_per_1000 ?? 0) < -1000) ||
+      (Number(value.seasonal_growth_per_1000 ?? 0) > 1000) ||
+      !Array.isArray(value.habitats) || value.habitats.length > 100 ||
+      !Array.isArray(value.npcs) || value.npcs.length > 100 ||
+      !Array.isArray(value.encounter_patterns) || value.encounter_patterns.length > 100 ||
+      !isRecord(value.recent_encounters ?? {})) return false;
+  for (const key of ["environment_tags", "player_action_tags", "nearby_activity_tags", "faction_tags", "threat_tags"]) {
+    const tags = value[key] ?? [];
+    if (!Array.isArray(tags) || tags.length > 100 ||
+        tags.some(tag => typeof tag !== "string" || tag.length > 100)) return false;
+  }
+  const recent = (value.recent_encounters ?? {}) as Record<string, unknown>;
+  if (Object.values(recent).some(tick => !Number.isInteger(tick) || (tick as number) < 0 || (tick as number) > (value.tick as number))) return false;
+  return true;
+}
+
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return "[" + value.map(item => canonicalJson(item)).join(",") + "]";
+  if (isRecord(value)) {
+    return "{" + Object.keys(value).sort().map(key =>
+      JSON.stringify(key) + ":" + canonicalJson(value[key])
+    ).join(",") + "}";
+  }
+  const encoded = JSON.stringify(value);
+  if (encoded === undefined) throw new Error("Value is not JSON serializable");
+  return encoded;
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
 
 async function searchReviewedKnowledge(env: Env, query: string): Promise<Array<Record<string, unknown>>> {
   const stopWords = new Set([
@@ -219,6 +277,126 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
 
   if (request.method === "GET" && path === "/v1/mobile/me") {
     return json({ authenticated: true, email: user.email });
+  }
+
+  if (request.method === "GET" && path === "/v1/mobile/worlds") {
+    const result = await env.DB.prepare(
+      "SELECT world_id, status, tick_interval_seconds, last_tick, next_tick_at, last_error, created_at, updated_at " +
+      "FROM system_worlds WHERE owner_id = ? ORDER BY updated_at DESC LIMIT 30"
+    ).bind(user.id).all();
+    return json({ worlds: result.results || [] });
+  }
+
+  if (request.method === "POST" && path === "/v1/mobile/worlds") {
+    if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
+    const body = await bodyObject(request, MAX_WORLD_BODY_BYTES);
+    if (!body || !isRecord(body.snapshot)) return json({ error: "A world snapshot object is required." }, 400);
+    const interval = body.tick_interval_seconds === undefined ? 3600 : Number(body.tick_interval_seconds);
+    if (!Number.isInteger(interval) || interval < 300 || interval > 86400) {
+      return json({ error: "tick_interval_seconds must be between 300 and 86400." }, 400);
+    }
+    const worldId = crypto.randomUUID();
+    const snapshot = { ...body.snapshot, world_id: worldId };
+    if (!validWorldSnapshot(snapshot, true)) {
+      return json({ error: "The initial snapshot must use schema version 1 and start at tick -1." }, 400);
+    }
+    const snapshotJson = canonicalJson(snapshot);
+    if (new TextEncoder().encode(snapshotJson).byteLength > MAX_WORLD_SNAPSHOT_BYTES) {
+      return json({ error: "World snapshot exceeds the 256 KiB limit." }, 413);
+    }
+    const ownedCount = await env.DB.prepare(
+      "SELECT COUNT(*) AS count FROM system_worlds WHERE owner_id = ?"
+    ).bind(user.id).first<{ count: number }>();
+    if ((ownedCount?.count || 0) >= 3) {
+      return json({ error: "The free world limit is three worlds per account." }, 429);
+    }
+    const now = new Date().toISOString();
+    const nextTickAt = new Date(Date.now() + interval * 1000).toISOString();
+    try {
+      await env.DB.prepare(
+        "INSERT INTO system_worlds (world_id, owner_id, status, snapshot_json, tick_interval_seconds, " +
+        "last_tick, last_event_hash, next_tick_at, created_at, updated_at) " +
+        "VALUES (?, ?, 'paused', ?, ?, -1, 'GENESIS', ?, ?, ?)"
+      ).bind(worldId, user.id, snapshotJson, interval, nextTickAt, now, now).run();
+    } catch (error) {
+      if (String(error).includes("world limit reached")) {
+        return json({ error: "The free world limit is three worlds per account." }, 429);
+      }
+      throw error;
+    }
+    return json({
+      world: {
+        world_id: worldId, status: "paused", tick_interval_seconds: interval,
+        last_tick: -1, next_tick_at: nextTickAt, snapshot
+      }
+    }, 201);
+  }
+
+  const worldEventsMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})\/events$/i);
+  if (request.method === "GET" && worldEventsMatch) {
+    const worldId = worldEventsMatch[1];
+    const owned = await env.DB.prepare(
+      "SELECT world_id FROM system_worlds WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldId, user.id).first();
+    if (!owned) return json({ error: "World not found." }, 404);
+    const beforeTick = Number(url.searchParams.get("before_tick") ?? Number.MAX_SAFE_INTEGER);
+    const limit = Number(url.searchParams.get("limit") ?? 20);
+    if (!Number.isSafeInteger(beforeTick) || beforeTick < 0 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
+      return json({ error: "Invalid event cursor or page size." }, 400);
+    }
+    const result = await env.DB.prepare(
+      "SELECT tick, request_hash, report_json, state_hash, previous_hash, event_hash, created_at " +
+      "FROM system_world_tick_events WHERE world_id = ? AND tick < ? ORDER BY tick DESC LIMIT ?"
+    ).bind(worldId, beforeTick, limit).all<{
+      tick: number; request_hash: string; report_json: string; state_hash: string;
+      previous_hash: string; event_hash: string; created_at: string;
+    }>();
+    return json({ events: (result.results || []).map(event => ({
+      tick: event.tick, request_hash: event.request_hash,
+      report: JSON.parse(event.report_json), state_hash: event.state_hash,
+      previous_hash: event.previous_hash, event_hash: event.event_hash,
+      created_at: event.created_at
+    })) });
+  }
+
+  const worldControlMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})\/(pause|resume)$/i);
+  if (request.method === "POST" && worldControlMatch) {
+    if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
+    const worldId = worldControlMatch[1], action = worldControlMatch[2];
+    const now = new Date().toISOString();
+    const ownedWorld = await env.DB.prepare(
+      "SELECT tick_interval_seconds FROM system_worlds WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldId, user.id).first<{ tick_interval_seconds: number }>();
+    if (!ownedWorld) return json({ error: "World not found." }, 404);
+    const result = action === "resume"
+      ? await env.DB.prepare(
+          "UPDATE system_worlds SET status = 'active', next_tick_at = ?, lease_owner = NULL, " +
+          "lease_until = NULL, failure_count = 0, last_error = NULL, updated_at = ? " +
+          "WHERE world_id = ? AND owner_id = ?"
+        ).bind(new Date(Date.now() + ownedWorld.tick_interval_seconds * 1000).toISOString(), now, worldId, user.id).run()
+      : await env.DB.prepare(
+          "UPDATE system_worlds SET status = 'paused', lease_owner = NULL, lease_until = NULL, updated_at = ? " +
+          "WHERE world_id = ? AND owner_id = ?"
+        ).bind(now, worldId, user.id).run();
+    if ((result.meta?.changes || 0) !== 1) return json({ error: "World not found." }, 404);
+    return json({ world_id: worldId, status: action === "resume" ? "active" : "paused" });
+  }
+
+  const worldMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})$/i);
+  if (request.method === "GET" && worldMatch) {
+    const world = await env.DB.prepare(
+      "SELECT world_id, status, snapshot_json, tick_interval_seconds, last_tick, next_tick_at, " +
+      "last_event_hash, last_error, created_at, updated_at FROM system_worlds " +
+      "WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldMatch[1], user.id).first<WorldRow>();
+    if (!world) return json({ error: "World not found." }, 404);
+    return json({
+      world_id: world.world_id, status: world.status,
+      snapshot: JSON.parse(world.snapshot_json),
+      tick_interval_seconds: world.tick_interval_seconds, last_tick: world.last_tick,
+      next_tick_at: world.next_tick_at, last_event_hash: world.last_event_hash,
+      last_error: world.last_error, created_at: world.created_at, updated_at: world.updated_at
+    });
   }
 
   if (request.method === "GET" && path === "/v1/mobile/sessions") {
@@ -366,6 +544,222 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
   if (!await authorised(request, env)) return json({ error: "unauthorised" }, 401);
   await safeRecordUsage(env, "api_requests");
   const now = new Date().toISOString();
+
+  if (request.method === "POST" && url.pathname === "/v1/world-ticks/claim") {
+    const body = await bodyObject(request);
+    if (!body || typeof body.worker_id !== "string" || !body.worker_id.trim() || body.worker_id.length > 100) {
+      return json({ error: "worker_id is required." }, 400);
+    }
+    const leaseSeconds = body.lease_seconds === undefined ? 300 : Number(body.lease_seconds);
+    if (!Number.isInteger(leaseSeconds) || leaseSeconds < 30 || leaseSeconds > 900) {
+      return json({ error: "lease_seconds must be between 30 and 900." }, 400);
+    }
+    const leaseUntil = new Date(Date.now() + leaseSeconds * 1000).toISOString();
+    const row = await env.DB.prepare(`
+      UPDATE system_worlds SET lease_owner = ?, lease_until = ?, updated_at = ?
+      WHERE world_id = (
+        SELECT world_id FROM system_worlds
+        WHERE status = 'active' AND next_tick_at <= ?
+          AND (lease_until IS NULL OR lease_until <= ?)
+        ORDER BY next_tick_at, world_id LIMIT 1
+      )
+      AND status = 'active' AND (lease_until IS NULL OR lease_until <= ?)
+      RETURNING world_id, snapshot_json, last_tick, tick_interval_seconds, lease_until
+    `).bind(body.worker_id.trim(), leaseUntil, now, now, now, now).first<{
+      world_id: string; snapshot_json: string; last_tick: number;
+      tick_interval_seconds: number; lease_until: string;
+    }>();
+    if (!row) return json({ world: null });
+    return json({
+      world: {
+        world_id: row.world_id, snapshot: JSON.parse(row.snapshot_json),
+        last_tick: row.last_tick, tick_interval_seconds: row.tick_interval_seconds,
+        lease_until: row.lease_until
+      }
+    });
+  }
+
+  const worldCompleteMatch = url.pathname.match(/^\/v1\/world-ticks\/([0-9a-f-]{36})\/complete$/i);
+  if (request.method === "POST" && worldCompleteMatch) {
+    const worldId = worldCompleteMatch[1];
+    const body = await bodyObject(request, MAX_WORLD_BODY_BYTES);
+    if (!body || typeof body.worker_id !== "string" || !body.worker_id.trim() ||
+        !Number.isSafeInteger(body.tick) || (body.tick as number) < 0 ||
+        !isRecord(body.request) || !isRecord(body.report) || !validWorldSnapshot(body.state)) {
+      return json({ error: "worker_id, tick, request, report, and a valid next snapshot are required." }, 400);
+    }
+    const tick = body.tick as number;
+    const requestObject = body.request, reportObject = body.report, stateObject = body.state;
+    if (requestObject.tick !== tick || reportObject.tick !== tick ||
+        stateObject.tick !== tick || stateObject.world_id !== worldId ||
+        !Number.isSafeInteger(requestObject.world_seed) ||
+        !Number.isInteger(requestObject.hour) || (requestObject.hour as number) < 0 ||
+        (requestObject.hour as number) > 23 || typeof requestObject.location !== "string" ||
+        !Array.isArray(reportObject.habitat_states) || !isRecord(reportObject.recent_encounters)) {
+      return json({ error: "Request, report, and snapshot tick/world identity do not agree." }, 400);
+    }
+
+    const expectedState: Record<string, unknown> = {
+      hour: requestObject.hour,
+      location: requestObject.location,
+      habitats: reportObject.habitat_states,
+      npcs: requestObject.npcs ?? [],
+      encounter_patterns: requestObject.encounter_patterns ?? [],
+      environment_tags: requestObject.environment_tags ?? [],
+      player_action_tags: [],
+      nearby_activity_tags: requestObject.nearby_activity_tags ?? [],
+      faction_tags: requestObject.faction_tags ?? [],
+      threat_tags: requestObject.threat_tags ?? [],
+      recent_encounters: reportObject.recent_encounters,
+      seasonal_growth_per_1000: requestObject.seasonal_growth_per_1000 ?? 0
+    };
+    for (const [key, expected] of Object.entries(expectedState)) {
+      if (canonicalJson(stateObject[key] ?? (Array.isArray(expected) ? [] : expected)) !== canonicalJson(expected)) {
+        return json({ error: "Next snapshot does not match the deterministic tick report and request." }, 400);
+      }
+    }
+
+    let requestJson: string, reportJson: string, stateJson: string;
+    try {
+      requestJson = canonicalJson(requestObject);
+      reportJson = canonicalJson(reportObject);
+      stateJson = canonicalJson(stateObject);
+    } catch {
+      return json({ error: "Tick payload is not valid JSON." }, 400);
+    }
+    if (new TextEncoder().encode(requestJson).byteLength > MAX_WORLD_REQUEST_BYTES) {
+      return json({ error: "Tick request exceeds the 256 KiB limit." }, 413);
+    }
+    if (new TextEncoder().encode(reportJson).byteLength > MAX_WORLD_REPORT_BYTES) {
+      return json({ error: "Tick report exceeds the 64 KiB limit." }, 413);
+    }
+    if (new TextEncoder().encode(stateJson).byteLength > MAX_WORLD_SNAPSHOT_BYTES) {
+      return json({ error: "Next snapshot exceeds the 256 KiB limit." }, 413);
+    }
+
+    const requestHash = await sha256Hex(requestJson);
+    const stateHash = await sha256Hex(stateJson);
+    const world = await env.DB.prepare(
+      "SELECT world_id, status, snapshot_json, tick_interval_seconds, last_tick, last_event_hash, " +
+      "lease_owner, lease_until FROM system_worlds WHERE world_id = ?"
+    ).bind(worldId).first<WorldRow>();
+    if (!world) return json({ error: "World not found." }, 404);
+
+    const existing = await env.DB.prepare(
+      "SELECT request_hash, report_json, state_hash, event_hash FROM system_world_tick_events WHERE world_id = ? AND tick = ?"
+    ).bind(worldId, tick).first<{
+      request_hash: string; report_json: string; state_hash: string; event_hash: string;
+    }>();
+    if (existing) {
+      if (existing.request_hash === requestHash && existing.report_json === reportJson && existing.state_hash === stateHash) {
+        return json({ committed: true, replayed: true, world_id: worldId, tick, event_hash: existing.event_hash });
+      }
+      return json({ error: "A different event already exists for this world tick." }, 409);
+    }
+
+    const currentSnapshot = JSON.parse(world.snapshot_json) as Record<string, unknown>;
+    if (world.status !== "active" || world.lease_owner !== body.worker_id.trim() ||
+        !world.lease_until || world.lease_until <= now) {
+      return json({ error: "Worker does not own an active world lease." }, 409);
+    }
+    if (world.last_tick !== tick - 1 || requestObject.world_seed !== currentSnapshot.world_seed ||
+        stateObject.world_seed !== currentSnapshot.world_seed) {
+      return json({ error: "World tick sequence or seed does not match the stored snapshot." }, 409);
+    }
+
+    const previousHash = world.last_event_hash || "GENESIS";
+    const eventHash = await sha256Hex(canonicalJson({
+      world_id: worldId, tick, request_hash: requestHash,
+      report: JSON.parse(reportJson), state_hash: stateHash,
+      previous_hash: previousHash
+    }));
+    const nextTickAt = new Date(Date.now() + world.tick_interval_seconds * 1000).toISOString();
+    const insertEvent = env.DB.prepare(`
+      INSERT INTO system_world_tick_events
+        (world_id, tick, request_hash, report_json, state_hash, previous_hash, event_hash, created_at)
+      SELECT ?, ?, ?, ?, ?, ?, ?, ?
+      WHERE EXISTS (
+        SELECT 1 FROM system_worlds
+        WHERE world_id = ? AND status = 'active' AND last_tick = ?
+          AND lease_owner = ? AND lease_until > ?
+      )
+    `).bind(worldId, tick, requestHash, reportJson, stateHash, previousHash, eventHash, now,
+      worldId, tick - 1, body.worker_id.trim(), now);
+    const updateWorld = env.DB.prepare(`
+      UPDATE system_worlds SET snapshot_json = ?, last_tick = ?, last_event_hash = ?,
+        next_tick_at = ?, lease_owner = NULL, lease_until = NULL,
+        failure_count = 0, last_error = NULL, updated_at = ?
+      WHERE world_id = ? AND status = 'active' AND last_tick = ?
+        AND lease_owner = ? AND lease_until > ?
+        AND EXISTS (
+          SELECT 1 FROM system_world_tick_events
+          WHERE world_id = ? AND tick = ? AND event_hash = ?
+        )
+    `).bind(stateJson, tick, eventHash, nextTickAt, now, worldId, tick - 1,
+      body.worker_id.trim(), now, worldId, tick, eventHash);
+    const cleanupEvent = env.DB.prepare(`
+      DELETE FROM system_world_tick_events
+      WHERE world_id = ? AND tick = ?
+        AND NOT EXISTS (
+          SELECT 1 FROM system_worlds
+          WHERE world_id = ? AND last_tick = ? AND last_event_hash = ?
+        )
+    `).bind(worldId, tick, worldId, tick, eventHash);
+    try {
+      const results = await env.DB.batch([insertEvent, updateWorld, cleanupEvent]);
+      if ((results[0].meta?.changes || 0) !== 1 || (results[1].meta?.changes || 0) !== 1 ||
+          (results[2].meta?.changes || 0) !== 0) {
+        return json({ error: "World lease or tick sequence changed before commit." }, 409);
+      }
+    } catch {
+      const retry = await env.DB.prepare(
+        "SELECT request_hash, report_json, state_hash, event_hash FROM system_world_tick_events WHERE world_id = ? AND tick = ?"
+      ).bind(worldId, tick).first<{
+        request_hash: string; report_json: string; state_hash: string; event_hash: string;
+      }>();
+      if (retry && retry.request_hash === requestHash && retry.report_json === reportJson && retry.state_hash === stateHash) {
+        return json({ committed: true, replayed: true, world_id: worldId, tick, event_hash: retry.event_hash });
+      }
+      return json({ error: "World tick commit conflicted; retry after checking the stored tick." }, 409);
+    }
+    return json({
+      committed: true, replayed: false, world_id: worldId, tick,
+      request_hash: requestHash, state_hash: stateHash,
+      previous_hash: previousHash, event_hash: eventHash, next_tick_at: nextTickAt
+    });
+  }
+
+  const worldFailMatch = url.pathname.match(/^\/v1\/world-ticks\/([0-9a-f-]{36})\/fail$/i);
+  if (request.method === "POST" && worldFailMatch) {
+    const body = await bodyObject(request);
+    if (!body || typeof body.worker_id !== "string" || !body.worker_id.trim()) {
+      return json({ error: "worker_id is required." }, 400);
+    }
+    const worldId = worldFailMatch[1];
+    const world = await env.DB.prepare(
+      "SELECT failure_count, tick_interval_seconds, lease_owner, lease_until FROM system_worlds WHERE world_id = ?"
+    ).bind(worldId).first<{
+      failure_count: number; tick_interval_seconds: number;
+      lease_owner: string | null; lease_until: string | null;
+    }>();
+    if (!world) return json({ error: "World not found." }, 404);
+    if (world.lease_owner !== body.worker_id.trim() || !world.lease_until || world.lease_until <= now) {
+      return json({ error: "Worker does not own an active world lease." }, 409);
+    }
+    const failureCount = world.failure_count + 1;
+    const paused = failureCount >= 5;
+    const retryDelay = Math.min(3600, 60 * (2 ** Math.min(failureCount - 1, 6)));
+    const nextTickAt = new Date(Date.now() + retryDelay * 1000).toISOString();
+    const error = typeof body.error === "string" ? body.error.slice(0, 1000) : "unspecified failure";
+    const result = await env.DB.prepare(
+      "UPDATE system_worlds SET status = ?, failure_count = ?, last_error = ?, next_tick_at = ?, " +
+      "lease_owner = NULL, lease_until = NULL, updated_at = ? " +
+      "WHERE world_id = ? AND lease_owner = ? AND lease_until > ?"
+    ).bind(paused ? "paused" : "active", failureCount, error, nextTickAt, now,
+      worldId, body.worker_id.trim(), now).run();
+    if ((result.meta?.changes || 0) !== 1) return json({ error: "World lease expired before failure update." }, 409);
+    return json({ world_id: worldId, status: paused ? "paused" : "active", failure_count: failureCount });
+  }
 
 
   // Full-snapshot sync: server-to-server only. Replacing the active pointer and

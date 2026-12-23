@@ -2,11 +2,25 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Any, Mapping
+from typing import Any, Mapping, Protocol
 
 from .world_tick import WorldTickEngine, WorldTickReport, WorldTickRequest
-from .world_tick_journal import WorldTickJournal
 from .world_snapshot import WorldSnapshot
+
+
+class WorldTickJournalPort(Protocol):
+    """Minimal persistence interface used by the deterministic tick runtime."""
+
+    def commit(
+        self,
+        world_id: str,
+        tick: int,
+        request: Mapping[str, Any],
+        report: Mapping[str, Any],
+        state: Mapping[str, Any],
+    ) -> dict[str, Any]: ...
+
+    def load_state(self, world_id: str) -> dict[str, Any] | None: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,7 +42,7 @@ class WorldTickRuntime:
 
     def __init__(
         self,
-        journal: WorldTickJournal,
+        journal: WorldTickJournalPort,
         engine: WorldTickEngine | None = None,
     ) -> None:
         self.journal = journal
