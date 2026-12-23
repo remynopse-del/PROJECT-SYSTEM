@@ -1,0 +1,39 @@
+name: Scofox world ticks
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scofox-world-ticks
+  cancel-in-progress: false
+
+jobs:
+  run-world-ticks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Process due worlds
+        env:
+          SCOFOX_CONTROL_URL: ${{ secrets.SCOFOX_CONTROL_URL }}
+          SCOFOX_API_TOKEN: ${{ secrets.SCOFOX_API_TOKEN }}
+        run: python scripts/scofox_world_tick_runner.py
+      - name: Upload bounded run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scofox-world-tick-report
+          path: scofox-world-tick-report.json
+          if-no-files-found: ignore
+          retention-days: 30

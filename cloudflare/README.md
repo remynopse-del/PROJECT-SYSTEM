@@ -87,4 +87,23 @@ A private Scofox PWA is served at `/app/`. Its API routes are `/v1/mobile/me`, `
 
 Before enabling this feature, apply migration `0002_mobile_conversations.sql` to the existing D1 database and configure Access path applications for `/app*` and `/v1/mobile*`. Follow [the Android Access setup guide](../docs/SCOFOX_ANDROID_ACCESS_SETUP.md). The PWA caches only static shell assets; private chat API responses are never cached.
 
-The new chat route is a bounded Workers AI interface and is not yet wired to the Python research/evidence runtime. Do not claim research-memory integration until that is implemented and tested.
+The chat route is a bounded Workers AI interface. It can retrieve approved claims from the reviewed-knowledge projection synced server-to-server into D1 and display source evidence cards. This is not a direct live connection to the Python runtime or research runner; projection sync remains an explicit separate operation.
+
+
+## World state and tick API (pending release)
+
+The current development branch adds migration `0004_world_ticks.sql` and the following endpoints:
+
+- Access-authenticated mobile API:
+  - `POST /v1/mobile/worlds` creates a paused world from a schema-v1 snapshot (maximum three worlds per account).
+  - `GET /v1/mobile/worlds` and `GET /v1/mobile/worlds/:id` list and inspect owner-scoped worlds.
+  - `GET /v1/mobile/worlds/:id/events` returns newest-first bounded tick history (`before_tick` paginates backward).
+  - `POST /v1/mobile/worlds/:id/pause` and `/resume` control each world independently.
+- Server-to-server API, protected by `SYSTEM_API_TOKEN`:
+  - `POST /v1/world-ticks/claim` leases one due active world.
+  - `POST /v1/world-ticks/:id/complete` validates the next snapshot and commits an integrity event.
+  - `POST /v1/world-ticks/:id/fail` releases the lease with bounded retry/backoff; five consecutive failures pause the world.
+
+New worlds start paused with a configurable 5-minute to 24-hour tick interval (default one hour). Tick completion is sequential and idempotent; snapshots are bounded to 256 KiB and reports to 64 KiB. The API does not itself schedule ticks. The Python remote-journal adapter and five-minute GitHub Actions poller are included in the stacked runner PR, but neither is merged into main or active yet.
+
+**This code and migration are in an unmerged pull request. They are not deployed and migration 0004 has not been applied.** Do not merge the Cloudflare changes until migrations 0002, 0003, and 0004 have been applied in order, Access policies are configured, and the runner is ready. Because Workers Builds is connected to `main`, merging files under `cloudflare/` may automatically publish the Worker.
