@@ -190,7 +190,7 @@ function startCombat(state, trigger, opening = null) {
   if (opening) {
     committed.push(opening.id);
     const pivot = initiative.indexOf(opening.actor);
-    order = initiative.slice(pivot + 1).concat(initiative.slice(0, pivot));
+    order = initiative.slice(pivot + 1).concat(initiative.slice(0, pivot + 1));
   }
   state.combat = {
     trigger, initiative, order, turnIndex: 0, round: 1,
