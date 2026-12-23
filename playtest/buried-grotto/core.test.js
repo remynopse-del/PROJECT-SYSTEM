@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  MAP_WIDTH, MAP_HEIGHT, createGameState, evaluateDetection, movePlayer,
+  beginDetectedCombat, playerAttackFromExploration, playerCombatAction,
+  collectNearbyResource, serializeGame, restoreGame,
+} from "./core.js";
+
+test("the vertical slice starts with a compact 20 by 14 map", () => {
+  const state = createGameState();
+  assert.equal(state.map.length, MAP_HEIGHT);
+  assert.equal(state.map[0].length, MAP_WIDTH);
+  assert.equal(state.monster.hp, 18);
+  assert.equal(state.player.hp, 24);
+});
+
+test("proximity alone never starts combat", () => {
+  const state = createGameState();
+  state.player.x = 13;
+  state.player.y = 7;
+  state.player.lantern = 0;
+  state.player.noise = 0;
+  assert.equal(evaluateDetection(state).detected, false);
+  assert.equal(beginDetectedCombat(state), false);
+  assert.equal(state.mode, "explore");
+});
+
+test("walls block visual detection", () => {
+  const state = createGameState();
+  state.player.x = 8;
+  state.player.y = 2;
+  state.monster.x = 12;
+  state.monster.y = 2;
+  assert.equal(evaluateDetection(state).detected, false);
+});
+
+test("a visible hostile detection switches to tactical combat without a free attack", () => {
+  const state = createGameState();
+  state.player.x = 13;
+  state.player.y = 7;
+  assert.equal(beginDetectedCombat(state), true);
+  assert.equal(state.mode, "combat");
+  assert.deepEqual(state.combat.committedActionIds, []);
+  assert.equal(state.player.hp, state.player.maxHp);
+  assert.equal(state.monster.hp, state.monster.maxHp);
+});
+
+test("the attack that starts combat is recorded and resolved exactly once", () => {
+  const state = createGameState();
+  state.player.x = 13;
+  state.player.y = 7;
+  const result = playerAttackFromExploration(state);
+  assert.equal(result.combatStarted, true);
+  assert.equal(state.mode, "combat");
+  assert.equal(state.monster.hp, 13);
+  assert.equal(state.combat.committedActionIds.length, 1);
+  assert.equal(state.combat.committedActionIds[0], "action-1");
+  assert.equal(state.player.hp, 24);
+  assert.equal(state.player.status.disoriented, 1);
+});
+
+test("the fixed monster threat does not scale with player progression", () => {
+  const first = createGameState(5);
+  const second = createGameState(5);
+  second.player.rank = "Diamond";
+  second.player.essences = 4;
+  second.player.hp = 1000;
+  assert.equal(first.monster.hp, second.monster.hp);
+  assert.equal(first.monster.speed, second.monster.speed);
+  assert.equal(first.monster.sightRange, second.monster.sightRange);
+});
+
+test("nearby resources are collected into inventory", () => {
+  const state = createGameState();
+  state.player.x = 3;
+  state.player.y = 3;
+  const result = collectNearbyResource(state);
+  assert.equal(result.ok, true);
+  assert.equal(state.player.inventory.glowstone, 2);
+  assert.equal(state.resources[0].collected, true);
+});
+
+test("combat ability spends mana and applies its authored cooldown", () => {
+  const state = createGameState();
+  state.player.x = 13;
+  state.player.y = 7;
+  beginDetectedCombat(state);
+  assert.equal(state.combat.order[state.combat.turnIndex], "player");
+  const result = playerCombatAction(state, "cinder");
+  assert.equal(result.ok, true);
+  assert.equal(state.player.mana, 5);
+  assert.equal(state.monster.hp, 11);
+});
+
+test("save data round-trips and rejects incompatible versions", () => {
+  const state = createGameState(123);
+  movePlayer(state, 1, 0);
+  const restored = restoreGame(serializeGame(state));
+  assert.deepEqual(restored, state);
+  assert.throws(() => restoreGame(JSON.stringify({ version: 99, state })), /different prototype version/);
+});
