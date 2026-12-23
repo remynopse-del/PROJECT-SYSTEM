@@ -151,8 +151,6 @@ function startCombat(state, trigger, opening = null) {
   const committed = [];
   if (opening) {
     committed.push(opening.id);
-    if (opening.actor === "player") damageMonster(state, opening.damage, "Opening strike");
-    else damagePlayer(state, opening.damage, "Opening tendril strike");
     const pivot = initiative.indexOf(opening.actor);
     order = initiative.slice(pivot + 1).concat(initiative.slice(0, pivot));
   }
@@ -164,7 +162,11 @@ function startCombat(state, trigger, opening = null) {
   log(state, trigger === "enemy_detected_player"
     ? "The mandrake detects you. Exploration pauses; tactical combat begins."
     : "Hostile action confirmed. Tactical combat begins; the opening action is already resolved.");
-  if (state.monster.hp <= 0 || state.player.hp <= 0) return;
+  if (opening) {
+    if (opening.actor === "player") damageMonster(state, opening.damage, "Opening strike");
+    else damagePlayer(state, opening.damage, "Opening tendril strike");
+  }
+  if (!state.combat || state.monster.hp <= 0 || state.player.hp <= 0) return;
   resolveAutomaticEnemyTurn(state);
 }
 
