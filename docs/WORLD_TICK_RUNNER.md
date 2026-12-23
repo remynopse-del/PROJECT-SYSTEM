@@ -4,7 +4,7 @@
 
 ## Phone interface
 
-The authenticated `/app` PWA includes a persistent-world screen for creating, listing, inspecting, pausing, and resuming worlds. It calls only the owner-scoped `/v1/mobile/worlds` endpoints; no bearer token is present in browser code. New worlds contain an empty authored simulation (no invented NPCs, monsters, habitats, or encounters) and are paused by default. The user can inspect the most recent tick summaries and hash-chain identifiers. The history is an audit summary, not a full world replay log.
+The authenticated `/app` PWA includes a persistent-world screen for creating, listing, inspecting, pausing, and resuming worlds. It calls only the owner-scoped `/v1/mobile/worlds` endpoints; no bearer token is present in browser code. New worlds contain an empty authored simulation (no invented NPCs, monsters, habitats, or encounters) and are paused by default. The user can inspect recent tick summaries, NPC goal decisions, encounter outcomes, and hash-chain identifiers. The history is an audit summary, not a full world replay log.
 
 ## How it runs
 
