@@ -17,6 +17,29 @@ class NPCMemory:
         if self.tick < 0 or not self.category.strip() or not self.summary.strip():
             raise ValueError("NPC memory needs a valid tick, category, and summary")
 
+    def to_dict(self) -> dict:
+        return {
+            "tick": self.tick,
+            "category": self.category,
+            "summary": self.summary,
+            "tags": list(self.tags),
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, object]) -> "NPCMemory":
+        if not isinstance(data, Mapping):
+            raise ValueError("NPC memory data must be an object")
+        tick, category, summary, tags = (
+            data.get("tick"), data.get("category"), data.get("summary"), data.get("tags", [])
+        )
+        if isinstance(tick, bool) or not isinstance(tick, int):
+            raise ValueError("NPC memory tick must be an integer")
+        if not isinstance(category, str) or not isinstance(summary, str):
+            raise ValueError("NPC memory category and summary must be strings")
+        if not isinstance(tags, (list, tuple)) or any(not isinstance(tag, str) for tag in tags):
+            raise ValueError("NPC memory tags must be strings")
+        return cls(tick, category, summary, tuple(tags))
+
 
 @dataclass(frozen=True, slots=True)
 class NPCProfile:
@@ -31,6 +54,39 @@ class NPCProfile:
             raise ValueError("NPC ID and role are required")
         if tuple(sorted(self.memories, key=lambda m: m.tick)) != self.memories:
             raise ValueError("NPC memories must be ordered by tick")
+
+    def to_dict(self) -> dict:
+        """Return a JSON-compatible snapshot of this NPC's private profile."""
+        return {
+            "npc_id": self.npc_id,
+            "role": self.role,
+            "faction_id": self.faction_id,
+            "traits": list(self.traits),
+            "memories": [memory.to_dict() for memory in self.memories],
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, object]) -> "NPCProfile":
+        if not isinstance(data, Mapping):
+            raise ValueError("NPC profile data must be an object")
+        npc_id, role = data.get("npc_id"), data.get("role")
+        faction_id = data.get("faction_id")
+        traits, memories = data.get("traits", []), data.get("memories", [])
+        if not isinstance(npc_id, str) or not isinstance(role, str):
+            raise ValueError("NPC profile ID and role must be strings")
+        if faction_id is not None and not isinstance(faction_id, str):
+            raise ValueError("NPC faction ID must be a string or null")
+        if not isinstance(traits, (list, tuple)) or any(not isinstance(x, str) for x in traits):
+            raise ValueError("NPC traits must be strings")
+        if not isinstance(memories, (list, tuple)):
+            raise ValueError("NPC memories must be a list")
+        return cls(
+            npc_id=npc_id,
+            role=role,
+            faction_id=faction_id,
+            traits=tuple(traits),
+            memories=tuple(NPCMemory.from_dict(item) for item in memories),
+        )
 
 
 @dataclass(frozen=True, slots=True)

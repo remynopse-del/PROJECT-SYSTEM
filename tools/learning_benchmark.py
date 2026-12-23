@@ -9,7 +9,8 @@ Each JSONL row must contain:
 
 Optional fields:
   retrieved_episode_ids, split ("train", "development", "held_out"),
-  baseline_predicted, latency_ms, input_tokens, output_tokens.
+  category, should_abstain, abstained, baseline_predicted, latency_ms,
+  input_tokens, output_tokens.
 
 Example:
   python tools/learning_benchmark.py results.jsonl
@@ -44,6 +45,15 @@ def score_record(record: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(split, str) or not split:
         raise ValueError("split must be a non-empty string")
 
+    category = record.get("category", "uncategorized")
+    if not isinstance(category, str) or not category:
+        raise ValueError("category must be a non-empty string")
+    for key in ("should_abstain", "abstained"):
+        if key in record and not isinstance(record[key], bool):
+            raise ValueError(f"{key} must be a boolean")
+    if ("should_abstain" in record) != ("abstained" in record):
+        raise ValueError("should_abstain and abstained must be supplied together")
+
     if "available_episode_ids" not in record:
         raise ValueError("available_episode_ids is required")
     available = set(_string_list(record, "available_episode_ids"))
@@ -71,6 +81,7 @@ def score_record(record: dict[str, Any]) -> dict[str, Any]:
         "task_id": record["task_id"],
         "memory_strategy": record["memory_strategy"],
         "split": split,
+        "category": category,
         "correct": correct,
         "retrieval_count": len(retrieved),
         "valid_retrieval_count": len(valid_retrievals),
@@ -79,6 +90,10 @@ def score_record(record: dict[str, Any]) -> dict[str, Any]:
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
     }
+    if "should_abstain" in record:
+        result["should_abstention"] = record["should_abstain"]
+        result["did_abstain"] = record["abstained"]
+        result["abstention_correct"] = record["should_abstain"] == record["abstained"]
     if baseline_predicted is not None:
         result["baseline_correct"] = baseline_predicted == record["expected"]
     return result
@@ -99,8 +114,45 @@ def _summarise(records: list[dict[str, Any]]) -> dict[str, Any]:
     regressions = sum(
         item["baseline_correct"] and not item["correct"] for item in baseline_records
     )
+    categories: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for item in records:
+        categories[item["category"]].append(item)
+    abstention_records = [item for item in records if "abstention_correct" in item]
+    should_abstain = sum(item["should_abstention"] for item in abstention_records)
+    did_abstain = sum(item["did_abstain"] for item in abstention_records)
+    true_abstentions = sum(
+        item["should_abstention"] and item["did_abstain"] for item in abstention_records
+    )
     return {
         "tasks": len(records),
+        "category_metrics": {
+            category: {
+                "tasks": len(items),
+                "accuracy": sum(item["correct"] for item in items) / len(items),
+                "held_out_tasks": sum(item["split"] == "held_out" for item in items),
+                "held_out_accuracy": (
+                    sum(item["correct"] for item in items if item["split"] == "held_out")
+                    / sum(item["split"] == "held_out" for item in items)
+                    if any(item["split"] == "held_out" for item in items) else None
+                ),
+            }
+            for category, items in sorted(categories.items())
+        },
+        "abstention": ({
+            "tasks": len(abstention_records),
+            "accuracy": sum(item["abstention_correct"] for item in abstention_records)
+                / len(abstention_records),
+            "precision": true_abstentions / did_abstain if did_abstain else None,
+            "recall": true_abstentions / should_abstain if should_abstain else None,
+            "false_abstentions": sum(
+                not item["should_abstention"] and item["did_abstain"]
+                for item in abstention_records
+            ),
+            "missed_abstentions": sum(
+                item["should_abstention"] and not item["did_abstain"]
+                for item in abstention_records
+            ),
+        } if abstention_records else None),
         "accuracy": sum(item["correct"] for item in records) / len(records),
         "held_out_tasks": sum(item["split"] == "held_out" for item in records),
         "held_out_accuracy": (
