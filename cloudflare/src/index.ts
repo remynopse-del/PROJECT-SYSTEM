@@ -989,6 +989,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
           WHERE world_id = ? AND last_tick = ? AND last_event_hash = ?
         )
     `).bind(worldId, tick, worldId, tick, eventHash);
+    const workerId = (body.worker_id as string).trim();
     const actionSetGuard = actionIds.length
       ? "AND (SELECT COUNT(*) FROM system_world_actions WHERE world_id = ? AND action_id IN (" +
         actionIds.map(() => "?").join(",") + ") AND expires_at > ? " +
@@ -1000,7 +1001,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
       "AND EXISTS (SELECT 1 FROM system_worlds WHERE world_id = ? AND status = 'active' " +
       "AND last_tick = ? AND lease_owner = ? AND lease_until > ?) " + actionSetGuard
     ).bind(tick, commitNow, worldId, action.action_id, commitNow,
-      worldId, tick - 1, body.worker_id.trim(), commitNow,
+      worldId, tick - 1, workerId, commitNow,
       ...(actionIds.length ? [worldId, ...actionIds, commitNow, tick, actionIds.length] : [])));
     try {
       const results = await env.DB.batch([insertEvent, ...consumeActions, updateWorld, cleanupEvent]);
