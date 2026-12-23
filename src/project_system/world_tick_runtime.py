@@ -6,6 +6,7 @@ from typing import Any, Mapping
 
 from .world_tick import WorldTickEngine, WorldTickReport, WorldTickRequest
 from .world_tick_journal import WorldTickJournal
+from .world_snapshot import WorldSnapshot
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +44,9 @@ class WorldTickRuntime:
             raise ValueError("World ID must be a non-empty string")
         if not isinstance(current_state, Mapping):
             raise ValueError("Current world state must be a mapping")
+        schema_version = current_state.get("schema_version", 1)
+        if isinstance(schema_version, bool) or schema_version != 1:
+            raise ValueError("Unsupported world snapshot schema version")
         state_tick = current_state.get("tick")
         if isinstance(state_tick, bool) or not isinstance(state_tick, int):
             raise ValueError("Current world state must contain an integer tick")
@@ -58,9 +62,22 @@ class WorldTickRuntime:
         report = self.engine.advance(request)
         next_state = dict(current_state)
         next_state.update({
+            "schema_version": 1,
+            "world_id": world_id,
+            "world_seed": request.world_seed,
             "tick": report.tick,
+            "hour": request.hour,
+            "location": request.location,
             "habitats": [asdict(item) for item in report.habitat_states],
+            "npcs": [asdict(item) for item in request.npcs],
+            "encounter_patterns": [asdict(item) for item in request.encounter_patterns],
+            "environment_tags": list(request.environment_tags),
+            "player_action_tags": [],
+            "nearby_activity_tags": list(request.nearby_activity_tags),
+            "faction_tags": list(request.faction_tags),
+            "threat_tags": list(request.threat_tags),
             "recent_encounters": dict(report.recent_encounters),
+            "seasonal_growth_per_1000": request.seasonal_growth_per_1000,
         })
         committed = self.journal.commit(
             world_id=world_id,
@@ -70,3 +87,16 @@ class WorldTickRuntime:
             state=next_state,
         )
         return WorldTickExecution(report=report, state=next_state, commit=committed)
+
+    def advance_snapshot(
+        self,
+        snapshot: WorldSnapshot,
+        *,
+        hour: int | None = None,
+        player_action_tags: tuple[str, ...] | None = None,
+    ) -> tuple[WorldTickExecution, WorldSnapshot]:
+        """Advance a recovered typed snapshot and return its typed successor."""
+        request = snapshot.to_request(hour=hour, player_action_tags=player_action_tags)
+        execution = self.advance(snapshot.world_id, request, snapshot.to_dict())
+        next_snapshot = WorldSnapshot.from_dict(execution.state)
+        return execution, next_snapshot
