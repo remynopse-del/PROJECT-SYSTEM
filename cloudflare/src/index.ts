@@ -29,6 +29,13 @@ type JobRow = {
   result_json: string | null; last_error: string | null;
 };
 
+type WorldRow = {
+  world_id: string; owner_id: string; status: string; snapshot_json: string;
+  tick_interval_seconds: number; last_tick: number; last_event_hash: string;
+  next_tick_at: string; lease_owner: string | null; lease_until: string | null;
+  failure_count: number; last_error: string | null; created_at: string; updated_at: string;
+};
+
 const ALLOWED_TYPES = new Set(["research.metadata", "research.review", "system.healthcheck"]);
 const MAX_BODY_BYTES = 16 * 1024;
 const json = (data: unknown, status = 200) =>
@@ -128,6 +135,55 @@ const KNOWLEDGE_CLASSIFICATIONS = new Set([
 const KNOWLEDGE_RELATIONSHIPS = new Set(["supports", "contradicts", "context"]);
 const KNOWLEDGE_SOURCE_ASSESSMENTS = new Set(["supports", "contradicts", "context", "insufficient"]);
 const MAX_KNOWLEDGE_BODY_BYTES = 64 * 1024;
+const MAX_WORLD_BODY_BYTES = 512 * 1024;
+const MAX_WORLD_SNAPSHOT_BYTES = 256 * 1024;
+const MAX_WORLD_REPORT_BYTES = 64 * 1024;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value && typeof value === "object" && !Array.isArray(value));
+}
+
+function validWorldSnapshot(value: unknown, initial = false): value is Record<string, unknown> {
+  if (!isRecord(value)) return false;
+  if (value.schema_version !== 1 || typeof value.world_id !== "string" ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.world_id) ||
+      !Number.isSafeInteger(value.world_seed) ||
+      !Number.isInteger(value.tick) || (initial ? value.tick !== -1 : (value.tick as number) < 0) ||
+      !Number.isInteger(value.hour) || (value.hour as number) < 0 || (value.hour as number) > 23 ||
+      typeof value.location !== "string" || !value.location.trim() || value.location.length > 200 ||
+      !Number.isInteger(value.seasonal_growth_per_1000 ?? 0) ||
+      (Number(value.seasonal_growth_per_1000 ?? 0) < -1000) ||
+      (Number(value.seasonal_growth_per_1000 ?? 0) > 1000) ||
+      !Array.isArray(value.habitats) || value.habitats.length > 100 ||
+      !Array.isArray(value.npcs) || value.npcs.length > 100 ||
+      !Array.isArray(value.encounter_patterns) || value.encounter_patterns.length > 100 ||
+      !isRecord(value.recent_encounters ?? {})) return false;
+  for (const key of ["environment_tags", "player_action_tags", "nearby_activity_tags", "faction_tags", "threat_tags"]) {
+    const tags = value[key] ?? [];
+    if (!Array.isArray(tags) || tags.length > 100 ||
+        tags.some(tag => typeof tag !== "string" || tag.length > 100)) return false;
+  }
+  const recent = (value.recent_encounters ?? {}) as Record<string, unknown>;
+  if (Object.values(recent).some(tick => !Number.isInteger(tick) || (tick as number) < 0 || (tick as number) > (value.tick as number))) return false;
+  return true;
+}
+
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return "[" + value.map(item => canonicalJson(item)).join(",") + "]";
+  if (isRecord(value)) {
+    return "{" + Object.keys(value).sort().map(key =>
+      JSON.stringify(key) + ":" + canonicalJson(value[key])
+    ).join(",") + "}";
+  }
+  const encoded = JSON.stringify(value);
+  if (encoded === undefined) throw new Error("Value is not JSON serializable");
+  return encoded;
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
 
 async function searchReviewedKnowledge(env: Env, query: string): Promise<Array<Record<string, unknown>>> {
   const stopWords = new Set([
