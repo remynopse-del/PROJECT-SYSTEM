@@ -950,7 +950,8 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
       report: JSON.parse(reportJson), state_hash: stateHash,
       previous_hash: previousHash
     }));
-    const nextTickAt = new Date(Date.now() + world.tick_interval_seconds * 1000).toISOString();
+    const commitNow = new Date().toISOString();
+    const commitNextTickAt = new Date(Date.now() + world.tick_interval_seconds * 1000).toISOString();
     const insertEvent = env.DB.prepare(`
       INSERT INTO system_world_tick_events
         (world_id, tick, request_hash, report_json, state_hash, previous_hash, event_hash, created_at)
@@ -960,8 +961,8 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
         WHERE world_id = ? AND status = 'active' AND last_tick = ?
           AND lease_owner = ? AND lease_until > ?
       )
-    `).bind(worldId, tick, requestHash, reportJson, stateHash, previousHash, eventHash, now,
-      worldId, tick - 1, body.worker_id.trim(), now);
+    `).bind(worldId, tick, requestHash, reportJson, stateHash, previousHash, eventHash, commitNow,
+      worldId, tick - 1, body.worker_id.trim(), commitNow);
     const consumedActionsGuard = actionIds.length
       ? "AND (SELECT COUNT(*) FROM system_world_actions WHERE world_id = ? AND status = 'consumed' " +
         "AND consumed_tick = ? AND action_id IN (" + actionIds.map(() => "?").join(",") + ")) = ?"
@@ -977,8 +978,8 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
           WHERE world_id = ? AND tick = ? AND event_hash = ?
         )
         ${consumedActionsGuard}
-    `).bind(stateJson, tick, eventHash, nextTickAt, now, worldId, tick - 1,
-      body.worker_id.trim(), now, worldId, tick, eventHash,
+    `).bind(stateJson, tick, eventHash, commitNextTickAt, commitNow, worldId, tick - 1,
+      body.worker_id.trim(), commitNow, worldId, tick, eventHash,
       ...(actionIds.length ? [worldId, tick, ...actionIds, actionIds.length] : []));
     const cleanupEvent = env.DB.prepare(`
       DELETE FROM system_world_tick_events
@@ -988,10 +989,19 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
           WHERE world_id = ? AND last_tick = ? AND last_event_hash = ?
         )
     `).bind(worldId, tick, worldId, tick, eventHash);
+    const actionSetGuard = actionIds.length
+      ? "AND (SELECT COUNT(*) FROM system_world_actions WHERE world_id = ? AND action_id IN (" +
+        actionIds.map(() => "?").join(",") + ") AND expires_at > ? " +
+        "AND (status = 'queued' OR (status = 'consumed' AND consumed_tick = ?))) = ?"
+      : "";
     const consumeActions = selectedActions.map(action => env.DB.prepare(
       "UPDATE system_world_actions SET status = 'consumed', consumed_tick = ?, consumed_at = ? " +
-      "WHERE world_id = ? AND action_id = ? AND status = 'queued' AND expires_at > ?"
-    ).bind(tick, now, worldId, action.action_id, now));
+      "WHERE world_id = ? AND action_id = ? AND status = 'queued' AND expires_at > ? " +
+      "AND EXISTS (SELECT 1 FROM system_worlds WHERE world_id = ? AND status = 'active' " +
+      "AND last_tick = ? AND lease_owner = ? AND lease_until > ?) " + actionSetGuard
+    ).bind(tick, commitNow, worldId, action.action_id, commitNow,
+      worldId, tick - 1, body.worker_id.trim(), commitNow,
+      ...(actionIds.length ? [worldId, ...actionIds, commitNow, tick, actionIds.length] : [])));
     try {
       const results = await env.DB.batch([insertEvent, ...consumeActions, updateWorld, cleanupEvent]);
       const eventChanged = (results[0].meta?.changes || 0) === 1;
@@ -1016,7 +1026,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
     return json({
       committed: true, replayed: false, world_id: worldId, tick,
       request_hash: requestHash, state_hash: stateHash,
-      previous_hash: previousHash, event_hash: eventHash, next_tick_at: nextTickAt
+      previous_hash: previousHash, event_hash: eventHash, next_tick_at: commitNextTickAt
     });
   }
 
