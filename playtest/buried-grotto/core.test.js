@@ -6,8 +6,10 @@ import {
   collectNearbyResource, serializeGame, restoreGame, tickWorld,
 } from "./core.js";
 
-test("the vertical slice starts with a compact 20 by 14 map", () => {
+test("the vertical slice starts with a expanded 40 by 28 map", () => {
   const state = createGameState();
+  assert.equal(MAP_WIDTH, 40);
+  assert.equal(MAP_HEIGHT, 28);
   assert.equal(state.map.length, MAP_HEIGHT);
   assert.equal(state.map[0].length, MAP_WIDTH);
   assert.equal(state.monster.hp, 18);
@@ -107,7 +109,7 @@ test("seeded cave generation is repeatable but varies between seeds", () => {
   assert.deepEqual(first.map, repeated.map);
   assert.deepEqual(first.floor, repeated.floor);
   assert.notDeepEqual(first.floor, alternate.floor);
-  for (const [x, y] of [[2, 2], [18, 12], [14, 7], [4, 3], [6, 10], [17, 4], [17, 11]]) {
+  for (const [x, y] of [[2, 2], [38, 26], [28, 14], [4, 3], [6, 10], [17, 4], [17, 11], [34, 5], [34, 24], [24, 24], [10, 22]]) {
     assert.equal(first.map[y][x], ".");
   }
 });
