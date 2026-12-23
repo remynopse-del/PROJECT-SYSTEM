@@ -211,9 +211,15 @@ class CombatEncounter:
         elif self.is_victory:
             self.finish("hostiles_defeated")
         elif self.status == "active" and actor_id in self.turn_order:
+            old_index = self.turn_order.index(actor_id)
             remaining = tuple(x for x in self.turn_order if x not in self.defeated_ids)
             self.turn_order = remaining
-            self.turn_index = min(self.turn_index, max(0, len(remaining) - 1))
+            if old_index < self.turn_index:
+                self.turn_index -= 1
+            if self.turn_order:
+                self.turn_index = min(self.turn_index, len(self.turn_order) - 1)
+            else:
+                self.turn_index = 0
 
     def finish(self, reason: CombatEndReason) -> None:
         if self.status != "active":
