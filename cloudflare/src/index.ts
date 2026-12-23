@@ -486,7 +486,7 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     ).bind(user.id, worldId, new Date().toISOString()).run();
     const result = await env.DB.prepare(
       "SELECT action_id, payload_json, status, sequence, created_at, expires_at, consumed_tick " +
-      "FROM system_world_actions WHERE owner_id = ? AND world_id = ? ORDER BY sequence ASC LIMIT ?"
+      "FROM system_world_actions WHERE owner_id = ? AND world_id = ? ORDER BY sequence DESC LIMIT ?"
     ).bind(user.id, worldId, limit).all<{
       action_id: string; payload_json: string; status: string; sequence: number;
       created_at: string; expires_at: string; consumed_tick: number | null;
