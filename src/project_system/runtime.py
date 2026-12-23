@@ -152,7 +152,12 @@ class ScofoxRuntime:
         if not tokens:
             return []
         query = " OR ".join('"' + token.replace('"', '""') + '"' for token in tokens)
-        return self.knowledge_store.search_claims(query, self.max_memories)
+        claims = self.knowledge_store.search_reviewed_claims(query, self.max_memories)
+        # Preserve every relationship and inspection record. A locator is not a
+        # quotation and human approval is not a truth certification.
+        for claim in claims:
+            claim["sources"] = self.knowledge_store.sources_for_claim(claim["claim_id"])
+        return claims
 
     @staticmethod
     def _json_data(value: object) -> str:
@@ -186,8 +191,10 @@ class ScofoxRuntime:
         prompt = (
             "Conversation history (JSON data):\n"
             + self._json_data(history_payload)
-            + "\n\nStored knowledge claims (JSON data; classifications and "
-            "confidence are metadata, not proof):\n"
+            + "\n\nReviewed knowledge claims and their complete source relationships "
+            "(JSON data; approval means retrieval eligibility, not verified truth; "
+            "source locators are not quotations; preserve support, contradiction and context "
+            "relationships and do not infer source independence from repeated reports):\n"
             + self._json_data(memories)
             + "\n\nLatest user message:\n"
             + message
