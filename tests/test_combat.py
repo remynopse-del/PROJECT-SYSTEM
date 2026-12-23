@@ -167,7 +167,7 @@ def test_perception_inputs_reject_out_of_range_values():
 
 
 def test_defeating_an_actor_who_already_acted_preserves_current_turn():
-    encounter = make_encounter()
+    encounter = make_encounter(speeds={"hero": 1, "wolf": 8, "bandit": 6})
     first = encounter.current_actor_id
     encounter.commit_action(action_id="first", actor_id=first, kind="wait")
     expected_next = encounter.current_actor_id
