@@ -269,6 +269,7 @@ function renderWorldEditor(world) {
 function renderActionQueue(world, actions) {
   const section = node("section", "action-queue");
   section.append(node("h4", "", "Player context queue"));
+  section.append(node("p", "world-meta", "Recent signals · newest first"));
   section.append(node("p", "form-note",
     "Submit short context tags for the next world tick. These influence existing NPC and encounter context rules only; they do not move the player or perform combat, inventory, or quest actions."));
   const list = node("div", "action-list");
