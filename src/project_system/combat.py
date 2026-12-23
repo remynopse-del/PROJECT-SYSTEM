@@ -113,7 +113,7 @@ class CombatEncounter:
             raise ValueError("Encounter, player, and at least one hostile are required")
         if player_id in hostiles or len(actors) != len(set(actors)):
             raise ValueError("Combatants must have unique IDs and hostiles cannot include the player")
-        if set(speeds) != set(actors) or any(not isinstance(v, int) or v < 0 for v in speeds.values()):
+        if set(speeds) != set(actors) or any(not isinstance(v, int) or isinstance(v, bool) or v < 0 for v in speeds.values()):
             raise ValueError("A non-negative integer speed is required for every combatant")
         if trigger not in ("enemy_detected_player", "player_attacked_hostile", "hostile_hit_player"):
             raise ValueError("Unsupported combat trigger")
@@ -122,7 +122,7 @@ class CombatEncounter:
         if trigger != "enemy_detected_player" and opening_action is None:
             raise ValueError("Attack-triggered combat must preserve its initiating action")
         if opening_action is not None:
-            if not opening_action.action_id.strip() or opening_action.actor_id not in actors:
+            if (not opening_action.action_id.strip() or opening_action.actor_id not in actors\n                    or opening_action.kind not in ("melee", "ranged", "ability")):
                 raise ValueError("Opening action must have a valid ID and combatant")
             if opening_action.target_id not in actors or opening_action.actor_id == opening_action.target_id:
                 raise ValueError("Opening action target must be another combatant")
