@@ -106,6 +106,7 @@ class WorldTickEngine:
 
         shared_npc_tags = set(
             request.environment_tags
+            + request.player_action_tags
             + request.nearby_activity_tags
             + request.faction_tags
             + request.threat_tags
