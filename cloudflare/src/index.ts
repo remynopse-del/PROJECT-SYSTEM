@@ -277,6 +277,109 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     return json({ authenticated: true, email: user.email });
   }
 
+  if (request.method === "GET" && path === "/v1/mobile/worlds") {
+    const result = await env.DB.prepare(
+      "SELECT world_id, status, tick_interval_seconds, last_tick, next_tick_at, last_error, created_at, updated_at " +
+      "FROM system_worlds WHERE owner_id = ? ORDER BY updated_at DESC LIMIT 30"
+    ).bind(user.id).all();
+    return json({ worlds: result.results || [] });
+  }
+
+  if (request.method === "POST" && path === "/v1/mobile/worlds") {
+    if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
+    const body = await bodyObject(request, MAX_WORLD_BODY_BYTES);
+    if (!body || !isRecord(body.snapshot)) return json({ error: "A world snapshot object is required." }, 400);
+    const interval = body.tick_interval_seconds === undefined ? 3600 : Number(body.tick_interval_seconds);
+    if (!Number.isInteger(interval) || interval < 300 || interval > 86400) {
+      return json({ error: "tick_interval_seconds must be between 300 and 86400." }, 400);
+    }
+    const worldId = crypto.randomUUID();
+    const snapshot = { ...body.snapshot, world_id: worldId };
+    if (!validWorldSnapshot(snapshot, true)) {
+      return json({ error: "The initial snapshot must use schema version 1 and start at tick -1." }, 400);
+    }
+    const snapshotJson = canonicalJson(snapshot);
+    if (new TextEncoder().encode(snapshotJson).byteLength > MAX_WORLD_SNAPSHOT_BYTES) {
+      return json({ error: "World snapshot exceeds the 256 KiB limit." }, 413);
+    }
+    const now = new Date().toISOString();
+    const nextTickAt = new Date(Date.now() + interval * 1000).toISOString();
+    await env.DB.prepare(
+      "INSERT INTO system_worlds (world_id, owner_id, status, snapshot_json, tick_interval_seconds, " +
+      "last_tick, last_event_hash, next_tick_at, created_at, updated_at) " +
+      "VALUES (?, ?, 'paused', ?, ?, -1, 'GENESIS', ?, ?, ?)"
+    ).bind(worldId, user.id, snapshotJson, interval, nextTickAt, now, now).run();
+    return json({
+      world: {
+        world_id: worldId, status: "paused", tick_interval_seconds: interval,
+        last_tick: -1, next_tick_at: nextTickAt, snapshot
+      }
+    }, 201);
+  }
+
+  const worldEventsMatch = path.match(/^\\/v1\\/mobile\\/worlds\\/([0-9a-f-]{36})\\/events$/i);
+  if (request.method === "GET" && worldEventsMatch) {
+    const worldId = worldEventsMatch[1];
+    const owned = await env.DB.prepare(
+      "SELECT world_id FROM system_worlds WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldId, user.id).first();
+    if (!owned) return json({ error: "World not found." }, 404);
+    const afterTick = Number(url.searchParams.get("after_tick") ?? -1);
+    const limit = Number(url.searchParams.get("limit") ?? 20);
+    if (!Number.isInteger(afterTick) || afterTick < -1 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
+      return json({ error: "Invalid event cursor or page size." }, 400);
+    }
+    const result = await env.DB.prepare(
+      "SELECT tick, request_hash, report_json, state_hash, previous_hash, event_hash, created_at " +
+      "FROM system_world_tick_events WHERE world_id = ? AND tick > ? ORDER BY tick DESC LIMIT ?"
+    ).bind(worldId, afterTick, limit).all<{
+      tick: number; request_hash: string; report_json: string; state_hash: string;
+      previous_hash: string; event_hash: string; created_at: string;
+    }>();
+    return json({ events: (result.results || []).map(event => ({
+      tick: event.tick, request_hash: event.request_hash,
+      report: JSON.parse(event.report_json), state_hash: event.state_hash,
+      previous_hash: event.previous_hash, event_hash: event.event_hash,
+      created_at: event.created_at
+    })) });
+  }
+
+  const worldControlMatch = path.match(/^\\/v1\\/mobile\\/worlds\\/([0-9a-f-]{36})\\/(pause|resume)$/i);
+  if (request.method === "POST" && worldControlMatch) {
+    if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
+    const worldId = worldControlMatch[1], action = worldControlMatch[2];
+    const now = new Date().toISOString();
+    const result = action === "resume"
+      ? await env.DB.prepare(
+          "UPDATE system_worlds SET status = 'active', next_tick_at = ?, lease_owner = NULL, " +
+          "lease_until = NULL, failure_count = 0, last_error = NULL, updated_at = ? " +
+          "WHERE world_id = ? AND owner_id = ?"
+        ).bind(new Date(Date.now() + 3600 * 1000).toISOString(), now, worldId, user.id).run()
+      : await env.DB.prepare(
+          "UPDATE system_worlds SET status = 'paused', lease_owner = NULL, lease_until = NULL, updated_at = ? " +
+          "WHERE world_id = ? AND owner_id = ?"
+        ).bind(now, worldId, user.id).run();
+    if ((result.meta?.changes || 0) !== 1) return json({ error: "World not found." }, 404);
+    return json({ world_id: worldId, status: action === "resume" ? "active" : "paused" });
+  }
+
+  const worldMatch = path.match(/^\\/v1\\/mobile\\/worlds\\/([0-9a-f-]{36})$/i);
+  if (request.method === "GET" && worldMatch) {
+    const world = await env.DB.prepare(
+      "SELECT world_id, status, snapshot_json, tick_interval_seconds, last_tick, next_tick_at, " +
+      "last_event_hash, last_error, created_at, updated_at FROM system_worlds " +
+      "WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldMatch[1], user.id).first<WorldRow>();
+    if (!world) return json({ error: "World not found." }, 404);
+    return json({
+      world_id: world.world_id, status: world.status,
+      snapshot: JSON.parse(world.snapshot_json),
+      tick_interval_seconds: world.tick_interval_seconds, last_tick: world.last_tick,
+      next_tick_at: world.next_tick_at, last_event_hash: world.last_event_hash,
+      last_error: world.last_error, created_at: world.created_at, updated_at: world.updated_at
+    });
+  }
+
   if (request.method === "GET" && path === "/v1/mobile/sessions") {
     const result = await env.DB.prepare(
       "SELECT session_id, created_at, updated_at FROM system_conversation_sessions WHERE user_id = ? ORDER BY updated_at DESC LIMIT 30"
