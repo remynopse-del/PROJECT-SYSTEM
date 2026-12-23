@@ -349,12 +349,16 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
     const worldId = worldControlMatch[1], action = worldControlMatch[2];
     const now = new Date().toISOString();
+    const ownedWorld = await env.DB.prepare(
+      "SELECT tick_interval_seconds FROM system_worlds WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldId, user.id).first<{ tick_interval_seconds: number }>();
+    if (!ownedWorld) return json({ error: "World not found." }, 404);
     const result = action === "resume"
       ? await env.DB.prepare(
           "UPDATE system_worlds SET status = 'active', next_tick_at = ?, lease_owner = NULL, " +
           "lease_until = NULL, failure_count = 0, last_error = NULL, updated_at = ? " +
           "WHERE world_id = ? AND owner_id = ?"
-        ).bind(new Date(Date.now() + 3600 * 1000).toISOString(), now, worldId, user.id).run()
+        ).bind(new Date(Date.now() + ownedWorld.tick_interval_seconds * 1000).toISOString(), now, worldId, user.id).run()
       : await env.DB.prepare(
           "UPDATE system_worlds SET status = 'paused', lease_owner = NULL, lease_until = NULL, updated_at = ? " +
           "WHERE world_id = ? AND owner_id = ?"
