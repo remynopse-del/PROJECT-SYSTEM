@@ -147,27 +147,89 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function validWorldSnapshot(value: unknown, initial = false): value is Record<string, unknown> {
   if (!isRecord(value)) return false;
+  const str = (item: unknown, max = 200): item is string =>
+    typeof item === "string" && item.trim().length > 0 && item.length <= max;
+  const int = (item: unknown, min = 0, max = Number.MAX_SAFE_INTEGER): item is number =>
+    Number.isSafeInteger(item) && (item as number) >= min && (item as number) <= max;
+  const ratio = (item: unknown): item is number =>
+    typeof item === "number" && Number.isFinite(item) && item >= 0 && item <= 1;
+  const strings = (item: unknown): item is string[] =>
+    Array.isArray(item) && item.length <= 100 && item.every(entry => typeof entry === "string" && entry.length <= 100);
+  const hours = (item: unknown): boolean =>
+    item === null || (Array.isArray(item) && item.length === 2 && int(item[0], 0, 23) && int(item[1], 0, 23));
   if (value.schema_version !== 1 || typeof value.world_id !== "string" ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value.world_id) ||
       !Number.isSafeInteger(value.world_seed) ||
-      !Number.isInteger(value.tick) || (initial ? value.tick !== -1 : (value.tick as number) < 0) ||
-      !Number.isInteger(value.hour) || (value.hour as number) < 0 || (value.hour as number) > 23 ||
-      typeof value.location !== "string" || !value.location.trim() || value.location.length > 200 ||
-      (value.world_name !== undefined && (typeof value.world_name !== "string" || !value.world_name.trim() || value.world_name.length > 60)) ||
-      !Number.isInteger(value.seasonal_growth_per_1000 ?? 0) ||
-      (Number(value.seasonal_growth_per_1000 ?? 0) < -1000) ||
-      (Number(value.seasonal_growth_per_1000 ?? 0) > 1000) ||
+      !int(value.tick, initial ? -1 : 0) || (initial && value.tick !== -1) ||
+      !int(value.hour, 0, 23) || !str(value.location) ||
+      (value.world_name !== undefined && !str(value.world_name, 60)) ||
+      !int(value.seasonal_growth_per_1000 ?? 0, -1000, 1000) ||
       !Array.isArray(value.habitats) || value.habitats.length > 100 ||
       !Array.isArray(value.npcs) || value.npcs.length > 100 ||
       !Array.isArray(value.encounter_patterns) || value.encounter_patterns.length > 100 ||
       !isRecord(value.recent_encounters ?? {})) return false;
   for (const key of ["environment_tags", "player_action_tags", "nearby_activity_tags", "faction_tags", "threat_tags"]) {
-    const tags = value[key] ?? [];
-    if (!Array.isArray(tags) || tags.length > 100 ||
-        tags.some(tag => typeof tag !== "string" || tag.length > 100)) return false;
+    if (!strings(value[key] ?? [])) return false;
   }
-  const recent = (value.recent_encounters ?? {}) as Record<string, unknown>;
-  if (Object.values(recent).some(tick => !Number.isInteger(tick) || (tick as number) < 0 || (tick as number) > (value.tick as number))) return false;
+  const habitatIds = new Set<string>();
+  for (const raw of value.habitats) {
+    if (!isRecord(raw) || !str(raw.habitat_id) || habitatIds.has(raw.habitat_id) ||
+        !int(raw.food) || !int(raw.water) || !str(raw.season, 60) ||
+        !Array.isArray(raw.species) || raw.species.length > 100) return false;
+    habitatIds.add(raw.habitat_id);
+    const speciesIds = new Set<string>();
+    for (const species of raw.species) {
+      if (!isRecord(species) || !str(species.species_id) || speciesIds.has(species.species_id) ||
+          !int(species.population) || !int(species.carrying_capacity, 1) ||
+          !int(species.birth_rate_per_1000) || !int(species.mortality_per_1000) ||
+          !int(species.food_need ?? 1) || !int(species.water_need ?? 1)) return false;
+      speciesIds.add(species.species_id);
+    }
+  }
+  const npcIds = new Set<string>();
+  for (const raw of value.npcs) {
+    if (!isRecord(raw) || !isRecord(raw.profile) || !isRecord(raw.context) ||
+        !str(raw.profile.npc_id) || npcIds.has(raw.profile.npc_id) || !str(raw.profile.role) ||
+        !(raw.profile.faction_id === null || raw.profile.faction_id === undefined || str(raw.profile.faction_id)) ||
+        !strings(raw.profile.traits ?? []) || !Array.isArray(raw.profile.memories ?? []) ||
+        (raw.profile.memories as unknown[]).length > 100 ||
+        !int(raw.context.tick) || !int(raw.context.hour, 0, 23) || !str(raw.context.location) ||
+        !strings(raw.context.tags ?? []) || !strings(raw.context.faction_orders ?? []) ||
+        !strings(raw.context.known_facts ?? []) || !ratio(raw.context.health_ratio ?? 1) ||
+        !isRecord(raw.context.needs ?? {}) || !Array.isArray(raw.goals ?? []) ||
+        (raw.goals as unknown[]).length > 100) return false;
+    npcIds.add(raw.profile.npc_id);
+    for (const memory of raw.profile.memories as unknown[]) {
+      if (!isRecord(memory) || !int(memory.tick) || !str(memory.category) ||
+          !str(memory.summary, 1000) || !strings(memory.tags ?? [])) return false;
+    }
+    for (const need of Object.values(raw.context.needs as Record<string, unknown>)) if (!ratio(need)) return false;
+    const goalIds = new Set<string>();
+    for (const goal of raw.goals as unknown[]) {
+      if (!isRecord(goal) || !str(goal.goal_id) || goalIds.has(goal.goal_id) || !str(goal.action) ||
+          !int(goal.priority) || !strings(goal.required_tags ?? []) || !strings(goal.forbidden_tags ?? []) ||
+          !strings(goal.required_orders ?? []) || !strings(goal.required_facts ?? []) ||
+          !ratio(goal.min_health_ratio ?? 0) || !ratio(goal.max_health_ratio ?? 1) ||
+          Number(goal.min_health_ratio ?? 0) > Number(goal.max_health_ratio ?? 1) ||
+          !isRecord(goal.need_thresholds ?? {}) || !hours(goal.active_hours ?? null) ||
+          !(goal.target === null || goal.target === undefined || str(goal.target))) return false;
+      goalIds.add(goal.goal_id);
+      for (const threshold of Object.values((goal.need_thresholds ?? {}) as Record<string, unknown>)) if (!ratio(threshold)) return false;
+    }
+  }
+  const encounterIds = new Set<string>();
+  for (const pattern of value.encounter_patterns) {
+    if (!isRecord(pattern) || !str(pattern.encounter_id) || encounterIds.has(pattern.encounter_id) ||
+        !str(pattern.title, 160) || !str(pattern.kind, 60) ||
+        !strings(pattern.required_any ?? []) || !strings(pattern.causal_tags ?? []) ||
+        !strings(pattern.forbidden_tags ?? []) || !hours(pattern.active_hours ?? null) ||
+        !int(pattern.base_weight ?? 1, 1) || !int(pattern.cooldown_ticks ?? 0) ||
+        !isRecord(pattern.payload ?? {})) return false;
+    encounterIds.add(pattern.encounter_id);
+  }
+  const recent = value.recent_encounters as Record<string, unknown>;
+  if (Object.entries(recent).length > 100 ||
+      Object.values(recent).some(tick => !int(tick, 0, value.tick as number))) return false;
   return true;
 }
 
