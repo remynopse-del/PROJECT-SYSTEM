@@ -1,61 +1,78 @@
-# World-tick runtime adapter
+# World-tick runtime and recoverable snapshots
 
 `WorldTickRuntime` connects the deterministic one-tick engine to
-`WorldTickJournal`. It calculates a report and commits the report plus the
-next complete world snapshot through the journal's atomic transaction.
+`WorldTickJournal`. `WorldSnapshot` provides a versioned JSON representation
+of the complete authored world inputs needed to resume simulation after a
+restart.
 
 ## Minimal use
 
 ```python
-from project_system.world_tick import WorldTickRequest
+from project_system.world_snapshot import WorldSnapshot
 from project_system.world_tick_journal import WorldTickJournal
 from project_system.world_tick_runtime import WorldTickRuntime
 
 journal = WorldTickJournal("world.sqlite")
 runtime = WorldTickRuntime(journal)
 
-state = {
-    "world_id": "northern-valley",
-    "world_seed": 42,
-    "tick": -1,  # Initial state, before tick zero
-    "habitats": [],
-    "recent_encounters": {},
-    # Caller-owned player, NPC, faction, quest, and authored world data
-}
-
-request = WorldTickRequest(
+snapshot = WorldSnapshot(
+    world_id="northern-valley",
     world_seed=42,
-    tick=0,
+    tick=-1,  # Initial state, before tick zero
     hour=7,
     location="Northern Forest",
-    habitats=(),
-    npcs=(),
-    encounter_patterns=(),
+    # Add authored habitats, NPC agents, goals, and encounter patterns here.
+    extras={"player": {"level": 1, "hp": 100}},
 )
 
-execution = runtime.advance("northern-valley", request, state)
-state = execution.state  # Supply this snapshot for the next tick
+execution, snapshot = runtime.advance_snapshot(
+    snapshot,
+    hour=8,
+    player_action_tags=("player_called",),
+)
+
+# Recover the complete typed snapshot after a process restart.
+recovered = WorldSnapshot.from_dict(journal.load_state("northern-valley"))
+next_execution, snapshot = runtime.advance_snapshot(recovered, hour=9)
 ```
 
-## Contract
+## Snapshot contents
 
-- The first request is tick zero and the supplied initial snapshot has tick
-  `-1`; every later request must be exactly one tick after its input snapshot.
-- If present, `world_id` and `world_seed` in the snapshot must match the
-  request.
-- The runtime preserves caller-owned fields and replaces only `tick`,
-  `habitats`, and `recent_encounters` with the deterministic tick outputs.
-- Identical retries are idempotent when the same pre-tick snapshot and request
-  are supplied again.
-- The journal stores a hash of the request, the complete report, and the next
-  state snapshot in one transaction.
+Schema version 1 serializes and validates:
 
-The caller still owns construction and serialization of authored NPC profiles,
-encounter patterns, player/faction/quest state, time progression, and any
-player-action changes between ticks. A world snapshot must be JSON-compatible.
-The runtime does not grant XP, alter LAW rules, create unsupplied NPC goals or
-encounter patterns, call an LLM, access the network, or schedule background work.
+- World identity, seed, completed tick, hour, and location.
+- Habitat resources and species populations.
+- NPC profiles, bounded memories, local context, authored goals, schedules,
+  needs, and faction orders.
+- Authored encounter patterns, trigger/causal/forbidden tags, cooldowns,
+  active hours, and JSON payloads.
+- World tags, pending player-action tags, seasonal growth modifier, and
+  recent encounter cooldown history.
+- Unknown caller-owned fields in `extras`, such as player, faction, quest, and
+  inventory state, so the codec does not discard data it does not own.
 
-This is a deterministic local runtime adapter, not yet a Cloudflare D1 or mobile
-chat integration. A wall-clock scheduler and a secure remote world API remain
-separate milestones.
+`WorldSnapshot.to_dict()` returns JSON-compatible data.
+`WorldSnapshot.from_dict()` reconstructs the typed model and rejects
+unsupported schema versions or invalid nested values. The schema version must
+be incremented deliberately when the serialized contract changes.
+
+## Tick and persistence contract
+
+- The initial snapshot has tick `-1`; the first request is tick zero.
+- Each request must be exactly one tick after its input snapshot.
+- World ID and seed must agree with the snapshot.
+- The runtime preserves caller-owned fields and updates the complete known
+  snapshot: time/location, habitats, authored NPC and encounter data, tags,
+  and encounter cooldowns.
+- Player-action tags are consumed by the tick and cleared in the next snapshot.
+- Identical retries are idempotent when supplied the same pre-tick snapshot.
+- The request hash, full report, and complete next-state snapshot are committed
+  atomically by the journal.
+
+The caller still owns authored content, deterministic rule validation, and
+changes to player/faction/quest state between ticks. The runtime does not grant
+XP, alter LAW rules, invent unsupplied NPC goals or encounter patterns, call an
+LLM, access the network, or schedule background work.
+
+This remains a local deterministic runtime. Cloudflare D1, mobile chat, and a
+wall-clock scheduler are separate milestones.
