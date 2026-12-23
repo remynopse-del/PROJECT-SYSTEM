@@ -164,3 +164,12 @@ def test_perception_inputs_reject_out_of_range_values():
         PerceptionInput(distance=-1, sight_range=3)
     with pytest.raises(ValueError):
         PerceptionInput(distance=1, sight_range=3, stealth=101)
+
+
+def test_defeating_an_actor_who_already_acted_preserves_current_turn():
+    encounter = make_encounter()
+    first = encounter.current_actor_id
+    encounter.commit_action(action_id="first", actor_id=first, kind="wait")
+    expected_next = encounter.current_actor_id
+    encounter.mark_defeated(first)
+    assert encounter.current_actor_id == expected_next
