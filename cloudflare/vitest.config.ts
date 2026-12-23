@@ -10,9 +10,9 @@ export default defineConfig({
     cloudflareTest(async () => {
       const migrations = await readD1Migrations(path.join(root, "migrations"));
       return {
+        remoteBindings: false,
         wrangler: { configPath: path.join(root, "wrangler.toml") },
         miniflare: {
-          remoteBindings: false,
           bindings: {
             SYSTEM_API_TOKEN: "integration-test-token",
             TEST_MIGRATIONS: migrations
