@@ -147,6 +147,8 @@ class KnowledgeStore:
             raise ValueError("Relationship must be supports, contradicts, or context")
         if assessment not in {"supports", "contradicts", "context", "insufficient"}:
             raise ValueError("Assessment must be supports, contradicts, context, or insufficient")
+        if assessment not in {relationship, "insufficient"}:
+            raise ValueError("Assessment must match the linked relationship or be insufficient")
         if not isinstance(rationale, str) or not rationale.strip() or len(rationale.strip()) > 2000:
             raise ValueError("Review rationale must be non-empty and at most 2000 characters")
         if not isinstance(reviewer, str) or not reviewer.strip() or len(reviewer.strip()) > 200:
@@ -212,8 +214,16 @@ class KnowledgeStore:
                     raise ValueError("A claim needs at least one linked source before approval")
                 if any(link["assessment"] is None for link in links):
                     raise ValueError("Every linked source locator must be reviewed before approval")
-                if not any(link["assessment"] == "supports" for link in links):
-                    raise ValueError("At least one inspected source must support the claim")
+                if any(
+                    link["assessment"] not in {link["relationship"], "insufficient"}
+                    for link in links
+                ):
+                    raise ValueError("Each source assessment must match its linked relationship")
+                if not any(
+                    link["relationship"] == "supports" and link["assessment"] == "supports"
+                    for link in links
+                ):
+                    raise ValueError("At least one inspected supporting source must support the claim")
             reviewed_at = datetime.now(timezone.utc).isoformat()
             db.execute("""UPDATE claims SET review_status = ?, reviewed_at = ?, reviewed_by = ?
                 WHERE claim_id = ?""", (status, reviewed_at, reviewer.strip(), claim_id))
