@@ -526,6 +526,188 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
   await safeRecordUsage(env, "api_requests");
   const now = new Date().toISOString();
 
+  if (request.method === "POST" && url.pathname === "/v1/world-ticks/claim") {
+    const body = await bodyObject(request);
+    if (!body || typeof body.worker_id !== "string" || !body.worker_id.trim() || body.worker_id.length > 100) {
+      return json({ error: "worker_id is required." }, 400);
+    }
+    const leaseSeconds = body.lease_seconds === undefined ? 300 : Number(body.lease_seconds);
+    if (!Number.isInteger(leaseSeconds) || leaseSeconds < 30 || leaseSeconds > 900) {
+      return json({ error: "lease_seconds must be between 30 and 900." }, 400);
+    }
+    const leaseUntil = new Date(Date.now() + leaseSeconds * 1000).toISOString();
+    const row = await env.DB.prepare(`
+      UPDATE system_worlds SET lease_owner = ?, lease_until = ?, updated_at = ?
+      WHERE world_id = (
+        SELECT world_id FROM system_worlds
+        WHERE status = 'active' AND next_tick_at <= ?
+          AND (lease_until IS NULL OR lease_until <= ?)
+        ORDER BY next_tick_at, world_id LIMIT 1
+      )
+      AND status = 'active' AND (lease_until IS NULL OR lease_until <= ?)
+      RETURNING world_id, snapshot_json, last_tick, tick_interval_seconds, lease_until
+    `).bind(body.worker_id.trim(), leaseUntil, now, now, now, now).first<{
+      world_id: string; snapshot_json: string; last_tick: number;
+      tick_interval_seconds: number; lease_until: string;
+    }>();
+    if (!row) return json({ world: null });
+    return json({
+      world: {
+        world_id: row.world_id, snapshot: JSON.parse(row.snapshot_json),
+        last_tick: row.last_tick, tick_interval_seconds: row.tick_interval_seconds,
+        lease_until: row.lease_until
+      }
+    });
+  }
+
+  const worldCompleteMatch = url.pathname.match(/^\\/v1\\/world-ticks\\/([0-9a-f-]{36})\\/complete$/i);
+  if (request.method === "POST" && worldCompleteMatch) {
+    const worldId = worldCompleteMatch[1];
+    const body = await bodyObject(request, MAX_WORLD_BODY_BYTES);
+    if (!body || typeof body.worker_id !== "string" || !body.worker_id.trim() ||
+        !Number.isSafeInteger(body.tick) || (body.tick as number) < 0 ||
+        !isRecord(body.request) || !isRecord(body.report) || !validWorldSnapshot(body.state)) {
+      return json({ error: "worker_id, tick, request, report, and a valid next snapshot are required." }, 400);
+    }
+    const tick = body.tick as number;
+    const requestObject = body.request, reportObject = body.report, stateObject = body.state;
+    if (requestObject.tick !== tick || reportObject.tick !== tick ||
+        stateObject.tick !== tick || stateObject.world_id !== worldId ||
+        !Number.isSafeInteger(requestObject.world_seed)) {
+      return json({ error: "Request, report, and snapshot tick/world identity do not agree." }, 400);
+    }
+
+    let requestJson: string, reportJson: string, stateJson: string;
+    try {
+      requestJson = canonicalJson(requestObject);
+      reportJson = canonicalJson(reportObject);
+      stateJson = canonicalJson(stateObject);
+    } catch {
+      return json({ error: "Tick payload is not valid JSON." }, 400);
+    }
+    if (new TextEncoder().encode(requestJson).byteLength > MAX_WORLD_REPORT_BYTES ||
+        new TextEncoder().encode(reportJson).byteLength > MAX_WORLD_REPORT_BYTES) {
+      return json({ error: "Request or report exceeds the 64 KiB limit." }, 413);
+    }
+    if (new TextEncoder().encode(stateJson).byteLength > MAX_WORLD_SNAPSHOT_BYTES) {
+      return json({ error: "Next snapshot exceeds the 256 KiB limit." }, 413);
+    }
+
+    const requestHash = await sha256Hex(requestJson);
+    const stateHash = await sha256Hex(stateJson);
+    const world = await env.DB.prepare(
+      "SELECT world_id, status, snapshot_json, tick_interval_seconds, last_tick, last_event_hash, " +
+      "lease_owner, lease_until FROM system_worlds WHERE world_id = ?"
+    ).bind(worldId).first<WorldRow>();
+    if (!world) return json({ error: "World not found." }, 404);
+
+    const existing = await env.DB.prepare(
+      "SELECT request_hash, report_json, state_hash, event_hash FROM system_world_tick_events WHERE world_id = ? AND tick = ?"
+    ).bind(worldId, tick).first<{
+      request_hash: string; report_json: string; state_hash: string; event_hash: string;
+    }>();
+    if (existing) {
+      if (existing.request_hash === requestHash && existing.report_json === reportJson && existing.state_hash === stateHash) {
+        return json({ committed: true, replayed: true, world_id: worldId, tick, event_hash: existing.event_hash });
+      }
+      return json({ error: "A different event already exists for this world tick." }, 409);
+    }
+
+    const currentSnapshot = JSON.parse(world.snapshot_json) as Record<string, unknown>;
+    if (world.status !== "active" || world.lease_owner !== body.worker_id.trim() ||
+        !world.lease_until || world.lease_until <= now) {
+      return json({ error: "Worker does not own an active world lease." }, 409);
+    }
+    if (world.last_tick !== tick - 1 || requestObject.world_seed !== currentSnapshot.world_seed ||
+        stateObject.world_seed !== currentSnapshot.world_seed) {
+      return json({ error: "World tick sequence or seed does not match the stored snapshot." }, 409);
+    }
+
+    const previousHash = world.last_event_hash || "GENESIS";
+    const eventHash = await sha256Hex(canonicalJson({
+      world_id: worldId, tick, request_hash: requestHash,
+      report: JSON.parse(reportJson), state_hash: stateHash,
+      previous_hash: previousHash
+    }));
+    const nextTickAt = new Date(Date.now() + world.tick_interval_seconds * 1000).toISOString();
+    const insertEvent = env.DB.prepare(`
+      INSERT INTO system_world_tick_events
+        (world_id, tick, request_hash, report_json, state_hash, previous_hash, event_hash, created_at)
+      SELECT ?, ?, ?, ?, ?, ?, ?, ?
+      WHERE EXISTS (
+        SELECT 1 FROM system_worlds
+        WHERE world_id = ? AND status = 'active' AND last_tick = ?
+          AND lease_owner = ? AND lease_until > ?
+      )
+    `).bind(worldId, tick, requestHash, reportJson, stateHash, previousHash, eventHash, now,
+      worldId, tick - 1, body.worker_id.trim(), now);
+    const updateWorld = env.DB.prepare(`
+      UPDATE system_worlds SET snapshot_json = ?, last_tick = ?, last_event_hash = ?,
+        next_tick_at = ?, lease_owner = NULL, lease_until = NULL,
+        failure_count = 0, last_error = NULL, updated_at = ?
+      WHERE world_id = ? AND status = 'active' AND last_tick = ?
+        AND lease_owner = ? AND lease_until > ?
+        AND EXISTS (
+          SELECT 1 FROM system_world_tick_events
+          WHERE world_id = ? AND tick = ? AND event_hash = ?
+        )
+    `).bind(stateJson, tick, eventHash, nextTickAt, now, worldId, tick - 1,
+      body.worker_id.trim(), now, worldId, tick, eventHash);
+    try {
+      const results = await env.DB.batch([insertEvent, updateWorld]);
+      if ((results[0].meta?.changes || 0) !== 1 || (results[1].meta?.changes || 0) !== 1) {
+        return json({ error: "World lease or tick sequence changed before commit." }, 409);
+      }
+    } catch {
+      const retry = await env.DB.prepare(
+        "SELECT request_hash, report_json, state_hash, event_hash FROM system_world_tick_events WHERE world_id = ? AND tick = ?"
+      ).bind(worldId, tick).first<{
+        request_hash: string; report_json: string; state_hash: string; event_hash: string;
+      }>();
+      if (retry && retry.request_hash === requestHash && retry.report_json === reportJson && retry.state_hash === stateHash) {
+        return json({ committed: true, replayed: true, world_id: worldId, tick, event_hash: retry.event_hash });
+      }
+      return json({ error: "World tick commit conflicted; retry after checking the stored tick." }, 409);
+    }
+    return json({
+      committed: true, replayed: false, world_id: worldId, tick,
+      request_hash: requestHash, state_hash: stateHash,
+      previous_hash: previousHash, event_hash: eventHash, next_tick_at: nextTickAt
+    });
+  }
+
+  const worldFailMatch = url.pathname.match(/^\\/v1\\/world-ticks\\/([0-9a-f-]{36})\\/fail$/i);
+  if (request.method === "POST" && worldFailMatch) {
+    const body = await bodyObject(request);
+    if (!body || typeof body.worker_id !== "string" || !body.worker_id.trim()) {
+      return json({ error: "worker_id is required." }, 400);
+    }
+    const worldId = worldFailMatch[1];
+    const world = await env.DB.prepare(
+      "SELECT failure_count, tick_interval_seconds, lease_owner, lease_until FROM system_worlds WHERE world_id = ?"
+    ).bind(worldId).first<{
+      failure_count: number; tick_interval_seconds: number;
+      lease_owner: string | null; lease_until: string | null;
+    }>();
+    if (!world) return json({ error: "World not found." }, 404);
+    if (world.lease_owner !== body.worker_id.trim() || !world.lease_until || world.lease_until <= now) {
+      return json({ error: "Worker does not own an active world lease." }, 409);
+    }
+    const failureCount = world.failure_count + 1;
+    const paused = failureCount >= 5;
+    const retryDelay = Math.min(3600, 60 * (2 ** Math.min(failureCount - 1, 6)));
+    const nextTickAt = new Date(Date.now() + retryDelay * 1000).toISOString();
+    const error = typeof body.error === "string" ? body.error.slice(0, 1000) : "unspecified failure";
+    const result = await env.DB.prepare(
+      "UPDATE system_worlds SET status = ?, failure_count = ?, last_error = ?, next_tick_at = ?, " +
+      "lease_owner = NULL, lease_until = NULL, updated_at = ? " +
+      "WHERE world_id = ? AND lease_owner = ? AND lease_until > ?"
+    ).bind(paused ? "paused" : "active", failureCount, error, nextTickAt, now,
+      worldId, body.worker_id.trim(), now).run();
+    if ((result.meta?.changes || 0) !== 1) return json({ error: "World lease expired before failure update." }, 409);
+    return json({ world_id: worldId, status: paused ? "paused" : "active", failure_count: failureCount });
+  }
+
 
   // Full-snapshot sync: server-to-server only. Replacing the active pointer and
   // pruning stale snapshots in one D1 batch also revokes claims no longer approved.
