@@ -176,7 +176,45 @@ function draw(time){
     text("TACTICAL ENCOUNTER",16,24,"#e6bd8b","bold 10px system-ui");
   }
 }
-function updatePanels(){
+
+let activeCodexTab = "character";
+function updateCodex(){
+  const content=document.querySelector("#codex-content");
+  if(!content)return;
+  document.querySelectorAll("[data-codex-tab]").forEach(button=>{
+    const active=button.dataset.codexTab===activeCodexTab;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-selected",String(active));
+  });
+  content.replaceChildren();
+  const heading=document.createElement("h3");heading.className="codex-heading";
+  const rows=[];
+  let note="";
+  if(activeCodexTab==="character"){
+    heading.textContent="Character record";
+    rows.push(["Rank",String(state.player.rank||"Unassigned")],["Level","Not assigned"],["Health",`${state.player.hp} / ${state.player.maxHp}`],["Mana",`${state.player.mana} / ${state.player.maxMana}`],["Movement",String(state.player.speed)],["Essence slots",`${state.player.essences} / 4 occupied`]);
+    note="No level, attributes, or experience total has been established. This prototype does not award hidden progression.";
+  }else if(activeCodexTab==="bestiary"){
+    heading.textContent="Carnivorous Mandrake";
+    rows.push(["Condition",state.monster.alive?"Alive · hostile":"Defeated"],["Health",`${state.monster.hp} / ${state.monster.maxHp}`],["Movement speed",String(state.monster.speed)],["Sight range",`${state.monster.sightRange} tiles`],["Hearing range",`${state.monster.hearingRange} tiles`],["Hearing threshold",String(state.monster.hearingThreshold)]);
+    note="Observed prototype specimen. These values come from the current encounter state; hostile statistics do not scale with your character.";
+  }else{
+    heading.textContent="Expedition field notes";
+    const recovered=state.resources.filter(item=>item.collected).length;
+    const distance=Math.abs(state.exit.x-state.player.x)+Math.abs(state.exit.y-state.player.y);
+    rows.push(["Current position",`(${state.player.x}, ${state.player.y})`],["World cycle",String(state.tick)],["Materials recovered",`${recovered} / ${state.resources.length} nodes`],["Exit distance",`${distance} tiles`],["Lantern",state.player.lantern>0?"Lit":"Out"],["Hostile specimen",state.monster.alive?"Unresolved":"Defeated"]);
+    note="Local survey observations only. The field record updates as you move, collect materials, and resolve the encounter.";
+  }
+  content.append(heading);
+  rows.forEach(([label,value])=>{
+    const row=document.createElement("div");row.className="codex-entry";
+    const name=document.createElement("span");name.textContent=label;
+    const data=document.createElement("strong");data.textContent=value;
+    row.append(name,data);content.append(row);
+  });
+  const foot=document.createElement("p");foot.className="codex-note";foot.textContent=note;content.append(foot);
+}
+\nfunction updatePanels(){
   const rankLabel=String(state.player.rank||"Normal");
   document.querySelector("#rank").textContent=rankLabel.toUpperCase();
   document.querySelector("#character-subtitle").textContent=`Unregistered · Rank ${rankLabel}`;
@@ -234,7 +272,7 @@ function updatePanels(){
     const li=document.createElement("li");li.textContent=item.text;eventLog.append(li);
   });
   const signature=[state.mode,state.player.hp,state.player.mana,state.monster.hp,state.tick,state.log.length,state.scofox.messages.length].join("|");
-  lastUiSignature=signature;
+  lastUiSignature=signature;\n  updateCodex();
 }
 function refresh(){updatePanels();draw(performance.now());}
 
@@ -297,7 +335,7 @@ function bindControls(){
     if(!confirm("Restart the small Buried Grotto field test?"))return;
     const fresh=createGameState();for(const key of Object.keys(state))delete state[key];Object.assign(state,fresh);refresh();
   });
-  document.querySelector("#scofox-form").addEventListener("submit",reply);
+  document.querySelector("#scofox-form").addEventListener("submit",reply);\n  document.querySelectorAll("[data-codex-tab]").forEach(button=>button.addEventListener("click",()=>{activeCodexTab=button.dataset.codexTab;updateCodex();}));
 }
 function frame(time){draw(time);requestAnimationFrame(frame);}
 bindControls();refresh();requestAnimationFrame(frame);
