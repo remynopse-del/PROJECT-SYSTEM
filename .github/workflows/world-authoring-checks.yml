@@ -1,0 +1,26 @@
+name: World authoring checks
+
+on:
+  push:
+    branches: ["main", "feature/**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  worker-and-pwa:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned TypeScript compiler
+        run: npm install --no-package-lock --no-save typescript@5.9.3
+      - name: Type-check Cloudflare Worker
+        run: npx tsc --noEmit -p tsconfig.json
+      - name: Check Android PWA JavaScript syntax
+        run: node --check public/app.js && node --check public/service-worker.js
