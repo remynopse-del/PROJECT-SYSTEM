@@ -135,7 +135,8 @@ const KNOWLEDGE_CLASSIFICATIONS = new Set([
 const KNOWLEDGE_RELATIONSHIPS = new Set(["supports", "contradicts", "context"]);
 const KNOWLEDGE_SOURCE_ASSESSMENTS = new Set(["supports", "contradicts", "context", "insufficient"]);
 const MAX_KNOWLEDGE_BODY_BYTES = 64 * 1024;
-const MAX_WORLD_BODY_BYTES = 512 * 1024;
+const MAX_WORLD_BODY_BYTES = 768 * 1024;
+const MAX_WORLD_REQUEST_BYTES = 256 * 1024;
 const MAX_WORLD_SNAPSHOT_BYTES = 256 * 1024;
 const MAX_WORLD_REPORT_BYTES = 64 * 1024;
 
@@ -595,9 +596,11 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
     } catch {
       return json({ error: "Tick payload is not valid JSON." }, 400);
     }
-    if (new TextEncoder().encode(requestJson).byteLength > MAX_WORLD_REPORT_BYTES ||
-        new TextEncoder().encode(reportJson).byteLength > MAX_WORLD_REPORT_BYTES) {
-      return json({ error: "Request or report exceeds the 64 KiB limit." }, 413);
+    if (new TextEncoder().encode(requestJson).byteLength > MAX_WORLD_REQUEST_BYTES) {
+      return json({ error: "Tick request exceeds the 256 KiB limit." }, 413);
+    }
+    if (new TextEncoder().encode(reportJson).byteLength > MAX_WORLD_REPORT_BYTES) {
+      return json({ error: "Tick report exceeds the 64 KiB limit." }, 413);
     }
     if (new TextEncoder().encode(stateJson).byteLength > MAX_WORLD_SNAPSHOT_BYTES) {
       return json({ error: "Next snapshot exceeds the 256 KiB limit." }, 413);
