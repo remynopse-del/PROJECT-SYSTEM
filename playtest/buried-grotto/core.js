@@ -59,6 +59,35 @@ function makeMap(seed) {
       x === 0 || y === 0 || x === MAP_WIDTH - 1 || y === MAP_HEIGHT - 1 ? "#" : "."));
   for (const [x, y] of WALLS) map[y][x] = "#";
   for (const [x, y] of WATER) map[y][x] = "~";
+  const protectedCells = new Set([
+    "2,2", "18,12", "14,7", "4,3", "6,10", "17,4", "17,11",
+    "13,7", "15,7", "15,8", "14,8", "13,8",
+  ]);
+  const optionalWalls = [];
+  for (let y = 2; y < MAP_HEIGHT - 2; y++) {
+    for (let x = 2; x < MAP_WIDTH - 2; x++) {
+      if (map[y][x] === "." && !protectedCells.has(`${x},${y}`) && rng() < 0.035) {
+        map[y][x] = "#";
+        optionalWalls.push([x, y]);
+      }
+    }
+  }
+  const required = [[2, 2], [18, 12], [14, 7], [4, 3], [6, 10], [17, 4], [17, 11]];
+  const reachable = (target) => {
+    const queue = [[2, 2]], seen = new Set(["2,2"]);
+    for (let index = 0; index < queue.length; index++) {
+      const [x, y] = queue[index];
+      if (x === target[0] && y === target[1]) return true;
+      for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        const nx = x + dx, ny = y + dy, key = `${nx},${ny}`;
+        if (map[ny]?.[nx] === "." && !seen.has(key)) { seen.add(key); queue.push([nx, ny]); }
+      }
+    }
+    return false;
+  };
+  if (required.some(target => !reachable(target))) {
+    for (const [x, y] of optionalWalls) map[y][x] = ".";
+  }
   const floor = Array.from({ length: MAP_HEIGHT }, () => Array(MAP_WIDTH).fill(0));
   for (let y = 1; y < MAP_HEIGHT - 1; y++) {
     for (let x = 1; x < MAP_WIDTH - 1; x++) floor[y][x] = Math.floor(rng() * 4);
