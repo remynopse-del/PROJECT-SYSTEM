@@ -50,7 +50,7 @@ function imageDataURL(img){let c=document.createElement('canvas');c.width=img.na
 $('bgFile').onchange=async e=>{if(e.target.files[0]){bg=await loadImage(e.target.files[0]);bgKind='custom'}};
 ['bgForest','bgNight','bgPlain'].forEach((id,i)=>$(id).onclick=()=>{bg=null;bgKind=['forest','night','plain'][i]});
 $('resizeRoom').onclick=()=>{updateRoom();chars.forEach(c=>{c.x=Math.min(c.x,W);c.y=Math.min(c.y,H)})};
-let sheet=null,cropRects=[],cropDrag=null,previewFrames=[];
+let sheet=null,cropRects=[],cropDrag=null;
 const cropCanvas=$('cropCanvas'),cropCtx=cropCanvas.getContext('2d');
 function paintCrop(){if(!sheet){cropCtx.clearRect(0,0,cropCanvas.width,cropCanvas.height);cropCtx.fillStyle='#9fb0bd';cropCtx.fillText('Upload a pose collage',12,24);return}cropCtx.clearRect(0,0,cropCanvas.width,cropCanvas.height);cropCtx.drawImage(sheet,0,0);cropRects.forEach((r,i)=>{cropCtx.strokeStyle='#7fffd4';cropCtx.lineWidth=Math.max(2,sheet.width/400);cropCtx.strokeRect(r.x,r.y,r.w,r.h);cropCtx.fillStyle='#7fffd4';cropCtx.font=Math.max(14,sheet.width/40)+'px sans-serif';cropCtx.fillText(String(i+1),r.x+4,r.y+18)});if(cropDrag){let x=Math.min(cropDrag.x,cropDrag.x2),y=Math.min(cropDrag.y,cropDrag.y2);cropCtx.strokeStyle='#ffd27d';cropCtx.lineWidth=Math.max(2,sheet.width/400);cropCtx.setLineDash([8,5]);cropCtx.strokeRect(x,y,Math.abs(cropDrag.x2-cropDrag.x),Math.abs(cropDrag.y2-cropDrag.y));cropCtx.setLineDash([])}$('cropStatus').textContent=sheet.width+' × '+sheet.height+' px · '+cropRects.length+' manual crops selected'}
 $('spriteFile').onchange=async e=>{if(e.target.files[0]){sheet=await loadImage(e.target.files[0]);cropCanvas.width=sheet.width;cropCanvas.height=sheet.height;cropRects=[];paintCrop()}};
