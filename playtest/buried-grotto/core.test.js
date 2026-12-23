@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   MAP_WIDTH, MAP_HEIGHT, createGameState, evaluateDetection, movePlayer,
   beginDetectedCombat, playerAttackFromExploration, playerCombatAction,
-  collectNearbyResource, serializeGame, restoreGame,
+  collectNearbyResource, serializeGame, restoreGame, tickWorld,
 } from "./core.js";
 
 test("the vertical slice starts with a compact 20 by 14 map", () => {
@@ -138,4 +138,16 @@ test("tactical movement consumes the player's turn and remains grid-legal", () =
   assert.deepEqual([state.player.x, state.player.y], [13, 6]);
   assert.equal(state.combat.order[state.combat.turnIndex], "player");
   assert.equal(state.combat.round, 2);
+});
+
+test("the world advances and the monster patrols without player movement", () => {
+  const state = createGameState();
+  const start = [state.monster.x, state.monster.y];
+  tickWorld(state);
+  assert.equal(state.tick, 1);
+  assert.deepEqual([state.monster.x, state.monster.y], start);
+  tickWorld(state);
+  assert.equal(state.tick, 2);
+  assert.notDeepEqual([state.monster.x, state.monster.y], start);
+  assert.equal(state.mode, "explore");
 });
