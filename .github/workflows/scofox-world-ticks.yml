@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: ${{ env.SCOFOX_CONTROL_URL != '' && env.SCOFOX_API_TOKEN != '' }}
         with:
           python-version: "3.12"
           cache: pip
