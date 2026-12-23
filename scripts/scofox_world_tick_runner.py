@@ -85,6 +85,28 @@ def run_cycle(now: datetime | None = None) -> dict:
             if snapshot.world_id != world_id or snapshot.tick != world.get("last_tick"):
                 raise RuntimeError("Claimed world snapshot does not match its stored tick head.")
 
+            raw_actions = world.get("actions", [])
+            if not isinstance(raw_actions, list) or len(raw_actions) > 20:
+                raise RuntimeError("Claimed world actions are invalid.")
+            action_ids: list[str] = []
+            action_tags: list[str] = list(snapshot.player_action_tags)
+            for action in raw_actions:
+                if not isinstance(action, dict):
+                    raise RuntimeError("Claimed world action is invalid.")
+                action_id = action.get("action_id")
+                tags = action.get("tags")
+                if not isinstance(action_id, str) or not action_id:
+                    raise RuntimeError("Claimed world action has no valid ID.")
+                if not isinstance(tags, list) or not tags or len(tags) > 8 or any(
+                    not isinstance(tag, str) or not tag or len(tag) > 64
+                    for tag in tags
+                ):
+                    raise RuntimeError("Claimed world action tags are invalid.")
+                action_ids.append(action_id)
+                for tag in tags:
+                    if tag not in action_tags:
+                        action_tags.append(tag)
+
             journal = RemoteWorldTickJournal(
                 base_url=base_url,
                 token=token,
@@ -94,7 +116,10 @@ def run_cycle(now: datetime | None = None) -> dict:
             )
             runtime = WorldTickRuntime(journal)
             next_hour = (snapshot.hour + 1) % 24
-            execution, next_snapshot = runtime.advance_snapshot(snapshot, hour=next_hour)
+            execution, next_snapshot = runtime.advance_snapshot(
+                snapshot, hour=next_hour, player_action_tags=tuple(action_tags),
+                action_ids=tuple(action_ids),
+            )
             completed.append({
                 "world_id": world_id,
                 "tick": next_snapshot.tick,
