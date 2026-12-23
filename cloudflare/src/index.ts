@@ -33,6 +33,7 @@ type WorldRow = {
   world_id: string; owner_id: string; status: string; snapshot_json: string;
   tick_interval_seconds: number; last_tick: number; last_event_hash: string;
   next_tick_at: string; lease_owner: string | null; lease_until: string | null;
+  snapshot_revision: number;
   failure_count: number; last_error: string | null; created_at: string; updated_at: string;
 };
 
@@ -332,6 +333,60 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     }, 201);
   }
 
+  const worldSnapshotMatch = path.match(/^\\/v1\\/mobile\\/worlds\\/([0-9a-f-]{36})\\/snapshot$/i);
+  if (request.method === "PUT" && worldSnapshotMatch) {
+    if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
+    const body = await bodyObject(request, MAX_WORLD_BODY_BYTES);
+    if (!body || !Number.isSafeInteger(body.expected_revision) ||
+        (body.expected_revision as number) < 0 || !isRecord(body.snapshot)) {
+      return json({ error: "expected_revision and a schema-v1 snapshot are required." }, 400);
+    }
+    const worldId = worldSnapshotMatch[1];
+    const now = new Date().toISOString();
+    const current = await env.DB.prepare(
+      "SELECT world_id, status, snapshot_json, lease_until, snapshot_revision " +
+      "FROM system_worlds WHERE world_id = ? AND owner_id = ?"
+    ).bind(worldId, user.id).first<{
+      world_id: string; status: string; snapshot_json: string;
+      lease_until: string | null; snapshot_revision: number;
+    }>();
+    if (!current) return json({ error: "World not found." }, 404);
+    if (current.status !== "paused" || (current.lease_until !== null && current.lease_until > now)) {
+      return json({ error: "Pause the world and wait for its tick lease to expire before editing." }, 409);
+    }
+    if (current.snapshot_revision !== body.expected_revision) {
+      return json({ error: "World changed since it was loaded. Reload before saving." }, 409);
+    }
+    const snapshot = body.snapshot;
+    const previous = JSON.parse(current.snapshot_json) as Record<string, unknown>;
+    if (!validWorldSnapshot(snapshot) || snapshot.world_id !== worldId ||
+        snapshot.world_seed !== previous.world_seed || snapshot.tick !== previous.tick ||
+        snapshot.hour !== previous.hour ||
+        canonicalJson(snapshot.recent_encounters ?? {}) !== canonicalJson(previous.recent_encounters ?? {}) ||
+        canonicalJson(snapshot.player_action_tags ?? []) !== canonicalJson(previous.player_action_tags ?? [])) {
+      return json({ error: "Snapshot identity, simulation clock, cooldowns, or pending actions cannot be changed by the authoring endpoint." }, 400);
+    }
+    let snapshotJson: string;
+    try { snapshotJson = canonicalJson(snapshot); }
+    catch { return json({ error: "Snapshot is not valid JSON." }, 400); }
+    if (new TextEncoder().encode(snapshotJson).byteLength > MAX_WORLD_SNAPSHOT_BYTES) {
+      return json({ error: "World snapshot exceeds the 256 KiB limit." }, 413);
+    }
+    const updated = await env.DB.prepare(
+      "UPDATE system_worlds SET snapshot_json = ?, snapshot_revision = snapshot_revision + 1, updated_at = ? " +
+      "WHERE world_id = ? AND owner_id = ? AND status = 'paused' AND snapshot_revision = ? " +
+      "AND (lease_until IS NULL OR lease_until <= ?)"
+    ).bind(snapshotJson, now, worldId, user.id, body.expected_revision, now).run();
+    if ((updated.meta?.changes || 0) !== 1) {
+      return json({ error: "World changed or became active while saving. Reload before saving." }, 409);
+    }
+    return json({
+      world_id: worldId, status: "paused",
+      revision: (body.expected_revision as number) + 1,
+      snapshot
+    });
+  }
+
   const worldEventsMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})\/events$/i);
   if (request.method === "GET" && worldEventsMatch) {
     const worldId = worldEventsMatch[1];
@@ -386,7 +441,7 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
   if (request.method === "GET" && worldMatch) {
     const world = await env.DB.prepare(
       "SELECT world_id, status, snapshot_json, tick_interval_seconds, last_tick, next_tick_at, " +
-      "last_event_hash, last_error, created_at, updated_at FROM system_worlds " +
+      "last_event_hash, last_error, snapshot_revision, created_at, updated_at FROM system_worlds " +
       "WHERE world_id = ? AND owner_id = ?"
     ).bind(worldMatch[1], user.id).first<WorldRow>();
     if (!world) return json({ error: "World not found." }, 404);
@@ -395,7 +450,8 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
       snapshot: JSON.parse(world.snapshot_json),
       tick_interval_seconds: world.tick_interval_seconds, last_tick: world.last_tick,
       next_tick_at: world.next_tick_at, last_event_hash: world.last_event_hash,
-      last_error: world.last_error, created_at: world.created_at, updated_at: world.updated_at
+      last_error: world.last_error, revision: world.snapshot_revision,
+      created_at: world.created_at, updated_at: world.updated_at
     });
   }
 
