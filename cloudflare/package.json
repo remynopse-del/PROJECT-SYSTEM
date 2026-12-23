@@ -3,9 +3,12 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:worker": "vitest run --config vitest.config.ts"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "typescript": "5.9.3",
+    "vitest": "4.1.0"
   }
 }
