@@ -97,7 +97,7 @@ The current development branch adds migration `0004_world_ticks.sql` and the fol
 - Access-authenticated mobile API:
   - `POST /v1/mobile/worlds` creates a paused world from a schema-v1 snapshot (maximum three worlds per account).
   - `GET /v1/mobile/worlds` and `GET /v1/mobile/worlds/:id` list and inspect owner-scoped worlds.
-  - `GET /v1/mobile/worlds/:id/events` returns bounded tick history.
+  - `GET /v1/mobile/worlds/:id/events` returns newest-first bounded tick history (`before_tick` paginates backward).
   - `POST /v1/mobile/worlds/:id/pause` and `/resume` control each world independently.
 - Server-to-server API, protected by `SYSTEM_API_TOKEN`:
   - `POST /v1/world-ticks/claim` leases one due active world.
