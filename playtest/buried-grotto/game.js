@@ -29,6 +29,9 @@ function drawFloor(x,y){
     rect(px,py,i%2?2:3,2,color);
   }
   if((x+y)%3===0){rect(x*tile+5,y*tile+12,8,2,"#a67a4e55");rect(x*tile+18,y*tile+22,7,2,"#35261f55");}
+  // Small, seeded stone flecks and worn seams make the floor read as hand-laid cave earth.
+  if((seed%5)===0){rect(x*tile+5+(seed%17),y*tile+7+((seed>>>5)%18),4,3,"#30251e88");rect(x*tile+6+(seed%17),y*tile+7+((seed>>>5)%18),2,1,"#c08a5b66");}
+  if((seed%7)===0){rect(x*tile+2,y*tile+27,9,2,"#3c2a2255");rect(x*tile+22,y*tile+3,7,2,"#d6a16b22");}
   rect(x*tile+1,y*tile+1,30,1,"#d6a16b22");
 }
 function drawWall(x,y){
@@ -41,6 +44,11 @@ function drawWall(x,y){
   rect(x*tile+1,y*tile+14,30,2,"#2a211c");
   rect(x*tile+3,y*tile+25,8,3,"#6b4c38");
   rect(x*tile+23,y*tile+4,5,4,"#302720");
+  const seed=(x*97+y*193+state.seed)>>>0;
+  // Sparse moss and mineral seams are deterministic, so the same seed keeps the same art.
+  if(seed%4===0){rect(x*tile+2,y*tile+12,5,3,"#405a3d");rect(x*tile+3,y*tile+15,3,4,"#526b43");rect(x*tile+5,y*tile+17,2,2,"#78915a");}
+  if(seed%6===0){rect(x*tile+21,y*tile+7,2,7,"#9b7650");rect(x*tile+20,y*tile+13,4,2,"#76583f");}
+  if(seed%9===0){rect(x*tile+8,y*tile+22,7,2,"#28231e");rect(x*tile+12,y*tile+23,2,4,"#28231e");}
 }
 function drawWater(x,y,time){
   rect(x*tile,y*tile,tile,tile,"#1d4545");
@@ -67,9 +75,11 @@ function drawResource(item,time){
 function drawDecoration(item,time){
   const x=item.x*tile,y=item.y*tile;
   if(item.kind==="mushroom"){
-    rect(x+14,y+16,4,10,"#a18b70");rect(x+10,y+13,12,5,"#a94f3e");
-    rect(x+12,y+11,8,3,"#d77c4f");rect(x+13,y+13,2,2,"#f7d7a1");
-    rect(x+9,y+15,3,2,"#7d392f");rect(x+20,y+15,3,2,"#7d392f");
+    const sway=Math.sin(time/420+item.x*2)*1.2;
+    rect(x+14,y+16+sway,4,10,"#a18b70");rect(x+10+sway,y+13,12,5,"#a94f3e");
+    rect(x+12+sway,y+11,8,3,"#d77c4f");rect(x+13+sway,y+13,2,2,"#f7d7a1");
+    rect(x+9+sway,y+15,3,2,"#7d392f");rect(x+20+sway,y+15,3,2,"#7d392f");
+    if(Math.sin(time/700+item.x)>0.65){rect(x+7,y+7,2,2,"#d4d6a477");rect(x+23,y+9,2,2,"#d4d6a477");}
   }else if(item.kind==="torch"){
     const flicker=Math.sin(time/83+item.x*4)*2;
     rect(x+14,y+12,4,15,"#6a4430");rect(x+11,y+21,10,4,"#3b3027");
@@ -91,12 +101,18 @@ function drawExit(){
 }
 function drawPlayer(time){
   const x=state.player.x*tile,y=state.player.y*tile;
+  const breath=Math.sin(time/310)*.65;
+  const bob=Math.sin(time/190)*.8;
   rect(x+7,y+24,18,5,"#120f0d88");
-  rect(x+10,y+17,5,11,"#46342e");rect(x+18,y+17,5,11,"#46342e");
-  rect(x+8,y+12,16,13,"#465b54");rect(x+10,y+15,12,10,"#59796a");
-  rect(x+7,y+14,5,9,"#7b4f69");rect(x+20,y+14,5,9,"#7b4f69");
-  rect(x+10,y+7,12,10,"#d19a70");rect(x+9,y+4,14,7,"#503c4d");
-  rect(x+11,y+2,10,5,"#6f4a68");rect(x+13,y+9,2,2,"#241e20");rect(x+19,y+9,2,2,"#241e20");
+  rect(x+10,y+17+bob,5,11,"#46342e");rect(x+18,y+17+bob,5,11,"#46342e");
+  rect(x+8,y+12+bob,16,13,"#465b54");rect(x+10,y+15+bob,12,10,"#59796a");
+  rect(x+7,y+14+bob,5,9,"#7b4f69");rect(x+20,y+14+bob,5,9,"#7b4f69");
+  rect(x+10,y+7+bob+breath,12,10,"#d19a70");rect(x+9,y+4+bob,14,7,"#503c4d");
+  rect(x+11,y+2+bob,10,5,"#6f4a68");rect(x+13,y+9+bob,2,2,"#241e20");rect(x+19,y+9+bob,2,2,"#241e20");
+  // Layered leather strap, brass clasp and pack edge give the adventurer a clearer silhouette.
+  rect(x+9,y+13+bob,3,10,"#bd9560");rect(x+11,y+17+bob,10,2,"#bd9560");
+  rect(x+15,y+17+bob,3,3,"#e1c47a");rect(x+22,y+14+bob,4,7,"#5a4032");
+  rect(x+22,y+15+bob,3,4,"#9a6843");
   rect(x+22,y+15,5,5,"#c47b42");rect(x+23,y+12,4,5,"#f4c56e");
   rect(x+24,y+11,2,3,"#fff0b3");
   if(Math.sin(time/130)>0.5)rect(x+26,y+10,2,2,"#fff8d6");
@@ -104,15 +120,22 @@ function drawPlayer(time){
 function drawMandrake(time){
   if(!state.monster.alive)return;
   const x=state.monster.x*tile,y=state.monster.y*tile;
+  const pulse=Math.sin(time/270)*.8;
   rect(x+6,y+24,21,5,"#100e0b99");
-  rect(x+12,y+13,10,15,"#4f7139");rect(x+8,y+16,17,7,"#6e9148");
-  rect(x+10,y+8,14,11,"#a95b42");rect(x+12,y+5,11,8,"#d18454");
-  rect(x+14,y+9,2,2,"#2a201c");rect(x+21,y+9,2,2,"#2a201c");
-  rect(x+5,y+16,8,3,"#78984a");rect(x+1,y+18,7,2,"#587b3e");
-  rect(x+21,y+17,7,3,"#78984a");rect(x+26,y+20,5,2,"#587b3e");
+  rect(x+12,y+13+pulse,10,15,"#4f7139");rect(x+8,y+16+pulse,17,7,"#6e9148");
+  rect(x+10,y+8+pulse,14,11,"#a95b42");rect(x+12,y+5+pulse,11,8,"#d18454");
+  rect(x+14,y+9+pulse,2,2,"#2a201c");rect(x+21,y+9+pulse,2,2,"#2a201c");
+  rect(x+5,y+16+pulse,8,3,"#78984a");rect(x+1,y+18+pulse,7,2,"#587b3e");
+  rect(x+21,y+17+pulse,7,3,"#78984a");rect(x+26,y+20+pulse,5,2,"#587b3e");
   rect(x+13,y+24,3,6,"#72543b");rect(x+20,y+24,3,6,"#72543b");
-  rect(x+15,y+3,5,3,"#e2b06b");rect(x+17,y+1,2,3,"#f4d28b");
-  if(state.mode==="combat"&&Math.floor(time/220)%2===0)rect(x+8,y+3,17,2,"#db9870");
+  rect(x+15,y+3+pulse,5,3,"#e2b06b");rect(x+17,y+1+pulse,2,3,"#f4d28b");
+  // Spores drift above the mandrake; a combat tell is visible without changing its rules.
+  for(let i=0;i<4;i++){
+    const drift=(time/95+i*11)%24;
+    const sx=x+7+i*6+Math.sin(time/330+i)*2;
+    rect(sx,y+2-drift,2,2,i%2?"#c5d68b99":"#e3c47b88");
+  }
+  if(state.mode==="combat"&&Math.floor(time/220)%2===0)rect(x+8,y+3+pulse,17,2,"#db9870");
 }
 function drawLighting(time){
   rect(0,0,width,height,"rgba(10,7,5,.28)");
