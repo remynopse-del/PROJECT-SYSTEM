@@ -177,6 +177,22 @@ function draw(time){
   }
 }
 function updatePanels(){
+  const rankLabel=String(state.player.rank||"Normal");
+  document.querySelector("#rank").textContent=rankLabel.toUpperCase();
+  document.querySelector("#character-subtitle").textContent=`Unregistered · Rank ${rankLabel}`;
+  document.querySelector("#speed-value").textContent=String(state.player.speed);
+  document.querySelector("#lantern-value").textContent=state.player.lantern>0?"Lit":"Out";
+  const recovered=state.resources.filter(item=>item.collected).length;
+  document.querySelector("#quest-materials").textContent=`${recovered} / ${state.resources.length}`;
+  document.querySelector("#quest-materials-bar").style.width=`${recovered/state.resources.length*100}%`;
+  document.querySelector("#quest-threat").textContent=state.monster.alive?"Active":"Defeated";
+  const exitDistance=Math.abs(state.exit.x-state.player.x)+Math.abs(state.exit.y-state.player.y);
+  document.querySelector("#quest-exit").textContent=`${exitDistance} tiles`;
+  document.querySelectorAll(".essence-socket span").forEach((node,index)=>{
+    const occupied=index<state.player.essences;
+    node.textContent=occupied?"Occupied":"Empty";
+    node.parentElement.classList.toggle("occupied",occupied);
+  });
   document.querySelector("#mode-label").textContent=state.mode==="combat"?"TACTICAL COMBAT":"REAL-TIME";
   document.querySelector("#mode-label").classList.toggle("combat",state.mode==="combat");
   document.querySelector("#health-text").textContent=`${state.player.hp} / ${state.player.maxHp}`;
