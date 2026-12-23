@@ -163,8 +163,8 @@ def test_runner_includes_claimed_action_tags_and_ids_in_tick(monkeypatch, tmp_pa
         "123e4567-e89b-42d3-a456-426614174001",
         "123e4567-e89b-42d3-a456-426614174002",
     ]
-    assert request["player_action_tags"] == [
+    assert request["player_action_tags"] == (
         "player_called", "player:observed_tracks", "location:old_road", "player:asked_guard"
-    ]
+    )
     assert journal.commits[0][4]["player_action_tags"] == []
 
