@@ -333,7 +333,7 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     }, 201);
   }
 
-  const worldSnapshotMatch = path.match(/^\\/v1\\/mobile\\/worlds\\/([0-9a-f-]{36})\\/snapshot$/i);
+  const worldSnapshotMatch = path.match(/^\/v1\/mobile\/worlds\/([0-9a-f-]{36})\/snapshot$/i);
   if (request.method === "PUT" && worldSnapshotMatch) {
     if (!sameOriginMutation(request)) return json({ error: "Cross-origin request rejected." }, 403);
     const body = await bodyObject(request, MAX_WORLD_BODY_BYTES);
