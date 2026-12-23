@@ -480,6 +480,10 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
       return json({ error: "limit must be between 1 and 100." }, 400);
     }
+    await env.DB.prepare(
+      "UPDATE system_world_actions SET status = 'expired' WHERE owner_id = ? AND world_id = ? " +
+      "AND status = 'queued' AND expires_at <= ?"
+    ).bind(user.id, worldId, new Date().toISOString()).run();
     const result = await env.DB.prepare(
       "SELECT action_id, payload_json, status, sequence, created_at, expires_at, consumed_tick " +
       "FROM system_world_actions WHERE owner_id = ? AND world_id = ? ORDER BY sequence ASC LIMIT ?"
@@ -886,7 +890,13 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
       request_hash: string; report_json: string; state_hash: string; event_hash: string;
     }>();
     if (existing) {
-      if (existing.request_hash === requestHash && existing.report_json === reportJson && existing.state_hash === stateHash) {
+      let priorReport: Record<string, unknown> | null = null;
+      try {
+        priorReport = JSON.parse(existing.report_json) as Record<string, unknown>;
+        delete priorReport.consumed_actions;
+      } catch { priorReport = null; }
+      if (existing.request_hash === requestHash && priorReport !== null &&
+          canonicalJson(priorReport) === canonicalJson(reportObject) && existing.state_hash === stateHash) {
         return json({ committed: true, replayed: true, world_id: worldId, tick, event_hash: existing.event_hash });
       }
       return json({ error: "A different event already exists for this world tick." }, 409);
