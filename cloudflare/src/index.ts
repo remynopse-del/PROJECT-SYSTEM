@@ -302,6 +302,12 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     if (new TextEncoder().encode(snapshotJson).byteLength > MAX_WORLD_SNAPSHOT_BYTES) {
       return json({ error: "World snapshot exceeds the 256 KiB limit." }, 413);
     }
+    const ownedCount = await env.DB.prepare(
+      "SELECT COUNT(*) AS count FROM system_worlds WHERE owner_id = ?"
+    ).bind(user.id).first<{ count: number }>();
+    if ((ownedCount?.count || 0) >= 3) {
+      return json({ error: "The free world limit is three worlds per account." }, 429);
+    }
     const now = new Date().toISOString();
     const nextTickAt = new Date(Date.now() + interval * 1000).toISOString();
     await env.DB.prepare(
