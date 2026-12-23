@@ -274,13 +274,6 @@ export function movePlayer(state, dx, dy) {
   if (state.map[y]?.[x] !== ".") return { ok: false, reason: "blocked" };
   state.player.x = x; state.player.y = y; state.player.noise = 1;
   state.tick += 1;
-  if (state.tick % 2 === 0 && state.monster.alive) {
-    state.monster.patrolIndex = (state.monster.patrolIndex + 1) % PATROL.length;
-    const [mx, my] = PATROL[state.monster.patrolIndex];
-    if (state.map[my][mx] === "." && !(mx === state.player.x && my === state.player.y)) {
-      state.monster.x = mx; state.monster.y = my;
-    }
-  }
   if (beginDetectedCombat(state)) return { ok: true, combatStarted: true };
   return { ok: true, combatStarted: false };
 }
@@ -400,5 +393,12 @@ export function tickWorld(state) {
   if (state.mode !== "explore" || state.gameOver) return;
   state.tick += 1;
   state.player.noise = 0;
-  if (state.tick % 4 === 0) beginDetectedCombat(state);
+  if (state.tick % 2 === 0 && state.monster.alive) {
+    state.monster.patrolIndex = (state.monster.patrolIndex + 1) % PATROL.length;
+    const [mx, my] = PATROL[state.monster.patrolIndex];
+    if (state.map[my][mx] === "." && !(mx === state.player.x && my === state.player.y)) {
+      state.monster.x = mx; state.monster.y = my;
+    }
+  }
+  beginDetectedCombat(state);
 }
