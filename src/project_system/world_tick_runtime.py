@@ -44,6 +44,9 @@ class WorldTickRuntime:
             raise ValueError("World ID must be a non-empty string")
         if not isinstance(current_state, Mapping):
             raise ValueError("Current world state must be a mapping")
+        schema_version = current_state.get("schema_version", 1)
+        if isinstance(schema_version, bool) or schema_version != 1:
+            raise ValueError("Unsupported world snapshot schema version")
         state_tick = current_state.get("tick")
         if isinstance(state_tick, bool) or not isinstance(state_tick, int):
             raise ValueError("Current world state must contain an integer tick")
