@@ -18,3 +18,8 @@ migrations_dir = "migrations"
 
 [ai]
 binding = "AI"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
