@@ -434,6 +434,10 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     const now = new Date().toISOString();
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
     await env.DB.prepare(
+      "UPDATE system_world_actions SET status = 'expired' WHERE status = 'queued' " +
+      "AND expires_at <= ? AND (world_id = ? OR owner_id = ?)"
+    ).bind(now, worldId, user.id).run();
+    await env.DB.prepare(
       "DELETE FROM system_world_actions WHERE owner_id = ? AND status != 'queued' AND created_at < datetime('now', '-30 days')"
     ).bind(user.id).run();
     const actionId = crypto.randomUUID();
@@ -853,7 +857,7 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
     let requestJson: string, reportJson: string, stateJson: string;
     try {
       requestJson = canonicalJson(requestObject);
-      reportJson = canonicalJson(committedReport);
+      reportJson = canonicalJson(reportObject);
       stateJson = canonicalJson(stateObject);
     } catch {
       return json({ error: "Tick payload is not valid JSON." }, 400);
@@ -926,6 +930,10 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
         tags: (JSON.parse(action.payload_json) as { tags: string[] }).tags
       }))
     };
+    reportJson = canonicalJson(committedReport);
+    if (new TextEncoder().encode(reportJson).byteLength > MAX_WORLD_REPORT_BYTES) {
+      return json({ error: "Tick report exceeds the 64 KiB limit after action metadata." }, 413);
+    }
     const previousHash = world.last_event_hash || "GENESIS";
     const eventHash = await sha256Hex(canonicalJson({
       world_id: worldId, tick, request_hash: requestHash,
@@ -944,6 +952,10 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
       )
     `).bind(worldId, tick, requestHash, reportJson, stateHash, previousHash, eventHash, now,
       worldId, tick - 1, body.worker_id.trim(), now);
+    const consumedActionsGuard = actionIds.length
+      ? "AND (SELECT COUNT(*) FROM system_world_actions WHERE world_id = ? AND status = 'consumed' " +
+        "AND consumed_tick = ? AND action_id IN (" + actionIds.map(() => "?").join(",") + ")) = ?"
+      : "";
     const updateWorld = env.DB.prepare(`
       UPDATE system_worlds SET snapshot_json = ?, last_tick = ?, last_event_hash = ?,
         next_tick_at = ?, lease_owner = NULL, lease_until = NULL,
@@ -954,8 +966,10 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
           SELECT 1 FROM system_world_tick_events
           WHERE world_id = ? AND tick = ? AND event_hash = ?
         )
+        ${consumedActionsGuard}
     `).bind(stateJson, tick, eventHash, nextTickAt, now, worldId, tick - 1,
-      body.worker_id.trim(), now, worldId, tick, eventHash);
+      body.worker_id.trim(), now, worldId, tick, eventHash,
+      ...(actionIds.length ? [worldId, tick, ...actionIds, actionIds.length] : []));
     const cleanupEvent = env.DB.prepare(`
       DELETE FROM system_world_tick_events
       WHERE world_id = ? AND tick = ?
