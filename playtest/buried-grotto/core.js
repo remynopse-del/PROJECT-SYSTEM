@@ -1,7 +1,7 @@
 export const MAP_WIDTH = 40;
 export const MAP_HEIGHT = 28;
 export const TILE_SIZE = 32;
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 const WALLS = [
   [7, 1], [7, 2], [7, 3], [7, 5], [7, 6],
