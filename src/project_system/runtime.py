@@ -192,7 +192,7 @@ class ScofoxRuntime:
             "Conversation history (JSON data):\n"
             + self._json_data(history_payload)
             + "\n\nReviewed knowledge claims and their complete source relationships "
-            "(JSON data; approval means retrieval eligibility, not verified truth; "
+            "(JSON data; approval means retrieval eligibility, not proof or truth certification; "
             "source locators are not quotations; preserve support, contradiction and context "
             "relationships and do not infer source independence from repeated reports):\n"
             + self._json_data(memories)
