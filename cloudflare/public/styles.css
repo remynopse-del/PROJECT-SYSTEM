@@ -57,3 +57,20 @@
 
 .world-decisions{margin:4px 0 5px;padding-left:20px;color:#c6d7eb;font-size:.76rem;line-height:1.5}
 .world-decisions li{padding:1px 0}
+
+/* Android-first authored world editor. */
+.world-editor{margin:18px 0;padding:14px;border:1px solid #405574;border-radius:13px;background:#0f1a2b}
+.world-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.world-editor-heading h4{margin:0}
+.world-revision{font-size:.68rem;color:#a8c3e3;border:1px solid #354865;border-radius:7px;padding:4px 7px}
+.editor-list-section{margin:14px 0}
+.editor-list-section h5,.editor-form h5{margin:0 0 8px;font-size:.86rem;color:#dce8f7}
+.editor-record{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #293a53;font-size:.77rem;overflow-wrap:anywhere}
+.editor-remove{padding:6px 9px;font-size:.68rem;flex-shrink:0}
+.editor-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;padding:12px;border:1px solid #30425e;border-radius:11px;background:#142238}
+.editor-form h5{grid-column:1/-1}
+.editor-field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#aebfd1;font-size:.7rem;font-weight:650}
+.editor-field input,.editor-field select{width:100%;min-width:0;padding:10px;border:1px solid #405574;border-radius:8px;background:#0b1525;color:#f2f5fb;font:inherit;font-size:.82rem}
+.editor-form button{justify-self:start;grid-column:1/-1}
+.editor-feedback{font-size:.76rem;line-height:1.5;color:#a9c8e9;overflow-wrap:anywhere}
+@media(max-width:650px){.world-editor{padding:11px}.editor-form{grid-template-columns:1fr;padding:10px}.editor-form h5,.editor-form button{grid-column:1}.editor-record{align-items:flex-start}}
