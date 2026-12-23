@@ -318,6 +318,16 @@ export function playerCombatAction(state, kind) {
   } else if (kind === "defend") {
     state.player.status.guard = 1;
     log(state, "You brace behind your guard. The next hostile hit is reduced.");
+  } else if (kind.startsWith("move-")) {
+    const deltas = { "move-up": [0,-1], "move-down": [0,1], "move-left": [-1,0], "move-right": [1,0] };
+    const delta = deltas[kind];
+    if (!delta) { combat.committedActionIds.pop(); return { ok: false, reason: "unknown_move" }; }
+    const x = state.player.x + delta[0], y = state.player.y + delta[1];
+    if (state.map[y]?.[x] !== "." || (x === state.monster.x && y === state.monster.y)) {
+      combat.committedActionIds.pop(); return { ok: false, reason: "blocked" };
+    }
+    state.player.x = x; state.player.y = y;
+    log(state, "You reposition one tile.");
   } else if (kind === "flee") {
     if (distance(state.player, state.exit) <= 3) {
       finishCombat(state, "player_escaped"); return { ok: true, escaped: true };
@@ -338,6 +348,14 @@ export function playerAttackFromExploration(state) {
   if (range > 1) return { ok: false, reason: "out_of_range" };
   const opening = { id: nextActionId(state), actor: "player", target: state.monster.id, kind: "melee", damage: 5 };
   startCombat(state, "player_attacked_hostile", opening);
+  return { ok: true, combatStarted: true };
+}
+
+export function hostileHitFromExploration(state, damage = 5) {
+  if (state.mode !== "explore" || !state.monster.alive) return { ok: false };
+  if (!Number.isInteger(damage) || damage < 0 || damage > 20) return { ok: false, reason: "invalid_damage" };
+  const opening = { id: nextActionId(state), actor: state.monster.id, target: "player", kind: "melee", damage };
+  startCombat(state, "hostile_hit_player", opening);
   return { ok: true, combatStarted: true };
 }
 
