@@ -1,10 +1,10 @@
-name: World authoring checks
+name: World authoring and Worker integration checks
 
 on:
   push:
-    branches: ["main", "feature/**"]
+    branches: ["main", "feature/**", "test/**"]
   pull_request:
-    branches: ["main"]
+    branches: ["main", "feature/**"]
   workflow_dispatch:
 
 jobs:
@@ -18,9 +18,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install pinned TypeScript compiler
-        run: npm install --no-package-lock --no-save typescript@5.9.3
+      - name: Install pinned Worker test and type-check dependencies
+        run: npm install --no-package-lock
       - name: Type-check Cloudflare Worker
-        run: npx tsc --noEmit -p tsconfig.json
+        run: npm run typecheck
+      - name: Run Cloudflare Workers and D1 integration tests
+        run: npm run test:worker
       - name: Check Android PWA JavaScript syntax
         run: node --check public/app.js && node --check public/service-worker.js
