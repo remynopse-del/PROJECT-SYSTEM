@@ -94,6 +94,177 @@ async function changeWorldStatus(worldId, action) {
     status(error.message, "error");
   }
 }
+function editorField(form, labelText, name, value = "", type = "text", required = true) {
+  const wrap = node("label", "editor-field");
+  wrap.append(node("span", "", labelText));
+  const input = node("input");
+  input.name = name;
+  input.type = type;
+  input.value = String(value);
+  if (required) input.required = true;
+  if (type === "number") { input.step = "1"; input.inputMode = "numeric"; }
+  wrap.append(input);
+  form.append(wrap);
+  return input;
+}
+function editorTags(value) {
+  return String(value || "").split(",").map(item => item.trim()).filter(Boolean);
+}
+function renderWorldEditor(world) {
+  const editor = node("section", "world-editor");
+  const snapshot = world.snapshot || {};
+  const editable = world.status === "paused";
+  const heading = node("div", "world-editor-heading");
+  heading.append(node("h4", "", "World authoring"));
+  heading.append(node("span", "world-revision", "Revision " + (world.revision ?? 0)));
+  editor.append(heading);
+  const note = node("p", editable ? "form-note" : "world-error",
+    editable ? "Edits are saved to this paused world. The deterministic runner owns time and tick advancement." :
+      "Pause this world before editing. Existing content is shown read-only.");
+  editor.append(note);
+  const feedback = node("p", "editor-feedback");
+  feedback.setAttribute("aria-live", "polite");
+  editor.append(feedback);
+  const saveSnapshot = async next => {
+    if (!editable) return false;
+    const buttons = editor.querySelectorAll("button[type=submit]");
+    buttons.forEach(button => { button.disabled = true; });
+    feedback.textContent = "Saving…";
+    try {
+      const result = await api("/v1/mobile/worlds/" + encodeURIComponent(world.world_id) + "/snapshot", {
+        method: "PUT",
+        body: JSON.stringify({ expected_revision: world.revision ?? 0, snapshot: next })
+      });
+      world.revision = result.revision;
+      world.snapshot = result.snapshot;
+      status("World authoring saved", "ok");
+      await openWorld(world.world_id);
+      return true;
+    } catch (error) {
+      feedback.textContent = error.message + (error.message.includes("changed") ? " Your form values have been kept. Reload the world only after copying any unsaved details." : "");
+      feedback.className = "editor-feedback world-error";
+      return false;
+    } finally {
+      buttons.forEach(button => { button.disabled = false; });
+    }
+  };
+  const listSection = (title, items, idKey, describe, onRemove) => {
+    const section = node("div", "editor-list-section");
+    section.append(node("h5", "", title + " (" + items.length + ")"));
+    if (!items.length) section.append(node("p", "muted", "None authored yet."));
+    items.forEach((item, index) => {
+      const row = node("div", "editor-record");
+      row.append(node("span", "", describe(item)));
+      if (editable) {
+        const remove = node("button", "secondary-button editor-remove", "Remove");
+        remove.type = "button";
+        remove.addEventListener("click", async () => {
+          const next = JSON.parse(JSON.stringify(snapshot));
+          next[idKey].splice(index, 1);
+          await saveSnapshot(next);
+        });
+        row.append(remove);
+      }
+      section.append(row);
+    });
+    editor.append(section);
+  };
+  listSection("Habitats", snapshot.habitats || [], "habitats",
+    item => item.habitat_id + " · food " + item.food + " · water " + item.water + " · " + (item.species || []).length + " species");
+  listSection("NPCs", snapshot.npcs || [], "npcs",
+    item => item.profile.npc_id + " · " + item.profile.role + " · " + (item.goals || []).length + " authored goals");
+  listSection("Encounter patterns", snapshot.encounter_patterns || [], "encounter_patterns",
+    item => item.title + " · " + item.kind + " · weight " + item.base_weight);
+  if (!editable) return editor;
+
+  const habitatForm = node("form", "editor-form");
+  habitatForm.append(node("h5", "", "Add habitat and optional starting species"));
+  editorField(habitatForm, "Habitat ID", "habitat_id");
+  editorField(habitatForm, "Food", "food", 100, "number");
+  editorField(habitatForm, "Water", "water", 100, "number");
+  editorField(habitatForm, "Season", "season", "temperate");
+  editorField(habitatForm, "Species ID (optional)", "species_id", "", "text", false);
+  editorField(habitatForm, "Initial population", "population", 10, "number", false);
+  editorField(habitatForm, "Carrying capacity", "carrying_capacity", 100, "number", false);
+  editorField(habitatForm, "Birth rate per 1000", "birth_rate_per_1000", 10, "number", false);
+  editorField(habitatForm, "Mortality per 1000", "mortality_per_1000", 5, "number", false);
+  const habitatSubmit = node("button", "world-control", "Add habitat");
+  habitatSubmit.type = "submit"; habitatForm.append(habitatSubmit);
+  habitatForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const d = new FormData(habitatForm), id = String(d.get("habitat_id")).trim();
+    if ((snapshot.habitats || []).some(item => item.habitat_id === id)) { feedback.textContent = "That habitat ID already exists."; return; }
+    const habitat = { habitat_id:id, food:Number(d.get("food")), water:Number(d.get("water")), season:String(d.get("season")).trim(), species:[] };
+    const speciesId = String(d.get("species_id") || "").trim();
+    if (speciesId) habitat.species.push({ species_id:speciesId, population:Number(d.get("population")), carrying_capacity:Number(d.get("carrying_capacity")), birth_rate_per_1000:Number(d.get("birth_rate_per_1000")), mortality_per_1000:Number(d.get("mortality_per_1000")), food_need:1, water_need:1 });
+    const next = JSON.parse(JSON.stringify(snapshot)); next.habitats.push(habitat);
+    await saveSnapshot(next);
+  });
+  editor.append(habitatForm);
+
+  const npcForm = node("form", "editor-form");
+  npcForm.append(node("h5", "", "Add NPC with an optional authored goal"));
+  editorField(npcForm, "NPC ID", "npc_id");
+  editorField(npcForm, "Role", "role");
+  editorField(npcForm, "Faction ID (optional)", "faction_id", "", "text", false);
+  editorField(npcForm, "NPC location", "npc_location", snapshot.location || "The Frontier");
+  editorField(npcForm, "NPC context tags (comma-separated)", "npc_tags", "", "text", false);
+  editorField(npcForm, "Goal ID (optional)", "goal_id", "", "text", false);
+  editorField(npcForm, "Goal action", "goal_action", "", "text", false);
+  editorField(npcForm, "Goal priority", "goal_priority", 1, "number", false);
+  editorField(npcForm, "Goal required tags (comma-separated)", "goal_tags", "", "text", false);
+  const npcSubmit = node("button", "world-control", "Add NPC");
+  npcSubmit.type = "submit"; npcForm.append(npcSubmit);
+  npcForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const d = new FormData(npcForm), id = String(d.get("npc_id")).trim(), goalId = String(d.get("goal_id") || "").trim(), goalAction = String(d.get("goal_action") || "").trim();
+    if ((snapshot.npcs || []).some(item => item.profile.npc_id === id)) { feedback.textContent = "That NPC ID already exists."; return; }
+    if (Boolean(goalId) !== Boolean(goalAction)) { feedback.textContent = "Provide both goal ID and goal action, or leave both blank."; return; }
+    const npc = { profile:{ npc_id:id, role:String(d.get("role")).trim(), faction_id:String(d.get("faction_id") || "").trim() || null, traits:[], memories:[] },
+      context:{ tick:Math.max(0,snapshot.tick), hour:snapshot.hour, location:String(d.get("npc_location")).trim(), tags:editorTags(d.get("npc_tags")), faction_orders:[], known_facts:[], health_ratio:1, needs:{} }, goals:[] };
+    if (goalId) npc.goals.push({ goal_id:goalId, action:goalAction, priority:Number(d.get("goal_priority")), required_tags:editorTags(d.get("goal_tags")), forbidden_tags:[], required_orders:[], required_facts:[], min_health_ratio:0, max_health_ratio:1, need_thresholds:{}, active_hours:null, target:null });
+    const next = JSON.parse(JSON.stringify(snapshot)); next.npcs.push(npc);
+    await saveSnapshot(next);
+  });
+  editor.append(npcForm);
+
+  const encounterForm = node("form", "editor-form");
+  encounterForm.append(node("h5", "", "Add encounter pattern"));
+  editorField(encounterForm, "Encounter ID", "encounter_id");
+  editorField(encounterForm, "Title", "title");
+  editorField(encounterForm, "Kind", "kind", "social");
+  editorField(encounterForm, "Required any tags (comma-separated)", "required_any", "", "text", false);
+  editorField(encounterForm, "Causal tags (comma-separated)", "causal_tags", "", "text", false);
+  editorField(encounterForm, "Forbidden tags (comma-separated)", "forbidden_tags", "", "text", false);
+  editorField(encounterForm, "Base weight", "base_weight", 1, "number");
+  editorField(encounterForm, "Cooldown ticks", "cooldown_ticks", 0, "number");
+  const encounterSubmit = node("button", "world-control", "Add encounter");
+  encounterSubmit.type = "submit"; encounterForm.append(encounterSubmit);
+  encounterForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const d = new FormData(encounterForm), id = String(d.get("encounter_id")).trim();
+    if ((snapshot.encounter_patterns || []).some(item => item.encounter_id === id)) { feedback.textContent = "That encounter ID already exists."; return; }
+    const next = JSON.parse(JSON.stringify(snapshot));
+    next.encounter_patterns.push({ encounter_id:id, title:String(d.get("title")).trim(), kind:String(d.get("kind")).trim(),
+      required_any:editorTags(d.get("required_any")), causal_tags:editorTags(d.get("causal_tags")), forbidden_tags:editorTags(d.get("forbidden_tags")),
+      active_hours:null, base_weight:Number(d.get("base_weight")), cooldown_ticks:Number(d.get("cooldown_ticks")), payload:{} });
+    await saveSnapshot(next);
+  });
+  editor.append(encounterForm);
+
+  const tagsForm = node("form", "editor-form");
+  tagsForm.append(node("h5", "", "World context tags"));
+  const category = node("select");
+  category.name = "category";
+  [["environment_tags","Environment"],["nearby_activity_tags","Nearby activity"],["faction_tags","Faction"],["threat_tags","Threat"]].forEach(([value,label]) => { const option=node("option","",label); option.value=value; category.append(option); });
+  const categoryLabel = node("label","editor-field"); categoryLabel.append(node("span","","Tag category"),category); tagsForm.append(categoryLabel);
+  editorField(tagsForm, "Tags (comma-separated)", "tags", "", "text", false);
+  const tagsSubmit=node("button","world-control","Add tags");tagsSubmit.type="submit";tagsForm.append(tagsSubmit);
+  tagsForm.addEventListener("submit",async event=>{event.preventDefault();const d=new FormData(tagsForm),key=String(d.get("category")),values=editorTags(d.get("tags"));const next=JSON.parse(JSON.stringify(snapshot));next[key]=[...new Set([...(next[key]||[]),...values])];await saveSnapshot(next);});
+  editor.append(tagsForm);
+  return editor;
+}
+
 async function openWorld(worldId) {
   selectedWorld = worldId;
   worldDetail.hidden = false;
@@ -108,6 +279,7 @@ async function openWorld(worldId) {
     worldDetail.append(title);
     worldDetail.append(node("p", "world-meta", world.snapshot?.location + " · " + world.status + " · Last tick " + world.last_tick));
     worldDetail.append(node("p", "world-meta", "Event-chain head: " + shortId(world.last_event_hash)));
+    worldDetail.append(renderWorldEditor(world));
     const heading = node("h4", "", "Recent tick history");
     worldDetail.append(heading);
     const events = Array.isArray(history.events) ? history.events : [];
