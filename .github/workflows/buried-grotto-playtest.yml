@@ -1,0 +1,42 @@
+name: Buried Grotto browser playtest
+
+on:
+  push:
+    branches: ["feature/**"]
+    paths:
+      - "playtest/buried-grotto/**"
+      - ".github/workflows/buried-grotto-playtest.yml"
+  pull_request:
+    paths:
+      - "playtest/buried-grotto/**"
+      - ".github/workflows/buried-grotto-playtest.yml"
+  workflow_dispatch:
+
+jobs:
+  browser-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check browser modules
+        run: |
+          node --check playtest/buried-grotto/core.js
+          node --check playtest/buried-grotto/game.js
+      - name: Test deterministic gameplay core
+        working-directory: playtest/buried-grotto
+        run: npm test
+
+      - name: Package versioned gameplay implementation kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: PROJECT_SYSTEM_Gameplay_Implementation_Kit_v0.7.1
+          path: |
+            playtest/buried-grotto/
+            src/project_system/combat.py
+            tests/test_combat.py
+            docs/research/HWFWM_BOOK1_SYSTEM_INDEX_PROVISIONAL.md
+            docs/research/HWFWM_BOOK1_CHAPTER_2.md
+          if-no-files-found: error
+          retention-days: 30

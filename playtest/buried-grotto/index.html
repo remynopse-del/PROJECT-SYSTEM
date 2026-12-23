@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10151a">
+  <meta name="description" content="A small playable underground gameplay slice for PROJECT-SYSTEM.">
+  <title>PROJECT-SYSTEM · Buried Grotto</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PROJECT-SYSTEM · GAMEPLAY PROTOTYPE</p>
+      <h1>Buried Grotto</h1>
+      <p class="subhead">A small underground field test · Original pixel-art assets</p>
+    </div>
+    <div class="top-actions">
+      <button id="save" class="quiet">Save</button>
+      <button id="load" class="quiet">Load</button>
+      <button id="reset" class="quiet">Restart</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="world-panel" aria-label="Buried Grotto game map">
+      <div class="world-heading">
+        <span><i class="live-dot"></i> LOCAL EXPLORATION</span>
+        <span id="mode-label" class="mode-pill">REAL-TIME</span>
+      </div>
+      <canvas id="world" width="640" height="448" aria-label="Top-down pixel-art underground map"></canvas>
+      <div class="world-footer">
+        <span>WASD / arrows to move</span>
+        <span>E collect · Space attack</span>
+      </div>
+      <div class="touch-controls" aria-label="Touch movement controls">
+        <div class="dpad">
+          <button data-dir="up" aria-label="Move up">▲</button>
+          <div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+        </div>
+        <div class="touch-actions">
+          <button data-action="collect">Collect</button>
+          <button data-action="attack">Attack</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="card status-card">
+        <div class="card-title"><h2>Adventurer status</h2><span id="rank">NORMAL</span></div>
+        <div class="stat-line"><span>Health</span><strong id="health-text">24 / 24</strong></div>
+        <div class="meter"><span id="health-bar" class="health-fill"></span></div>
+        <div class="stat-line"><span>Mana</span><strong id="mana-text">8 / 8</strong></div>
+        <div class="meter"><span id="mana-bar" class="mana-fill"></span></div>
+        <div class="stat-grid">
+          <div><small>Essences</small><strong id="essences">0 / 4</strong></div>
+          <div><small>World tick</small><strong id="tick">0</strong></div>
+        </div>
+        <p class="fine-print">Progression is intentionally slow. No enemy level-scaling is applied.</p>
+      </section>
+
+      <section id="combat-card" class="card combat-card hidden">
+        <div class="card-title"><h2>Tactical encounter</h2><span class="combat-tag">TURN-BASED</span></div>
+        <h3 id="enemy-name">Carnivorous Mandrake</h3>
+        <div class="stat-line"><span>Hostile health</span><strong id="enemy-health">18 / 18</strong></div>
+        <div class="meter"><span id="enemy-bar" class="enemy-fill"></span></div>
+        <p id="turn-text" class="turn-text">Your turn</p>
+        <div class="combat-actions">
+          <button data-combat="strike">Strike</button>
+          <button data-combat="cinder">Cinder Pulse <small id="cinder-cost">3 mana</small></button>
+          <button data-combat="defend">Defend</button>
+          <button data-combat="flee" class="danger">Flee</button>
+        </div>
+        <p class="fine-print">Cinder Pulse is a PROJECT-SYSTEM original prototype ability, not a book-canon ability.</p>
+      </section>
+
+      <section class="card inventory-card">
+        <div class="card-title"><h2>Inventory</h2><span id="inventory-count">0 items</span></div>
+        <div class="inventory-grid">
+          <div><span class="item-icon glow">✦</span><span>Glowstone</span><strong id="glowstone">0</strong></div>
+          <div><span class="item-icon fungus">✿</span><span>Fungal fibre</span><strong id="fungus">0</strong></div>
+          <div><span class="item-icon core">◆</span><span>Monster core</span><strong id="core">0</strong></div>
+          <div><span class="item-icon coin">◉</span><span>Spirit coins</span><strong id="coins">0</strong></div>
+        </div>
+      </section>
+
+      <section class="card scofox-card">
+        <div class="card-title"><h2>Scofox</h2><span class="text-only">TEXT ONLY</span></div>
+        <div id="scofox-messages" class="speech-log" aria-live="polite"></div>
+        <form id="scofox-form" class="reply-form">
+          <input id="scofox-input" maxlength="240" placeholder="Type a reply to Scofox…" autocomplete="off">
+          <button type="submit" aria-label="Send reply">Send</button>
+        </form>
+        <p class="fine-print">Local scripted dialogue for this playtest; no voice, avatar or remote AI connection.</p>
+      </section>
+
+      <section class="card event-card">
+        <div class="card-title"><h2>Field log</h2><span>RECENT</span></div>
+        <ol id="event-log" class="event-log"><li>The survey begins.</li></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Buried Grotto · 20 × 14 tiles · Save data stays in this browser</span>
+    <span>Book content and original game adaptations are labelled separately.</span>
+  </footer>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
