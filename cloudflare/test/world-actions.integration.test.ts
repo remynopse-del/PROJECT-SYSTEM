@@ -281,4 +281,51 @@ describe("Cloudflare Worker + local D1 integration", () => {
     expect(savedWorld).toMatchObject({ last_tick: -1 });
     expect(events).toMatchObject({ count: 0 });
   });
+
+  it("releases failed leases with backoff and pauses a world after five consecutive failures", async () => {
+    const world = await createWorld();
+    const workerId = "recovery-runner";
+    const forgedFailure = await call(`/v1/world-ticks/${world.world_id}/fail`, {
+      method: "POST",
+      token: API_TOKEN,
+      body: { worker_id: "not-the-lease-owner", error: "forged" }
+    });
+    expect(forgedFailure.status).toBe(409);
+
+    for (let attempt = 1; attempt <= 5; attempt += 1) {
+      await bindings.DB.prepare(
+        "UPDATE system_worlds SET status = 'active', next_tick_at = ? WHERE world_id = ?"
+      ).bind("2000-01-01T00:00:00.000Z", world.world_id).run();
+      const claim = await call("/v1/world-ticks/claim", {
+        method: "POST",
+        token: API_TOKEN,
+        body: { worker_id: workerId, lease_seconds: 300 }
+      });
+      expect(claim.status).toBe(200);
+      expect((await json(claim)).world.world_id).toBe(world.world_id);
+
+      const failed = await call(`/v1/world-ticks/${world.world_id}/fail`, {
+        method: "POST",
+        token: API_TOKEN,
+        body: { worker_id: workerId, error: `simulated failure ${attempt}` }
+      });
+      expect(failed.status).toBe(200);
+      const result = await json(failed);
+      expect(result.failure_count).toBe(attempt);
+      expect(result.status).toBe(attempt === 5 ? "paused" : "active");
+    }
+
+    const saved = await bindings.DB.prepare(
+      "SELECT status, failure_count, last_error, lease_owner, lease_until, next_tick_at FROM system_worlds WHERE world_id = ?"
+    ).bind(world.world_id).first();
+    expect(saved).toMatchObject({
+      status: "paused",
+      failure_count: 5,
+      last_error: "simulated failure 5",
+      lease_owner: null,
+      lease_until: null
+    });
+    expect(Date.parse(saved.next_tick_at)).toBeGreaterThan(Date.now());
+  });
+
 });
