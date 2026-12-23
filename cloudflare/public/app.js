@@ -289,6 +289,7 @@ function renderActionQueue(world, actions) {
   label.append(node("span", "", "Context tags (comma-separated, lowercase)"));
   const input = node("input");
   input.name = "tags";
+  let idempotencyKey = crypto.randomUUID();
   input.placeholder = "player:observed_tracks, location:old_road";
   input.maxLength = 520;
   input.autocomplete = "off";
@@ -315,9 +316,10 @@ function renderActionQueue(world, actions) {
     try {
       await api("/v1/mobile/worlds/" + encodeURIComponent(world.world_id) + "/actions", {
         method: "POST",
-        body: JSON.stringify({ idempotency_key: crypto.randomUUID(), tags })
+        body: JSON.stringify({ idempotency_key: idempotencyKey, tags })
       });
       status("Player context queued", "ok");
+      idempotencyKey = crypto.randomUUID();
       await openWorld(world.world_id);
     } catch (error) {
       feedback.textContent = error.message;
