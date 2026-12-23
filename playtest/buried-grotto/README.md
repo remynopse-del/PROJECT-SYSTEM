@@ -1,6 +1,6 @@
 # Buried Grotto — small browser playtest
 
-This is the first compact playable slice in PROJECT-SYSTEM. It is deliberately limited to a **20 × 14 tile** underground map so movement, visibility, combat and UI can be tuned before the world grows.
+This is the first expanded playable slice in PROJECT-SYSTEM. It is deliberately limited to a **40 × 28 tile** underground map so movement, visibility, combat and UI can be tuned before the world grows.
 
 ## Open the playtest
 
@@ -30,7 +30,7 @@ The page is static and runs locally in the browser. Save data is kept in browser
 
 **Book-grounded reference — HWFWM Book 1, Chapter 2:** the chapter research record describes a carnivorous mandrake emerging from the ground, disorienting its target with spores, and attacking with a vine-like appendage. The prototype's creature description and behaviour are an adaptation of those observed traits. This is not a reproduction of the book encounter or a claim that the prototype's numerical stats are canon.
 
-**PROJECT-SYSTEM original mechanics:** the 20 × 14 layout, tile palette, map seed, encounter numbers, turn order, resource placements, prototype loot quantities, and Cinder Pulse ability are original implementation choices. Cinder Pulse is not presented as a canonical HWFWM ability.
+**PROJECT-SYSTEM original mechanics:** the 40 × 28 layout, tile palette, map seed, encounter numbers, turn order, resource placements, prototype loot quantities, and Cinder Pulse ability are original implementation choices. Cinder Pulse is not presented as a canonical HWFWM ability.
 
 **Visual direction:** original pixel-art shapes and lighting guided by the user-provided Core Keeper gameplay video emailed on 22 December 2026. The implementation uses warm orange-brown cave earth, chunky readable tile shapes, deep cave shadows, local torchlight pools, cyan/green crystal glow, high-contrast character silhouettes and drifting ambient motes. These are broad visual cues only; every shape is drawn originally in the browser and no Core Keeper assets are included.
 
@@ -50,7 +50,7 @@ The tests cover map bounds, proximity-not-detection, line-of-sight blocking, enc
 
 ## Known prototype limits
 
-- One hostile and one small map; no procedural multi-room expansion yet.
+- One hostile and one expanded map; no procedural multi-room expansion yet.
 - Browser gameplay core is a client-side vertical-slice implementation; it is not yet wired to the Python event journal or the LAW rules adapter.
 - Scofox replies are scripted.
 - No Android APK is produced by this browser-only milestone.

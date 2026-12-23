@@ -1,7 +1,7 @@
-export const MAP_WIDTH = 20;
-export const MAP_HEIGHT = 14;
+export const MAP_WIDTH = 40;
+export const MAP_HEIGHT = 28;
 export const TILE_SIZE = 32;
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 const WALLS = [
   [7, 1], [7, 2], [7, 3], [7, 5], [7, 6],
@@ -10,7 +10,7 @@ const WALLS = [
   [9, 9], [9, 10], [14, 10], [15, 10],
 ];
 const WATER = [[3, 8], [4, 8], [3, 9], [4, 9], [5, 9]];
-const PATROL = [[14, 7], [15, 7], [15, 8], [14, 8], [13, 8], [13, 7]];
+const PATROL = [[28, 14], [29, 14], [29, 15], [28, 15], [27, 15], [27, 14]];
 
 function randomFor(seed) {
   let value = seed >>> 0;
@@ -58,10 +58,11 @@ function makeMap(seed) {
     Array.from({ length: MAP_WIDTH }, (_, x) =>
       x === 0 || y === 0 || x === MAP_WIDTH - 1 || y === MAP_HEIGHT - 1 ? "#" : "."));
   for (const [x, y] of WALLS) map[y][x] = "#";
+  for (const [x, y] of [[22,5],[22,6],[22,7],[22,8],[25,20],[26,20],[27,20],[31,8],[32,8],[33,8],[34,8],[35,18],[35,19],[35,20]]) map[y][x] = "#";
   for (const [x, y] of WATER) map[y][x] = "~";
   const protectedCells = new Set([
-    "2,2", "18,12", "14,7", "4,3", "6,10", "17,4", "17,11",
-    "13,7", "15,7", "15,8", "14,8", "13,8",
+    "2,2", "38,26", "28,14", "4,3", "6,10", "17,4", "17,11", "34,5", "34,24", "24,24", "10,22",
+    "28,14", "29,14", "29,15", "28,15", "27,15", "27,14", "27,13",
   ]);
   const optionalWalls = [];
   for (let y = 2; y < MAP_HEIGHT - 2; y++) {
@@ -72,7 +73,7 @@ function makeMap(seed) {
       }
     }
   }
-  const required = [[2, 2], [18, 12], [14, 7], [4, 3], [6, 10], [17, 4], [17, 11]];
+  const required = [[2, 2], [38, 26], [28, 14], [4, 3], [6, 10], [17, 4], [17, 11], [34, 5], [34, 24], [24, 24], [10, 22]];
   const reachable = (target) => {
     const queue = [[2, 2]], seen = new Set(["2,2"]);
     for (let index = 0; index < queue.length; index++) {
@@ -109,7 +110,7 @@ export function createGameState(seed = 20261223) {
     },
     monster: {
       id: "carnivorous-mandrake", name: "Carnivorous Mandrake",
-      x: 14, y: 7, hp: 18, maxHp: 18, speed: 4, alive: true,
+      x: 28, y: 14, hp: 18, maxHp: 18, speed: 4, alive: true,
       sightRange: 5, hearingRange: 4, hearingThreshold: 3,
       patrolIndex: 0, sporeCooldown: 0,
     },
@@ -118,14 +119,21 @@ export function createGameState(seed = 20261223) {
       { id: "fungus-a", x: 6, y: 10, kind: "fungalFibre", amount: 2, collected: false },
       { id: "glowstone-b", x: 17, y: 4, kind: "glowstone", amount: 1, collected: false },
       { id: "fungus-b", x: 17, y: 11, kind: "fungalFibre", amount: 1, collected: false },
+      { id: "glowstone-c", x: 34, y: 5, kind: "glowstone", amount: 2, collected: false },
+      { id: "fungus-c", x: 34, y: 24, kind: "fungalFibre", amount: 2, collected: false },
+      { id: "glowstone-d", x: 24, y: 24, kind: "glowstone", amount: 1, collected: false },
+      { id: "fungus-d", x: 10, y: 22, kind: "fungalFibre", amount: 2, collected: false },
     ],
     decorations: [
       { x: 3, y: 5, kind: "mushroom" }, { x: 12, y: 3, kind: "mushroom" },
       { x: 16, y: 8, kind: "crystal" }, { x: 8, y: 11, kind: "mushroom" },
       { x: 3, y: 11, kind: "crystal" }, { x: 18, y: 2, kind: "mushroom" },
       { x: 8, y: 6, kind: "torch" }, { x: 16, y: 11, kind: "torch" },
+      { x: 24, y: 6, kind: "mushroom" }, { x: 31, y: 11, kind: "crystal" },
+      { x: 23, y: 23, kind: "torch" }, { x: 36, y: 22, kind: "mushroom" },
+      { x: 10, y: 20, kind: "crystal" }, { x: 32, y: 25, kind: "torch" },
     ],
-    exit: { x: 18, y: 12 },
+    exit: { x: 38, y: 26 },
     combat: null, actionCounter: 0, log: [],
     scofox: {
       name: "Scofox",
@@ -182,7 +190,7 @@ function startCombat(state, trigger, opening = null) {
   if (opening) {
     committed.push(opening.id);
     const pivot = initiative.indexOf(opening.actor);
-    order = initiative.slice(pivot + 1).concat(initiative.slice(0, pivot));
+    order = initiative.slice(pivot + 1).concat(initiative.slice(0, pivot + 1));
   }
   state.combat = {
     trigger, initiative, order, turnIndex: 0, round: 1,
@@ -363,7 +371,11 @@ export function scofoxReply(state, text) {
   if (/mandrake|monster|creature|enemy/.test(lower)) {
     answer = "The record describes a carnivorous mandrake that emerges from the ground, uses disorienting spores, and attacks with a vine-like appendage. This specimen's exact statistics are our adaptation, not a claim about a universal rank.";
   } else if (/map|where|exit|lost/.test(lower)) {
-    answer = "The map is deliberately small for this field test. The eastern passage leads back to the entrance. I am keeping the unexplored sections sealed until the local rules are reliable.";
+    answer = "The grotto now spans four times the old floor area. The exit lies in the far eastern chamber; southern and eastern rooms hold additional resources. Survey one chamber at a time and keep a clear retreat route.";
+  } else if (/ability|essence|progress|level|power|rank/.test(lower)) {
+    answer = "Do not mistake a larger map for permission to rush progression. Secure resources, study enemy behaviour, and earn advancement through meaningful encounters. The mandrake's statistics remain fixed; stronger equipment or abilities must be earned, not granted by hidden scaling.";
+  } else if (/strategy|recommend|advice|combat|fight|tactics/.test(lower)) {
+    answer = "Observe before engaging. Detection depends on sight, light and sound, not mere proximity. Preserve mana for a decisive ability, Guard when a hostile strike is imminent, and retreat toward a known route if the exchange turns against you.";
   } else if (/hurt|health|heal|danger/.test(lower)) {
     answer = "Your health is not a suggestion. Guard against the next strike, and do not confuse a short route with a safe one.";
   } else {
