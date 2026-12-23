@@ -342,6 +342,7 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     try {
       await env.DB.batch(statements);
     } catch {
+      await releaseMobileQuota(env, user.id, day);
       return json({ error: "The reply was generated but could not be saved. Please retry." }, 503);
     }
     return json({ session_id: sessionId, answer, evidence, remaining_today: Math.max(0, 30 - quota.chat_requests) });
