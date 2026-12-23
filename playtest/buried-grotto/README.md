@@ -32,7 +32,7 @@ The page is static and runs locally in the browser. Save data is kept in browser
 
 **PROJECT-SYSTEM original mechanics:** the 20 × 14 layout, tile palette, map seed, encounter numbers, turn order, resource placements, prototype loot quantities, and Cinder Pulse ability are original implementation choices. Cinder Pulse is not presented as a canonical HWFWM ability.
 
-**Visual direction:** original pixel-art shapes and lighting inspired by the broad readability and underground atmosphere of Core Keeper. No Core Keeper assets are included.
+**Visual direction:** original pixel-art shapes and lighting guided by the user-provided Core Keeper gameplay video emailed on 22 December 2026. The implementation uses warm orange-brown cave earth, chunky readable tile shapes, deep cave shadows, local torchlight pools, cyan/green crystal glow, high-contrast character silhouettes and drifting ambient motes. These are broad visual cues only; every shape is drawn originally in the browser and no Core Keeper assets are included.
 
 **Scofox:** text-only, no avatar and no voice. Dialogue in this first browser slice is scripted locally; it is not yet connected to the remote Scofox model or knowledge store.
 
