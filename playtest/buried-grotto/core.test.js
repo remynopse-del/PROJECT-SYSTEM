@@ -6,7 +6,7 @@ import {
   collectNearbyResource, serializeGame, restoreGame, tickWorld,
 } from "./core.js";
 
-test("the vertical slice starts with a expanded 40 by 28 map", () => {
+test("the vertical slice starts with an expanded 40 by 28 map", () => {
   const state = createGameState();
   assert.equal(MAP_WIDTH, 40);
   assert.equal(MAP_HEIGHT, 28);
@@ -18,8 +18,8 @@ test("the vertical slice starts with a expanded 40 by 28 map", () => {
 
 test("proximity alone never starts combat", () => {
   const state = createGameState();
-  state.player.x = 13;
-  state.player.y = 7;
+  state.player.x = 27;
+  state.player.y = 14;
   state.player.lantern = 0;
   state.player.noise = 0;
   assert.equal(evaluateDetection(state).detected, false);
@@ -38,8 +38,8 @@ test("walls block visual detection", () => {
 
 test("a visible hostile detection switches to tactical combat without a free attack", () => {
   const state = createGameState();
-  state.player.x = 13;
-  state.player.y = 7;
+  state.player.x = 27;
+  state.player.y = 14;
   assert.equal(beginDetectedCombat(state), true);
   assert.equal(state.mode, "combat");
   assert.deepEqual(state.combat.committedActionIds, []);
@@ -49,8 +49,8 @@ test("a visible hostile detection switches to tactical combat without a free att
 
 test("the attack that starts combat is recorded and resolved exactly once", () => {
   const state = createGameState();
-  state.player.x = 13;
-  state.player.y = 7;
+  state.player.x = 27;
+  state.player.y = 14;
   const result = playerAttackFromExploration(state);
   assert.equal(result.combatStarted, true);
   assert.equal(state.mode, "combat");
@@ -84,8 +84,8 @@ test("nearby resources are collected into inventory", () => {
 
 test("combat ability spends mana and applies its authored cooldown", () => {
   const state = createGameState();
-  state.player.x = 13;
-  state.player.y = 7;
+  state.player.x = 27;
+  state.player.y = 14;
   beginDetectedCombat(state);
   assert.equal(state.combat.order[state.combat.turnIndex], "player");
   const result = playerCombatAction(state, "cinder");
@@ -117,8 +117,8 @@ test("seeded cave generation is repeatable but varies between seeds", () => {
 test("an unseen hostile hit starts combat and preserves that hit exactly once", async () => {
   const { hostileHitFromExploration } = await import("./core.js");
   const state = createGameState();
-  state.player.x = 13;
-  state.player.y = 7;
+  state.player.x = 27;
+  state.player.y = 14;
   state.player.lantern = 0;
   state.player.noise = 0;
   const result = hostileHitFromExploration(state, 5);
@@ -131,13 +131,13 @@ test("an unseen hostile hit starts combat and preserves that hit exactly once", 
 
 test("tactical movement consumes the player's turn and remains grid-legal", () => {
   const state = createGameState();
-  state.player.x = 13;
-  state.player.y = 7;
+  state.player.x = 27;
+  state.player.y = 14;
   beginDetectedCombat(state);
   assert.equal(state.combat.order[state.combat.turnIndex], "player");
   const result = playerCombatAction(state, "move-up");
   assert.equal(result.ok, true);
-  assert.deepEqual([state.player.x, state.player.y], [13, 6]);
+  assert.deepEqual([state.player.x, state.player.y], [27, 13]);
   assert.equal(state.combat.order[state.combat.turnIndex], "player");
   assert.equal(state.combat.round, 2);
 });
@@ -152,4 +152,27 @@ test("the world advances and the monster patrols without player movement", () =>
   assert.equal(state.tick, 2);
   assert.notDeepEqual([state.monster.x, state.monster.y], start);
   assert.equal(state.mode, "explore");
+});
+
+
+test("all resource chambers, the mandrake chamber and the exit remain connected", () => {
+  const state = createGameState(991);
+  const queue = [[2, 2]], seen = new Set(["2,2"]);
+  for (let i = 0; i < queue.length; i++) {
+    const [x, y] = queue[i];
+    for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      const nx=x+dx, ny=y+dy, key=nx+","+ny;
+      if (state.map[ny]?.[nx] === "." && !seen.has(key)) { seen.add(key); queue.push([nx,ny]); }
+    }
+  }
+  for (const [x,y] of [[38,26],[28,14],[34,5],[34,24],[24,24],[10,22]]) assert.ok(seen.has(x+","+y));
+});
+
+test("Scofox offers cautious tactical and slow-progression guidance", async () => {
+  const { scofoxReply } = await import("./core.js");
+  const state = createGameState();
+  scofoxReply(state, "What strategy do you recommend for combat?");
+  assert.match(state.scofox.messages.at(-1).text, /detection|mana|Guard/i);
+  scofoxReply(state, "How should I progress my abilities and rank?");
+  assert.match(state.scofox.messages.at(-1).text, /hidden scaling|meaningful encounters/i);
 });
