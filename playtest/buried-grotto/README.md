@@ -1,6 +1,6 @@
 # Buried Grotto — small browser playtest
 
-This is the first compact playable slice in PROJECT-SYSTEM. It is deliberately limited to a **20 × 14 tile** underground map so movement, visibility, combat and UI can be tuned before the world grows.
+This is the first compact playable slice in PROJECT-SYSTEM. It is deliberately limited to a **40 × 28 tile** underground map so movement, visibility, combat and UI can be tuned before the world grows.
 
 ## Open the playtest
 
@@ -50,7 +50,7 @@ The tests cover map bounds, proximity-not-detection, line-of-sight blocking, enc
 
 ## Known prototype limits
 
-- One hostile and one small map; no procedural multi-room expansion yet.
+- One hostile and one expanded map; no procedural multi-room expansion yet.
 - Browser gameplay core is a client-side vertical-slice implementation; it is not yet wired to the Python event journal or the LAW rules adapter.
 - Scofox replies are scripted.
 - No Android APK is produced by this browser-only milestone.
