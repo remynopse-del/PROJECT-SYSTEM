@@ -71,6 +71,14 @@ def test_world_constraints_reject_bad_status_interval_and_json(database):
         insert_world(database, snapshot_json="not-json")
 
 
+def test_owner_world_limit_is_enforced_by_database_trigger(database):
+    insert_world(database, "world-1")
+    insert_world(database, "world-2")
+    insert_world(database, "world-3")
+    with pytest.raises(sqlite3.IntegrityError, match="world limit reached"):
+        insert_world(database, "world-4")
+
+
 def test_event_constraints_reject_bad_json_and_duplicate_ticks(database):
     insert_world(database)
     statement = """INSERT INTO system_world_tick_events
