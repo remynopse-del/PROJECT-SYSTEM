@@ -1,0 +1,93 @@
+# 2D Art, Animation and Map Production Pipeline
+
+**Status:** first integration specification and asset QA utility. This is not a claim that external editors or AI models are embedded in the game.
+
+## Goals
+
+- Keep character identity, proportions, palette, silhouette, baseline and pivot stable across frames.
+- Produce transparent, frame-aligned sprite sheets with explicit animation timing and direction.
+- Keep pixel-art sampling crisp (nearest-neighbour; no accidental filtering).
+- Make atlas imports reproducible and validate them before they enter the game.
+- Separate map topology and collision from visual tile layers, props, lighting and decoration.
+- Preserve the current deterministic map seed and fixed encounter rules; visual production must not change monster statistics or progression.
+
+## Tools selected from the existing forks
+
+| Tool | Use in this project | Integration boundary |
+|---|---|---|
+| [Sprite Pose Agent](https://github.com/remynopse-del/sprite-pose-agent) | Pose templates, editable joints, in-betweens, frame review and identity checks | Export PNG frames/sheet and pose metadata; review every frame before acceptance |
+| [Game Assets Maker](https://github.com/remynopse-del/game-assets-maker) | Extract frames from permitted video references, remove background, align and trim | Keep frame offsets; use its Godot export workflow or the manifest format below |
+| [Sprite Tools](https://github.com/remynopse-del/sprite-tools) | Sheet lint, slicing, deduplication, atlas packing, collision/pivot metadata, normal maps | Run QA before import; use nearest-neighbour pixel processing |
+| [Pixelorama](https://github.com/remynopse-del/Pixelorama) | Hand cleanup, palette control, onion-skin review and final pixel-art edits | Authoritative manual art editor; confirm installed version compatibility before project integration |
+| [TopdownStarter](https://github.com/remynopse-del/TopdownStarter) | Study room composition, 2D light/shadow placement, FSM and map examples | Reference only; do not transplant its game logic wholesale |
+| [Godot 2D Top-Down Template](https://github.com/remynopse-del/godot-2d-topdown-template) | Study level/tilemap architecture, save/load and state boundaries | Godot 4.4+ template; README reports a 4.7.2 test, but cherry-pick only reviewed components |
+
+The tools are separate projects, not runtime dependencies. Do not make the game require an editor or an AI service to load.
+
+## Character animation workflow
+
+1. Lock a character sheet specification: top-down camera, target canvas (start at 32x32 for small actors; use 64x64 for larger monsters), palette, outline, ground baseline and pivot.
+2. Create or approve one canonical character reference. Record stable identity traits separately from pose/action descriptions.
+3. Use Sprite Pose Agent to plan idle, walk (4 directions initially), attack, hurt and death. Preserve one skeleton/proportion guide per character.
+4. Where a permitted video reference exists, use Game Assets Maker to extract frames and remove the background. Never use it to reproduce copyrighted game footage/assets.
+5. Clean and align frames in Pixelorama. Use onion skinning; keep a shared canvas and ground pivot. Reject frames with silhouette breaks, extra limbs, missing equipment or identity drift.
+6. Run Sprite Tools lint/dedupe/atlas/export. Keep 1-2 px gutters and transparent edge extrusion where the renderer requires it.
+7. Run the local manifest validator below. Only accepted assets are added to the game's asset directory.
+8. In Godot, import with nearest filtering, no lossy compression, and explicit SpriteFrames/AtlasTexture resources. Verify frame durations and pivot on device.
+
+## Manifest QA
+
+The companion script uses only Python's standard library and validates PNG dimensions, frame bounds, overlaps, stable frame size, pivots, FPS and optional per-frame durations.
+
+```bash
+python tools/asset_pipeline/validate_sprite_manifest.py path/to/manifest.json
+```
+
+Minimal manifest:
+
+```json
+{
+  "schema_version": 1,
+  "atlas": {
+    "image": "mandrake.png",
+    "width": 128,
+    "height": 64,
+    "filter": "nearest"
+  },
+  "animations": {
+    "idle": {
+      "fps": 6,
+      "loop": true,
+      "frames": [
+        {"x": 0, "y": 0, "w": 32, "h": 32, "pivot": [16, 29]},
+        {"x": 32, "y": 0, "w": 32, "h": 32, "pivot": [16, 29]}
+      ]
+    }
+  }
+}
+```
+
+Frame rectangles in one atlas must not overlap. Keep each animation's canvas and pivot consistent; use explicit offsets only when a deliberate animation requires them. The validator reports errors and exits non-zero, so it can be added to CI.
+
+## Map and environment workflow
+
+- **Topology layer:** room/corridor/wall/water data, collision and navigation. Keep it deterministic from the world seed.
+- **Terrain layer:** floor, wall edges, corners, transitions, water and ground variation. Use autotile rules rather than hand-painting every boundary.
+- **Prop layer:** mushrooms, crystals, roots, debris, lamps and interactables. Props have stable world coordinates and draw-order rules.
+- **Lighting layer:** warm torch pools, cool bioluminescence, occlusion/shadows and a restrained cave vignette. Normal maps are optional and should be introduced only after the base sprite art reads clearly.
+- **Encounter layer:** spawn/habitat placement uses ecology, room function and access routes; visual decoration must not change detection, damage or progression rules.
+- **QA layer:** check every required point remains reachable, spawn/exit/resource cells remain valid, collision matches the visible tile, and identical seeds reproduce identical maps.
+
+For the current Buried Grotto, retain the existing seeded map, resource coordinates, mandrake patrol and exit while the art pipeline is established. A later map pass can add authored room templates and connected corridors behind reachability tests; do not silently replace the current layout in this asset pass.
+
+## Rights and provenance
+
+Use original project assets or files whose licences permit the intended game use. Verify each asset's source licence and attribution before committing it. Do not train models on assets unless both licence and provenance permit training and derivative use. Core Keeper is a broad visual reference for mood, lighting, environmental richness, map readability and animation quality—not a source of copied sprites, tiles, maps, sounds or textures.
+
+## Next implementation gate
+
+- Add one original player sprite and one original mandrake sprite.
+- Produce idle + 4-direction walk sheets, then attack/hurt.
+- Validate both manifests and compare animation baselines at 1x pixel scale.
+- Convert the Buried Grotto's current tile data into explicit visual terrain IDs without changing collision or seeded topology.
+- Only then move the browser playtest renderer to imported atlases and mirror the resources in Godot.
