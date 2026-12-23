@@ -591,8 +591,31 @@ async function handle(request: Request, env: Env, ctx: WorkerExecutionContext): 
     const requestObject = body.request, reportObject = body.report, stateObject = body.state;
     if (requestObject.tick !== tick || reportObject.tick !== tick ||
         stateObject.tick !== tick || stateObject.world_id !== worldId ||
-        !Number.isSafeInteger(requestObject.world_seed)) {
+        !Number.isSafeInteger(requestObject.world_seed) ||
+        !Number.isInteger(requestObject.hour) || (requestObject.hour as number) < 0 ||
+        (requestObject.hour as number) > 23 || typeof requestObject.location !== "string" ||
+        !Array.isArray(reportObject.habitat_states) || !isRecord(reportObject.recent_encounters)) {
       return json({ error: "Request, report, and snapshot tick/world identity do not agree." }, 400);
+    }
+
+    const expectedState: Record<string, unknown> = {
+      hour: requestObject.hour,
+      location: requestObject.location,
+      habitats: reportObject.habitat_states,
+      npcs: requestObject.npcs ?? [],
+      encounter_patterns: requestObject.encounter_patterns ?? [],
+      environment_tags: requestObject.environment_tags ?? [],
+      player_action_tags: [],
+      nearby_activity_tags: requestObject.nearby_activity_tags ?? [],
+      faction_tags: requestObject.faction_tags ?? [],
+      threat_tags: requestObject.threat_tags ?? [],
+      recent_encounters: reportObject.recent_encounters,
+      seasonal_growth_per_1000: requestObject.seasonal_growth_per_1000 ?? 0
+    };
+    for (const [key, expected] of Object.entries(expectedState)) {
+      if (canonicalJson(stateObject[key] ?? (Array.isArray(expected) ? [] : expected)) !== canonicalJson(expected)) {
+        return json({ error: "Next snapshot does not match the deterministic tick report and request." }, 400);
+      }
     }
 
     let requestJson: string, reportJson: string, stateJson: string;
