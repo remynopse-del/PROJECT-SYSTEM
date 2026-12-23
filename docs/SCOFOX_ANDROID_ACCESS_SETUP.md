@@ -1,6 +1,6 @@
 # Secure Android chat setup (Cloudflare Access)
 
-<badge>Current status: code live, Access and D1 migrations pending</badge>
+**Current status:** Code live; Access and D1 migrations pending.
 
 The phone-friendly Scofox PWA is served at `/app/`. The Worker code was published automatically by the repository's configured Cloudflare Workers Builds integration after the main-branch merge. This was not a manual deployment.
 
