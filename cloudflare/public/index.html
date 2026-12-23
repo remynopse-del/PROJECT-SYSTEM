@@ -17,10 +17,33 @@
   <main class="layout">
     <aside class="sidebar">
       <button id="new-chat" class="new-chat" type="button">＋ New conversation</button>
+      <button id="open-worlds" class="secondary-button world-nav" type="button">◎ Persistent worlds</button>
       <h2>Recent conversations</h2>
       <nav id="sessions" aria-label="Recent conversations"><p class="muted">Loading…</p></nav>
       <p class="privacy">Private to your signed-in account. Conversations are stored in the PROJECT-SYSTEM cloud database.</p>
     </aside>
+    <section id="worlds-panel" class="worlds-panel" aria-label="Persistent worlds" hidden>
+      <div class="worlds-heading">
+        <div><p class="eyebrow">PERSISTENT WORLD ENGINE</p><h2>Your worlds</h2><p class="muted">Worlds remain paused until you explicitly resume them.</p></div>
+        <button id="back-chat" class="secondary-button" type="button">Back to chat</button>
+      </div>
+      <form id="world-create-form" class="world-create">
+        <h3>Create a world</h3>
+        <label for="world-name">World name</label>
+        <input id="world-name" name="name" maxlength="60" placeholder="The Shattered Vale" required>
+        <div class="world-form-grid">
+          <div><label for="world-location">Starting location</label><input id="world-location" name="location" maxlength="200" value="The Frontier" required></div>
+          <div><label for="world-seed">World seed</label><input id="world-seed" name="seed" type="number" step="1" value="42" required></div>
+        </div>
+        <label for="world-interval">Tick interval</label>
+        <select id="world-interval" name="interval"><option value="3600">Every hour</option><option value="1800">Every 30 minutes</option><option value="7200">Every 2 hours</option><option value="21600">Every 6 hours</option><option value="86400">Every 24 hours</option></select>
+        <button id="create-world" type="submit">Create paused world</button>
+        <p class="form-note">New worlds start with an empty, deterministic simulation. You can add authored NPCs, habitats and encounters as the world editor is developed.</p>
+      </form>
+      <div class="world-list-heading"><h3>Saved worlds</h3><button id="refresh-worlds" class="secondary-button" type="button">Refresh</button></div>
+      <div id="world-list" class="world-list" aria-live="polite"><p class="muted">Open Worlds to load your saved worlds.</p></div>
+      <div id="world-detail" class="world-detail" hidden></div>
+    </section>
     <section class="chat-panel" aria-label="Scofox conversation">
       <div id="welcome" class="welcome">
         <p class="eyebrow">SYSTEM INTERFACE ONLINE</p>
