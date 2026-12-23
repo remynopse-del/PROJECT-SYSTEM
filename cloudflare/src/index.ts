@@ -311,11 +311,18 @@ async function handleMobile(request: Request, env: Env, ctx: WorkerExecutionCont
     }
     const now = new Date().toISOString();
     const nextTickAt = new Date(Date.now() + interval * 1000).toISOString();
-    await env.DB.prepare(
-      "INSERT INTO system_worlds (world_id, owner_id, status, snapshot_json, tick_interval_seconds, " +
-      "last_tick, last_event_hash, next_tick_at, created_at, updated_at) " +
-      "VALUES (?, ?, 'paused', ?, ?, -1, 'GENESIS', ?, ?, ?)"
-    ).bind(worldId, user.id, snapshotJson, interval, nextTickAt, now, now).run();
+    try {
+      await env.DB.prepare(
+        "INSERT INTO system_worlds (world_id, owner_id, status, snapshot_json, tick_interval_seconds, " +
+        "last_tick, last_event_hash, next_tick_at, created_at, updated_at) " +
+        "VALUES (?, ?, 'paused', ?, ?, -1, 'GENESIS', ?, ?, ?)"
+      ).bind(worldId, user.id, snapshotJson, interval, nextTickAt, now, now).run();
+    } catch (error) {
+      if (String(error).includes("world limit reached")) {
+        return json({ error: "The free world limit is three worlds per account." }, 429);
+      }
+      throw error;
+    }
     return json({
       world: {
         world_id: worldId, status: "paused", tick_interval_seconds: interval,
