@@ -177,7 +177,10 @@ function updatePanels(){
 function refresh(){updatePanels();draw(performance.now());}
 
 function move(dx,dy){
-  if(state.mode==="combat")return;
+  if(state.mode==="combat"){
+    const direction=dx===1?"move-right":dx===-1?"move-left":dy===1?"move-down":"move-up";
+    playerCombatAction(state,direction);refresh();return;
+  }
   const result=movePlayer(state,dx,dy);
   if(result.ok&&!result.combatStarted&&state.tick%3===0)tickWorld(state);
   refresh();
