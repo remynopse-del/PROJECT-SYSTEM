@@ -159,3 +159,11 @@ Develop one coherent woodland territory with a readable monster nest, feeding gr
 - Reference: canonical starting-town map task `864139e8-4d8c-4e4d-ab5c-ddb44221b195`.
 - Concept: coherent temperate woodland monster territory with den, feeding ground, converging game trails, territorial claw marks, flattened resting ground, water access, scavenger activity, broken saplings, restrained supernatural ecological signs, and modest human survey traces.
 - QA rule: concept only until visually compared against the canonical town map for pixel scale, palette, tree language, paths, terrain detail and plausible geography. Do not mark production-ready before that comparison.
+
+
+### Monster-Controlled Woodland Territory — generated and shared
+- Runway task: `86370793-899a-48eb-8948-1be2860edb66`
+- Asset: `919762e3-357c-4aeb-92b0-bc0b29dec34a`
+- Public share: https://mcp.runwayml.com/s/bac28fbd-ab1b-4622-b13f-e6775ab94bd1?via=chatgpt&ref=QXhmfu55DU
+- Generation complete and publicly shared. The concept follows the planned monster-controlled woodland ecology: den, feeding ground, game trails, territorial damage, water access, resting ground, scavenger traces, restrained supernatural influence and limited human survey evidence.
+- QA status: generated concept only. Visual comparison against the canonical town map and geographic connection checks remain outstanding. Do not mark production-ready until reviewed.
