@@ -21,10 +21,11 @@ Do not use a Global API Key, an edit token, a Workers deployment token, or the S
 
 ## Run the audit
 
-1. Open the repository's **Actions** tab.
-2. Select **Read-only Cloudflare D1 migration audit**.
-3. Choose **Run workflow** on the reviewed branch containing this workflow.
-4. Open the run and read the **Inspect migration history** step output.
+1. First merge the reviewed pull request that adds this workflow. GitHub only enables manual `workflow_dispatch` for workflows present on the default branch.
+2. Add the two Actions secrets listed above.
+3. Open the repository's **Actions** tab and select **Read-only Cloudflare D1 migration audit**.
+4. Choose **Run workflow** on `main`.
+5. Open the run and read the **Inspect migration history** step output.
 
 The result should show which migrations are recorded in the remote database. Compare it with the expected sequence:
 
