@@ -151,3 +151,11 @@ The scene must remain a plausible adjoining region of the canonical town map. Be
 
 ### Next planned map concept — Monster-Controlled Woodland Territory
 Develop one coherent woodland territory with a readable monster nest, feeding ground, trails, territorial markers, tracks, damaged vegetation and signs of scavenger activity. The ecology should explain why the creature occupies this location. Keep the supernatural influence restrained and the map geographically consistent with the canonical town reference.
+
+
+### Monster-Controlled Woodland Territory — generation submitted
+- Runway task: `86370793-899a-48eb-8948-1be2860edb66`
+- Status: generation submitted; awaiting completion.
+- Reference: canonical starting-town map task `864139e8-4d8c-4e4d-ab5c-ddb44221b195`.
+- Concept: coherent temperate woodland monster territory with den, feeding ground, converging game trails, territorial claw marks, flattened resting ground, water access, scavenger activity, broken saplings, restrained supernatural ecological signs, and modest human survey traces.
+- QA rule: concept only until visually compared against the canonical town map for pixel scale, palette, tree language, paths, terrain detail and plausible geography. Do not mark production-ready before that comparison.
