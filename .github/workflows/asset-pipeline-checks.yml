@@ -1,0 +1,30 @@
+name: Asset pipeline checks
+
+on:
+  push:
+    paths:
+      - "tools/asset_pipeline/**"
+      - "docs/ART_ASSET_PIPELINE.md"
+      - ".github/workflows/asset-pipeline-checks.yml"
+  pull_request:
+    paths:
+      - "tools/asset_pipeline/**"
+      - "docs/ART_ASSET_PIPELINE.md"
+      - ".github/workflows/asset-pipeline-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile validator
+        run: python -m py_compile tools/asset_pipeline/validate_sprite_manifest.py tools/asset_pipeline/self_test.py
+      - name: Run offline regression tests
+        run: python tools/asset_pipeline/self_test.py
