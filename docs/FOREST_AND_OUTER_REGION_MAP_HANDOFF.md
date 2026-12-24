@@ -131,3 +131,18 @@ The scene must remain a plausible adjoining region of the canonical town map. Be
 - Does monster placement make ecological sense?
 - Are canon facts, secondary-source leads and original adaptations clearly distinguished?
 - Does the image visibly match the canonical starting-town map? If not, it remains concept-only or is rejected.
+
+
+## Continued HWFWM-inspired map concepts (24 Dec 2026)
+
+### The Ravine Aperture — generated concept
+- Runway task: `1ebd6270-8f68-4d95-afb8-265c9fe89542`
+- Asset: `2a18f3aa-71c9-4584-bc7b-7f868fcb5a40`
+- Public view: https://mcp.runwayml.com/s/c1315ce5-39b2-4a3c-96c0-74d50af81152?via=chatgpt&ref=QXhmfu55DU
+- Concept brief: forest ravine, stream, collapsed Earth service/research access, contained astral aperture, subtly altered ecology, monster-lair traces, small expedition/observation site.
+- Status: generated concept. Do not mark production-ready until visual comparison against the canonical town reference and geographic edge matching are completed.
+
+### The Essence-Bloom Clearing — generation submitted
+- Runway task: `6334d17b-2957-4e8a-8b79-a456706587c6`
+- Concept brief: secluded woodland clearing, stone formation and spring with restrained essence-related environmental changes, monster territory evidence, abandoned modern field camp and a weathered marker.
+- Status: generation pending at handoff time. Review the result when complete; verify style continuity and avoid asserting book-canon specifics not yet checked against the novels.
