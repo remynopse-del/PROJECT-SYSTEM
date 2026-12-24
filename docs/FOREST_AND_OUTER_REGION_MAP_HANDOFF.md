@@ -3,6 +3,32 @@
 Status: five map concepts generated and publicly shared; visual/production QA and map assembly remain outstanding.
 Branch: feature/scofox-visual-ui-pass
 
+## NON-NEGOTIABLE: MATCH THE ORIGINAL STARTING-TOWN MAP
+The original starting-town map is the primary and authoritative visual reference for every map created for this world. This is not merely a loose style inspiration. Every forest expansion, rocky region, cliff boundary, cave, pass, waterfall and future overworld map must look as though it belongs directly beside or around that exact map.
+
+Canonical map:
+- Task: `864139e8-4d8c-4e4d-ab5c-ddb44221b195`
+- Reference: https://mcp.runwayml.com/s/748d7633-3b71-45a4-a0a6-0b3f012ada88?via=chatgpt&ref=QXhmfu55DU
+
+Before generating or editing any map, inspect the canonical reference. Use it as the image/reference input whenever the image tool supports reference images. Do not rely on a written description alone.
+
+Match and preserve:
+- Exact straight-down orthographic 2D camera and map orientation; no isometric or perspective view.
+- Pixel-art rendering language: pixel cluster size, edge treatment, outline weight, texture density, shading, contrast and level of detail.
+- Palette relationships and colour balance, including vegetation greens, earth/wood browns, ground colours, water, rock and restrained supernatural accents.
+- Relative scale and proportions of buildings, trees, paths, roads, water features and terrain details.
+- Path/road widths, shapes, terrain transitions, tree-canopy treatment, shoreline treatment and how landmarks are drawn.
+- Overall visual density, readability and game-map presentation.
+
+Geographic continuity is equally important:
+- New maps must be plausible adjoining expansions of the original town map, not unrelated maps with a similar genre.
+- Continue roads, trails, rivers, streams, forest edges and terrain transitions from the actual map where their edges meet.
+- Keep north/orientation, scale and landmark placement coherent. Do not invent contradictory geography at shared boundaries.
+- Do not move, redraw, replace, or silently redesign the original town, its buildings, streets, paths, trees, water or landmarks.
+- If an adjoining edge is not visible or cannot be inferred reliably, mark the connection as unresolved instead of inventing a false match.
+
+If a generated concept differs visibly from the canonical map, classify it as a loose concept only or reject it; do not call it production-ready. Correct it using the original map as reference before proceeding. Consistency with the original takes priority over adding more POIs or visual spectacle.
+
 ## Scope
 This batch expands outward from the existing starting town into a coherent, large top-down overworld:
 1. Starting town and immediate dense woodland surroundings.
@@ -11,10 +37,7 @@ This batch expands outward from the existing starting town into a coherent, larg
 4. A massive enclosing cliff/escarpment ring around the wider playable basin.
 
 ## Canonical visual and design rules
-- 2D orthographic straight-down top-down view only. Never isometric or perspective.
-- Crisp clustered pixel art; consistent tile scale, outline weight, palette and readability with the starting-town map.
 - Earth at the beginning of System integration: modern infrastructure remains recognizable, but is abandoned/overgrown and beginning to interact with supernatural phenomena.
-- Palette: olive and forest greens, warm earth/wood browns, ochre, muted slate rock, restrained teal/cyan magical light; violet only rarely.
 - Dense woodland: varied canopy sizes, undergrowth, fallen trunks, stream corridors, clearings and narrow trails.
 - POIs should be distinct silhouettes with believable approach paths. Integrate restrained fantasy elements into contemporary Earth ruins.
 - No labels, UI, watermarks, character sprites or decorative map legends in artwork.
@@ -37,13 +60,9 @@ Use variety; do not duplicate every POI in every map:
 ## Outer terrain structure
 The large-scale map should read as nested geographic zones:
 Town -> dense forest -> mixed forest valleys/ravines -> rocky badlands and ridges -> massive enclosing cliffs/escarpments.
-Cliffs form a natural, irregular boundary, not a flat rectangular wall. Include only a few traversable passes, switchbacks, cave mouths and a waterfall gorge. The terrain should imply a much larger world beyond the playable basin.
+Cliffs form a natural, irregular boundary, not a flat rectangular wall. Include only a few traversable passes, switchbacks, cave mouths and a waterfall gorge. The terrain should imply a much larger world beyond the playable basin. The outer map must retain the original town's actual visual language and scale.
 
 ## Asset batch and verified public links
-
-Original town reference:
-- Task: `864139e8-4d8c-4e4d-ab5c-ddb44221b195`
-- Existing canonical share: https://mcp.runwayml.com/s/748d7633-3b71-45a4-a0a6-0b3f012ada88?via=chatgpt&ref=QXhmfu55DU
 
 Four forest-region concepts:
 - `0c4f7a8b-0c4b-413a-9520-b1a6f912310b` — service station, radio mast, standing stones, watchtower. [Open concept](https://mcp.runwayml.com/s/2e443196-2fe9-4ca6-8731-7588f4b47f22?via=chatgpt&ref=QXhmfu55DU)
@@ -59,15 +78,16 @@ Note: the three earlier town-variation task IDs were not reliably retained. Do n
 
 ## Instructions to the next AI / map artist
 1. Read this document and docs/AI_ART_ASSET_HANDOFF.md before editing or generating anything.
-2. Use the public links above to inspect the concepts; task IDs are provenance identifiers, not download URLs.
-3. Visually inspect each map for top-down camera, coherent paths, readable POIs, forest coverage, tile scale, and unwanted labels/UI.
-4. Classify each image as concept art, production candidate, or rejected. Do not claim game-ready status from prompt text alone.
-5. Build a master world layout by placing the original town inside the forest regions, then extending outward to rocky terrain and the cliff boundary. Avoid seams, duplicate landmarks, impossible path connections and contradictory rivers.
-6. Keep source images and processed derivatives separate. Never overwrite originals. Record source task ID, native dimensions, edits, tile scale, and output path in an asset manifest.
-7. If slicing into tiles, preserve canopy silhouettes and cliff edges; create collision/navigation masks separately from visuals. Trees, cliffs, water and POI structures need appropriate collision boundaries; do not infer collisions solely from painted pixels.
-8. Do not let concept maps silently replace the canonical starting map or alter game canon. These are art direction assets only.
-9. For Android performance, use chunked map loading, reusable tiles/atlases and controlled overdraw. Keep dense canopy as visual layers where needed, with gameplay visibility handled separately.
-10. Report exact QA findings, rejected outputs, processed files, and remaining work. Never claim integration, collision setup, or build testing unless actually completed.
+2. Inspect the canonical starting-town map first; use it as the image reference for every new map generation or correction.
+3. Match its camera, pixel scale, palette, proportions, texture density, terrain language and geographic edge continuity. A generic fantasy pixel-art resemblance is not sufficient.
+4. Use the public links above to inspect the concepts; task IDs are provenance identifiers, not download URLs.
+5. Classify each image as concept art, production candidate, or rejected. Do not claim game-ready status from prompt text alone.
+6. Assemble the master world by extending the actual town geography outward. Check seams, roads, trails, rivers, forest edges, scale and orientation. Do not invent contradictory connections.
+7. Keep source images and processed derivatives separate. Never overwrite originals. Record source task ID, native dimensions, edits, tile scale, and output path in an asset manifest.
+8. If slicing into tiles, preserve canopy silhouettes and cliff edges; create collision/navigation masks separately from visuals. Trees, cliffs, water and POI structures need appropriate collision boundaries; do not infer collisions solely from painted pixels.
+9. Do not let concept maps silently replace the canonical starting map or alter game canon. These are art direction assets only.
+10. For Android performance, use chunked map loading, reusable tiles/atlases and controlled overdraw. Keep dense canopy as visual layers where needed, with gameplay visibility handled separately.
+11. Report exact QA findings, rejected outputs, processed files, and remaining work. Never claim integration, collision setup, or build testing unless actually completed.
 
 ## Current status
 All five new map generations have completed and have durable public share links. This confirms generation and sharing only. Pixel-level visual QA, tile extraction, master-map assembly, collision setup, and Godot integration remain outstanding.
