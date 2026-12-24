@@ -91,3 +91,43 @@ Note: the three earlier town-variation task IDs were not reliably retained. Do n
 
 ## Current status
 All five new map generations have completed and have durable public share links. This confirms generation and sharing only. Pixel-level visual QA, tile extraction, master-map assembly, collision setup, and Godot integration remain outstanding.
+
+
+## HWFWM book-concept direction — required for future environment art
+
+Use *He Who Fights with Monsters* (Shirtaloon / Travis Deverell) as a substantive worldbuilding reference. The goal is to translate its distinctive magical logic and atmosphere into original PROJECT SYSTEM environments on Earth during the first stages of System integration. Do not fall back to generic fantasy ruins with random glowing crystals.
+
+### Source discipline
+
+Keep these evidence labels in design notes and asset manifests:
+- **Book-grounded concept:** a concept supported by the novels or publisher material.
+- **Secondary-source lead:** a detail found in a fan wiki, reader summary or community discussion; verify against the books before treating it as exact canon.
+- **PROJECT SYSTEM adaptation:** an original implementation inspired by the concept, not a claim that the same place, event or creature exists in HWFWM.
+- **Unverified:** do not present it as canon until checked against an available book/chapter.
+
+The publisher's series page establishes the core premise of a world involving magic, monsters, cultists and wizards: https://podiumentertainment.com/series/1925/litrpg-and-gamelit/he-who-fights-with-monsters . Reader summaries and community references can help locate concepts such as Essences, familiars and astral spaces, but are secondary sources and must not override the books. For example: https://www.supersummary.com/he-who-fights-with-monsters/summary/ and https://he-who-fights-with-monsters.fandom.com/wiki/Jason_Asano . Avoid reproducing passages or distinctive prose; use concise paraphrase and original visual design.
+
+### Concepts to translate into original map art
+
+1. **Essences and awakening:** make magical progression feel tangible but rare. Use isolated essence-bearing sites, unusual natural formations, small ritual clearings, traces of an awakening event, or a guarded object embedded in an ordinary Earth location. Avoid making every rock, plant or ruin glow. Do not imply every essence has a universal visual colour unless the books establish it.
+2. **Astral spaces and apertures:** show a localized threshold where geography appears to open into a self-contained or altered space. On Earth this might intersect a collapsed tunnel, quarry, forest hollow, ravine or abandoned facility. The boundary should be visually legible through subtle spatial distortion, changed vegetation, impossible depth, displaced shadows or a contained shimmer—not a generic giant sci-fi portal.
+3. **Monster ecology:** monsters must appear to inhabit territory, feed, shelter, nest, migrate and compete. Give each habitat evidence: tracks, shed material, damaged trees, feeding remains, burrows, webbing, nests, slime trails, territorial marks or scavenger activity. The ecology should explain why the monster is there.
+4. **Familiars and summoning:** use small, specific ritual traces and places where a creature could be called, bound or encountered. Keep these distinct from ordinary monster lairs; ritual geometry, offerings, damaged circles or a prepared chamber should tell a story without UI labels.
+5. **Cultists, wizards and dangerous human activity:** retain recognizable modern-Earth infrastructure and show how people have adapted it for occult or magical purposes—repurposed utility buildings, hidden chambers, improvised wards, abandoned camps, barricades and ritual workspaces. Avoid making every human ruin a cult base.
+6. **Aura and supernatural presence:** communicate power through environmental response—bent grass, disturbed dust, pressure-like ripples, altered light, drifting motes, still wildlife or vegetation reacting to an unseen source. Keep the effect restrained and readable at small mobile scale.
+7. **Ancient sites and greater powers:** suggest age, purpose and scale through monumental but partially buried structures, weathered symbols, aligned stones, sealed chambers or a distant landmark that feels consequential. Keep divine/cosmic presence ambiguous unless a specific book-grounded scene is being depicted.
+
+### New original map concept to develop next: The Ravine Aperture
+
+A narrow forest ravine and stream corridor beyond the existing woodland, with a partially collapsed modern service tunnel or research access cut into the rock. At its deepest point, a restrained astral aperture distorts the far wall and the stream's reflection. The near bank has ordinary Earth vegetation; the far side has subtly altered plant growth, unusual mineral deposits and a few signs of a monster habitat. Include a small, weathered ritual/observation site and evidence of a recent human expedition, but no large city, no overtly futuristic machinery and no dense cluster of unrelated POIs. Make the aperture the clear focal point while leaving a readable route around the ravine.
+
+The scene must remain a plausible adjoining region of the canonical town map. Before generating, inspect and use the canonical map as the actual image reference. Match its exact top-down orthographic view, pixel scale, palette, outline weight, terrain textures, path widths, detail density and geographic language. If the map's adjoining edge cannot be established from the reference, mark the connection as unresolved; do not invent a false road or river continuation.
+
+### HWFWM-inspired environment QA
+
+- Does the location express a coherent magical concept rather than generic fantasy decoration?
+- Is the supernatural element rare, purposeful and connected to a readable environmental story?
+- Can the player understand approach routes, hazards, shelter and points of interest at mobile scale?
+- Does monster placement make ecological sense?
+- Are canon facts, secondary-source leads and original adaptations clearly distinguished?
+- Does the image visibly match the canonical starting-town map? If not, it remains concept-only or is rejected.
