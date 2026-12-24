@@ -141,3 +141,8 @@ Dimraeth commonly presents a diagonal/isometric view, while Buried Grotto curren
 ### Asset-use boundary
 
 The emailed Core Keeper video and Dimraeth public screenshots/videos are inspiration and analysis references only. Do not copy, rip, trace, republish, or ship their sprites, tiles, UI, maps, sound, animation frames, logos or other proprietary content. Make new assets with our own silhouettes, tile shapes, palettes, effects and layouts. Check the licence and provenance of any third-party tool or asset before using it in a shipped build.
+
+
+## Full AI handoff
+
+For the complete project history synthesis, art asset register, game/System constraints, map preservation rules, character and monster animation checklists, lighting guidance, and next milestones, read [AI_ART_ASSET_HANDOFF.md](AI_ART_ASSET_HANDOFF.md) before producing or integrating assets.
