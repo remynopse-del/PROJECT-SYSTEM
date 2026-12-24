@@ -142,7 +142,12 @@ The scene must remain a plausible adjoining region of the canonical town map. Be
 - Concept brief: forest ravine, stream, collapsed Earth service/research access, contained astral aperture, subtly altered ecology, monster-lair traces, small expedition/observation site.
 - Status: generated concept. Do not mark production-ready until visual comparison against the canonical town reference and geographic edge matching are completed.
 
-### The Essence-Bloom Clearing — generation submitted
+### The Essence-Bloom Clearing — generated and publicly shared
 - Runway task: `6334d17b-2957-4e8a-8b79-a456706587c6`
+- Asset: `98505088-0630-470f-bb8b-e4b897651f10`
+- Public view: https://mcp.runwayml.com/s/05505da0-6eb5-4b55-8ca8-261c4b3eb09b?via=chatgpt&ref=QXhmfu55DU
 - Concept brief: secluded woodland clearing, stone formation and spring with restrained essence-related environmental changes, monster territory evidence, abandoned modern field camp and a weathered marker.
-- Status: generation pending at handoff time. Review the result when complete; verify style continuity and avoid asserting book-canon specifics not yet checked against the novels.
+- Status: generation complete and publicly shared. Still concept-only until visual comparison with the canonical town map and geographic continuity QA are completed. Avoid asserting book-canon specifics not yet checked against the novels.
+
+### Next planned map concept — Monster-Controlled Woodland Territory
+Develop one coherent woodland territory with a readable monster nest, feeding ground, trails, territorial markers, tracks, damaged vegetation and signs of scavenger activity. The ecology should explain why the creature occupies this location. Keep the supernatural influence restrained and the map geographically consistent with the canonical town reference.
