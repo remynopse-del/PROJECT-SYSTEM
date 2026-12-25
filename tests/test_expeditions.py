@@ -121,3 +121,10 @@ def test_action_requires_non_empty_string_identifiers():
     state = ExpeditionProgression(expedition_id="run", seed=1)
     with pytest.raises(ProgressionStateError):
         resolve_player_action(state, action_id=None, action_kind="move")
+
+
+def test_replayed_xp_event_id_rejects_conflicting_amount():
+    state = ExpeditionProgression(expedition_id="run", seed=1)
+    once = award_expedition_xp(state, event_id="kill-1", amount=25)
+    with pytest.raises(ProgressionStateError, match="conflicting"):
+        award_expedition_xp(once, event_id="kill-1", amount=50)
