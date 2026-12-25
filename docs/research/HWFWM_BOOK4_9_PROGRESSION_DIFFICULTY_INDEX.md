@@ -84,4 +84,43 @@
 
 ## Next review action
 
+
+
+## Additional high-value chapter locators from the expanded review
+
+The following passages were reviewed after the first index pass and are useful for implementation questions:
+
+| Book | Chapter | Additional evidence |
+|---:|---:|---|
+| 4 | 2 | Magical desolation recovery penalties; spirit-coin restoration; rituals and summons in low-density zones; Indomitable title's aura-suppression exception. |
+| 4 | 18–19 | Rank-disparity bypass in a specific ability; suppression-collar aura-control training. |
+| 4 | 21 | A rank-specific equipment upgrade allows one construct to function in low magical density. |
+| 4 | 38–40 | Core and non-core advancement/training; magical saturation restoring recovery and increasing manifestation frequency. |
+| 4 | 51–53 | High-magical-density hunting reserve and dimensional entities; a specific ritual's lower-density limitation; non-core advancement techniques. |
+| 4 | 61–66 | Silver-rank monster durability; confluence choice based on role; training against appropriate opponents. |
+| 4 | 68–74 | Magical-density feedback loop, direct monster/essence/awakening-stone manifestation, engineered ambient magic, team training and aura-control foundations. |
+| 5 | 12 | Different weapon-Essence equipment approaches. |
+| 5 | 14 | Small specialist teams versus larger teams; power-versus-numbers threat composition; training readiness. |
+| 5 | 21–22 | Safe full-contact training weapons; monster surges linked to world-scale magical flows. |
+| 5 | 24–25 | Ability Silver-rank gates; core use versus mastery and skill. |
+| 5 | 29–32 | Transcendent damage bypass; rank-up body transformation; Silver-rank damage reduction and durability. |
+| 5 | 35–38 | Suppression-collar training; rank's effect on political/group power; formal non-core training methods. |
+| 5 | 42, 45–47 | Non-core user reaches Silver through Hurin training; monster surges deliberately allowed under resource constraints; body conditioning and core allocation. |
+| 5 | 50 | Limit Breaker ignores rank disparity in resistances/damage reduction; temporary Gold attribute boost still does not equal a true Gold-ranker. |
+| 5 | 53–54 | Direct manifestations after Iron-density threshold; persistent higher-density zones; regimented training and magitech limits. |
+| 5 | 59, 62 | Vampire attributes compared with same-rank essence users; Gold-rank monster threat and traditional Silver-to-Gold challenge path. |
+| 5 | 68 | Raw ability potential is not a substitute for renewed training and skill development. |
+| 6 | 26–27 | Role-specific confluence sets; team numbers, equipment and individual strength in a vampire/ghoul encounter. |
+| 6 | 41–42 | Ability growth slows at Silver 4 while attributes are Silver 3; aura suppression still respects rank disparity; high-end training programmes. |
+| 6 | 44, 46 | Focused mastery versus broad adaptability; Indomitable title's aura-suppression exception. |
+| 7 | 15, 23, 27, 29, 63 | Four-attribute Silver wall; ability status examples; training/experience; long grind after monster surge. |
+| 8 | 25, 29, 32 | Core users without training; aura strength versus control; rank and lifetime training. |
+| 8 | 39 | Ability status examples at Silver 3 and Silver 4. |
+| 8 | 57 | Spirit Domain title effect ignores rank disparity, while reality manipulation has a separate rank requirement and backlash. |
+| 8 | 64, 68 | Training fundamentals and combat trance; Silver wall reached faster than most. |
+| 9 | 70, 75, 79, 81 | Direct manifestations after proto-space era; Taika's Silver rank-up; Unbowed aura buff; monster surge produces many new Silver-rank adventurers. |
+| 9 | 85–86 | Three monster encounter archetypes; Silver-rank durability shift; team-wide ability buff with explicit attribute/resistance/damage-reduction effects. |
+| 9 | 92–93 | Taika's post-rank-up strain and new Silver-tier ability effects. |
+| 9 | 99–100 | Ability-specific copied attack operates at user's rank; technique access versus actual mastery and worst-case training. |
+
 Continue sequential chapter review from Book 4 onward, not just keyword scans. Record each chapter's exact source locator, separate character statements from narrator/system facts, identify exceptions and contradictions, and do not mark any volume complete until its chapter ledger and cross-volume reconciliation are complete.
