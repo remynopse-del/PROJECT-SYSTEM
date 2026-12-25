@@ -202,6 +202,14 @@ The current character-creation code also stores one seeded starting essence and 
 - How does monster-core taint accumulate and how is it removed?
 - What are the complete awakening-stone rarity probabilities and ability eligibility rules?
 
+## Essence rarity and first-Essence acquisition
+
+A focused rarity audit now records exact Book 1–6 chapter locators. Book 1 identifies Dark as uncommon, Sin as legendary/rarest category, and Might as common but highly regarded. Book 2, Chapter 9 describes a five-stage one-to-five-star scale for awakening stones (common one-star, uncommon two-star, epic four-star/second-highest) and calls Rune Essence epic/four-star. Books 2–3 identify Myriad as legendary and Discord as epic; Book 4 identifies Feast as uncommon; Book 5 describes Might as common, Potent as extremely rare and Vast as exceptionally unusual; Book 6 identifies Renewal as second-highest rarity and Dimension as legendary.
+
+**Important limits:** the five-star description is explicit for awakening stones; a complete star-to-name mapping for every Essence category is not fully established. No universal Essence draw/drop percentages are supplied by the books. Common rarity is not equivalent to weak power.
+
+[Full chapter-located Essence rarity audit](HWFWM_ESSENCE_RARITY_AND_ACQUISITION_AUDIT_2026-12-25.md).
+
 ## Source coverage as of 2026-12-25
 
 - **Books 1–3:** chapter-level paraphrase records and provisional system indexes exist. Full cross-chapter reconciliation remains incomplete.
