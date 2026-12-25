@@ -114,6 +114,17 @@ In all five examples, the displayed percentage equals the **average of the four 
 
 **Primary references:** Book 1, Chapter 19; Book 2 provisional system index, Sections 4–9; Book 2, Chapter 53; Books 6–7 examples of magical density, saturation and monster surges.
 
+## LAW implementation constraints confirmed from the source repository
+
+The LAW Dungeon repository contributes an implementation contract that must be preserved when translating the book observations:
+
+- **M25 character and ability framework:** character state separates identity/nature, attributes, Essence slots, racial gifts, equipment and advancement history. Ability records carry source/evidence, effects, targets, activation requirements, costs, duration, cooldown, range, rank, limitations and counters. The availability gate requires a LAW-verified executable ability, acquisition, no suppression and satisfied requirements. This is an eligibility check only; the LAW rule resolver must determine effects.
+- **M25 progression:** advancement is recorded in an append-only event ledger. It deliberately does not calculate generic XP or rank thresholds.
+- **M26 equipment modifiers:** executable modifiers require LAW verification, explicit approval, a numeric value, target, operation and non-empty stacking policy. The gate collects instructions; it does not perform arithmetic or mutate attributes. No generic equipment bonuses or stacking assumptions are permitted.
+- **M27 rule registry:** runtime execution requires all of: `evidence_class=law_verified`, `status=verified`, `executable=true` and `approved_for_runtime=true`. Book observations, inference and game-design records remain reference-only. There is no automatic promotion from HWFWM book canon to LAW-verified, no numeric rule interpreter, and no claim that the full LAW codex has been imported or audited.
+
+**Effect on this game:** progression and combat difficulty must be built as event-driven, source-tagged systems. Attribute/rank/ability values are not executable merely because they resemble book examples. Do not use the current 44-point attribute total as a rank formula or infer equipment/combat modifiers. Unknown rules must fail closed.
+
 ## Recommended game translation — original implementation proposals
 
 These are implementation proposals inspired by the books, **not additional book rules**:
