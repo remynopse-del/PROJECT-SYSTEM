@@ -150,7 +150,7 @@ The current character-creation code also stores one seeded starting essence and 
 
 - **Books 1–3:** chapter-level paraphrase records exist, but full cross-chapter reconciliation is still incomplete.
 - **Books 4–9:** actual EPUBs were re-retrieved from Gmail and searched directly for progression, rank, attribute, ability, suppression, monster-core and magical-environment evidence. This is a focused mechanics scan, **not** a full chapter-by-chapter review.
-- **Books 10–13:** not found in the targeted Gmail searches performed for this audit. Book 13 recaps found on the web are secondary material only and cannot close the primary-source gap.
+- **Books 10–13:** not found in the targeted Gmail searches performed for this audit. The [official Aethon series page](https://aethonbooks.com/book-series/he-who-fights-with-monsters/) lists these later volumes, and the [Book 13 page](https://aethonbooks.com/book/he-who-fights-with-monsters-13/) gives its publication date as 2026-10-06. Its Kindle sample link was inaccessible to the current tools. Web recaps remain secondary and cannot close the primary-source gap.
 - **Secondary recap pages:** useful for navigation and cross-checking, not authoritative when the corresponding novel text is unavailable.
 
 The book review must continue sequentially, recording chapter coverage and contradictions. Do not mark a volume complete until every chapter has been reviewed and reconciled.
