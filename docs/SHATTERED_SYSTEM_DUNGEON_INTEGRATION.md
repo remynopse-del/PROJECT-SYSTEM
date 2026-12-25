@@ -50,8 +50,9 @@ Three ZIP attachments were found and read from the user's email.
 ### Tiny RPG Character Asset Pack 02 v1.01-Free Demon_A&Blood Monster_A (1).zip
 
 - Contains Demon_A and Blood Monster_A sprite sequences/sheets, including idle, walk, two attacks, hurt and death; both shadow and no-shadow variants.
-- No license/readme/terms file was present in the ZIP.
-- Hold these assets out of any distributed build until their author/source and license are verified. Do not assume "free" in the filename grants redistribution rights.
+- The matching official itch.io listing identifies the author as Zerie and provides the license: personal and commercial video game use and modification are allowed; redistribution, resale or re-upload of the assets (modified or unmodified) is prohibited; credit is appreciated but not required.
+- Source/license reference: https://zerie.itch.io/tiny-rpg-character-asset-pack-02
+- These assets may be integrated into the game, but must not be published as a standalone pack or raw asset download. Keep the source/license record with the project.
 
 ### Super Pixel Effects Gigapack (Free Version) v3.4.0.zip
 
@@ -64,7 +65,7 @@ Three ZIP attachments were found and read from the user's email.
 ## Planned visual replacement
 
 - Player: map the soldier's idle/walk/attack/block/hurt/death sequences to the player animation state machine after validating cell size, frame order, pivot and direction support.
-- Enemies: map Demon_A and Blood Monster_A to distinct enemy definitions only after license verification; map Slime after confirming the pack's private-use scope for the intended APK.
+- Enemies: map Demon_A and Blood Monster_A to distinct enemy definitions; the official Zerie license permits use in personal and commercial video game projects but forbids standalone redistribution. Map Slime only for private use unless broader redistribution rights are confirmed.
 - Effects: build a curated effect registry from the gigapack. Assign effects to spell cast, projectile, hit, critical hit, elemental/status application, buff/debuff, death, environmental hazard and boss actions. Keep gameplay timing independent of animation timing.
 - Retain a consistent tile footprint and pivot so the sprites fit the dungeon grid. Generate explicit atlases/manifests and validate frame bounds, frame durations, pivots and transparent padding.
 - Do not replace unrelated terrain/UI assets until matching replacements are available; avoid a mixed-scale visual result.
@@ -91,5 +92,5 @@ Three ZIP attachments were found and read from the user's email.
 ## Current blockers
 
 - The current execution environment could not resolve github.com for a local Git clone. The GitHub connector can inspect repository metadata and text files, but it cannot supply the full binary repository archive to this build environment.
-- The two character packs have different redistribution terms; one pack has no included license. Keep their rights status attached to each asset.
+- The two character packs have different redistribution terms. The Zerie pack's official license is confirmed; the FreeCharacters pack prohibits redistribution/resale and should remain private-use unless the author confirms that the intended APK distribution is covered. Keep rights status attached to each asset.
 - PROJECT SYSTEM's documented engine is still an incremental deterministic simulation/gameplay foundation, not a complete RPG ruleset or a Shattered Pixel Dungeon adapter. Missing mechanics must be implemented and tested before being used in the game.
