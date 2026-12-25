@@ -101,3 +101,20 @@ def test_finished_expedition_rejects_actions_and_xp():
 def test_expedition_seed_rejects_bool():
     with pytest.raises(ProgressionStateError):
         ExpeditionProgression(expedition_id="run", seed=True)
+
+
+def test_replayed_action_id_rejects_changed_payload():
+    state = ExpeditionProgression(expedition_id="run", seed=1)
+    once, _ = resolve_player_action(
+        state, action_id="a1", action_kind="move", companion_action="follow"
+    )
+    with pytest.raises(ProgressionStateError, match="conflicting"):
+        resolve_player_action(
+            once, action_id="a1", action_kind="attack", companion_action="guard"
+        )
+
+
+def test_action_requires_non_empty_string_identifiers():
+    state = ExpeditionProgression(expedition_id="run", seed=1)
+    with pytest.raises(ProgressionStateError):
+        resolve_player_action(state, action_id=None, action_kind="move")
