@@ -74,7 +74,35 @@ Book 6 shows Jason at Silver 3 in all four attributes and 30% toward Gold, then 
 
 These are character examples and broad in-world expectations, **not fixed timers**. The game should preserve slow, effortful progression without forcing every player through an identical calendar duration.
 
-### High-confidence inference: displayed rank-progress percentage
+#### Additional cross-volume confirmation from the full Book 5–9 EPUB scan
+
+The focused full-text review of the user-supplied Books 4–9 confirms and sharpens the earlier chapter notes:
+
+- **Book 5, Chapter 4:** Jason's status page shows Bronze 7/8/7/7 and 72.5% toward Silver. The same chapter explicitly describes roughly 1¼ years from Iron to Bronze as normal, around three years from Bronze to Silver as a flexible standard, opportunity and dedication as the major factors, monster surges as accelerants, and late-rank advancement as harder than early-rank advancement.
+- **Book 5, Chapter 15:** an individual ability reaches Silver 0 and receives a new Silver-tier effect, but its advancement is then explicitly capped until all four attributes reach Silver. This confirms an ability's tier and the character's attribute rank are separate gates.
+- **Book 5, Chapters 18 and 25:** an ability is observed advancing quickly when repeatedly applied in a relevant combat situation; another character is warned not to rely on monster cores alone, but to grow both essence abilities and mastery. These are examples of contextual growth and training, not a universal numeric use-to-XP formula.
+- **Book 5, Chapter 27:** Jason considers a Gold-rank monster categorically beyond him at Bronze; he describes the Bronze-to-Silver gap as something he had learned to overcome, while Silver-to-Gold is a much larger leap. A coordinated Silver team might change the encounter, but even that is described as uncertain at early Silver.
+- **Book 5, Chapters 7 and 50:** abilities that ignore rank disparity exist as explicit exceptions. They do not make an opponent automatically easy to kill; the same passage notes the toughness of higher-rank monsters. Rank protection is therefore a real default, not an absolute rule.
+- **Book 7, Chapter 15:** all four attributes at the fourth Silver threshold are explicitly called the “wall” in adventuring circles.
+- **Book 7, Chapter 29:** Jason describes having reached the grind-wall on the long path to Gold, with years expected before meaningful progress after the monster surge.
+- **Book 8, Chapter 68:** Farrah confirms Jason reached the Silver wall unusually quickly relative to most, reinforcing that reaching it is a distinct plateau.
+- **Book 9, Chapter 45:** Taika's advancement slows when monster waves and proto-spaces end. Ordinary random manifestations are less concentrated and generally weaker in most zones, so opportunities to advance through combat become scarcer. Appropriate challenges and access to training/teams affect progression opportunities.
+
+These passages support a slow, opportunity-sensitive advancement model with ability-specific gates and substantial encounter-risk differences between ranks. They still do not supply a universal XP curve, exact rank-disparity damage multiplier, or deterministic advancement clock.
+
+### Difficulty implications confirmed by the books
+
+The novels repeatedly show that equal-rank labels are not sufficient to determine encounter difficulty:
+
+- Rank sets a strong baseline for attributes, resilience and ability tier, but ability exceptions can bypass specific protections.
+- Monster toughness, body type, mobility, special attacks, resistances, numbers and environmental advantage change the danger of an encounter.
+- Team composition, support, tactical preparation, consumables and the ability to exploit a target's weaknesses can alter an otherwise unfavourable matchup.
+- A large number of lower-rank opponents can create pressure, but numbers alone do not imply that they can overcome a higher-rank target.
+- Rank gap severity is not a uniform linear step. The book examples explicitly distinguish Bronze-to-Silver from Silver-to-Gold.
+
+**Implementation boundary:** threat evaluation should be multi-factor and rule-driven, not a simple “enemy level equals player level” scaler. Exact numeric modifiers remain unresolved until a LAW source provides them.
+
+## High-confidence inference: displayed rank-progress percentage
 
 Several independent character-sheet snapshots match the same arithmetic pattern:
 
