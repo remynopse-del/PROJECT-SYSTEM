@@ -29,7 +29,7 @@ class AdventurerProgression:
     discoveries: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        if not self.character_id.strip():
+        if not isinstance(self.character_id, str) or not self.character_id.strip():
             raise ProgressionStateError("character_id must not be empty")
         if len(self.essence_slots) != 4:
             raise ProgressionStateError("An adventurer must have exactly four essence slots")
@@ -54,9 +54,10 @@ class ExpeditionProgression:
     status: ExpeditionStatus = "active"
     applied_xp_event_ids: tuple[str, ...] = ()
     resolved_action_ids: tuple[str, ...] = ()
+    action_resolutions: tuple[tuple[str, str, str | None, int], ...] = ()
 
     def __post_init__(self) -> None:
-        if not self.expedition_id.strip():
+        if not isinstance(self.expedition_id, str) or not self.expedition_id.strip():
             raise ProgressionStateError("expedition_id must not be empty")
         if isinstance(self.seed, bool) or not isinstance(self.seed, int) or self.seed < 0:
             raise ProgressionStateError("seed must be a non-negative integer")
@@ -96,19 +97,22 @@ def resolve_player_action(
     """
     if state.status != "active":
         raise ProgressionStateError("Cannot act in a finished expedition")
-    if not action_id.strip() or not action_kind.strip():
-        raise ProgressionStateError("action_id and action_kind must not be empty")
+    if not isinstance(action_id, str) or not action_id.strip() or not isinstance(action_kind, str) or not action_kind.strip():
+        raise ProgressionStateError("action_id and action_kind must be non-empty strings")
     if action_kind == "inspect":
         raise ProgressionStateError("Inspection is informational; use inspect_without_turn")
-    if companion_action is not None and not companion_action.strip():
-        raise ProgressionStateError("companion_action must be non-empty when supplied")
+    if companion_action is not None and (not isinstance(companion_action, str) or not companion_action.strip()):
+        raise ProgressionStateError("companion_action must be a non-empty string when supplied")
     if action_id in state.resolved_action_ids:
-        # Idempotent replay: do not advance the world a second time.
+        # Idempotent replay: reject changed payloads and return the original result.
+        original = next(item for item in state.action_resolutions if item[0] == action_id)
+        if original[1] != action_kind or original[2] != companion_action:
+            raise ProgressionStateError("Replayed action_id has a conflicting action payload")
         return state, ActionResolution(
-            action_id=action_id,
-            action_kind=action_kind,
-            world_turn=state.world_turn,
-            companion_action=companion_action,
+            action_id=original[0],
+            action_kind=original[1],
+            world_turn=original[3],
+            companion_action=original[2],
         )
 
     next_turn = state.world_turn + 1
@@ -116,6 +120,7 @@ def resolve_player_action(
         state,
         world_turn=next_turn,
         resolved_action_ids=state.resolved_action_ids + (action_id,),
+        action_resolutions=state.action_resolutions + ((action_id, action_kind, companion_action, next_turn),),
     )
     return updated, ActionResolution(
         action_id=action_id,
@@ -131,8 +136,8 @@ def award_expedition_xp(
     """Apply an XP event once; level thresholds are intentionally not defined here."""
     if state.status != "active":
         raise ProgressionStateError("Cannot award expedition XP after the expedition ends")
-    if not event_id.strip():
-        raise ProgressionStateError("event_id must not be empty")
+    if not isinstance(event_id, str) or not event_id.strip():
+        raise ProgressionStateError("event_id must be a non-empty string")
     if isinstance(amount, bool) or not isinstance(amount, int) or amount < 0:
         raise ProgressionStateError("XP amount must be a non-negative integer")
     if event_id in state.applied_xp_event_ids:
