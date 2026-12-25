@@ -13,18 +13,21 @@ from project_system.expeditions import (
 
 
 def test_campaign_and_expedition_are_separate_state_objects():
+    from project_system.familiars import FamiliarProgression
+
     adventurer = AdventurerProgression(
         character_id="hero-1",
         rank="iron",
         essence_slots=("ember", None, None, None),
-        familiar_id="slime-companion",
-        familiar_bond=12,
+        familiar=FamiliarProgression(
+            familiar_id="slime-companion", species_id="slime", bond=12
+        ),
     )
     expedition = start_expedition(expedition_id="run-1", seed=42)
     finished = finish_expedition(expedition, outcome="dead")
     assert adventurer.rank == "iron"
     assert adventurer.essence_slots == ("ember", None, None, None)
-    assert adventurer.familiar_bond == 12
+    assert adventurer.familiar.bond == 12
     assert finished.status == "dead"
     assert expedition.status == "active"
 
