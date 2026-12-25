@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scofox — Expedition Turn Contract</title>
+<style>
+:root{color-scheme:dark;--bg:#10151c;--panel:#1b2531;--line:#344455;--ink:#edf3f8;--muted:#a9bac9;--accent:#80c8b2;--warn:#f0c477}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:22px;display:grid;gap:16px}
+h1{font-size:1.35rem;margin:0}h2{font-size:1rem;margin:0 0 10px}
+p{color:var(--muted);margin:6px 0 0;line-height:1.45}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#111a23;border:1px solid var(--line);padding:12px;border-radius:10px}
+.stat strong{display:block;font-size:1.5rem;color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+button,select{background:#263747;color:var(--ink);border:1px solid #4a6074;border-radius:9px;padding:10px 13px;font:inherit}
+button:active{transform:translateY(1px)}button:disabled,select:disabled{opacity:.4}
+button.primary{background:#285747;border-color:#4d927a}
+.log{display:grid;gap:8px;max-height:300px;overflow:auto}
+.entry{border-left:3px solid var(--accent);padding:8px 10px;background:#111a23;border-radius:0 8px 8px 0}
+.entry small{color:var(--muted);display:block}
+.notice{color:var(--warn);font-size:.9rem}
+@media(max-width:560px){main{padding:14px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Scofox — Expedition turn contract</h1><p>Interactive contract demo, not the full Shattered Pixel Dungeon game. Each committed player action advances one world turn. A familiar action is resolved inside that same turn.</p></header>
+<section class="panel">
+<h2>Current state</h2>
+<div class="stats">
+<div class="stat"><span>World turn</span><strong id="turn">0</strong></div>
+<div class="stat"><span>Expedition XP</span><strong id="xp">0</strong></div>
+<div class="stat"><span>Expedition status</span><strong id="status">Active</strong></div>
+</div>
+<p id="companion">Familiar: Slime · Follow</p>
+</section>
+<section class="panel">
+<h2>Familiar behaviour for this player action</h2>
+<div class="controls">
+<select id="familiar"><option value="">No companion action</option><option value="follow">Follow</option><option value="guard">Guard</option><option value="hold">Hold</option><option value="strike">Use species ability</option></select>
+</div>
+<p class="notice">The familiar has at most one bounded behaviour opportunity per player action. It never adds a second turn.</p>
+</section>
+<section class="panel">
+<h2>Commit a player action</h2>
+<div class="controls">
+<button class="primary" data-action="move">Move</button>
+<button class="primary" data-action="attack">Attack</button>
+<button class="primary" data-action="item">Use item</button>
+<button class="primary" data-action="interact">Interact</button>
+<button class="primary" data-action="wait">Wait</button>
+</div>
+</section>
+<section class="panel">
+<h2>Free inspection</h2>
+<div class="controls">
+<button data-inspect="character">Character sheet</button>
+<button data-inspect="inventory">Inventory</button>
+<button data-inspect="familiar">Familiar status</button>
+</div>
+<p>Inspection does not consume a turn.</p>
+</section>
+<section class="panel">
+<h2>Expedition outcomes</h2>
+<div class="controls">
+<button id="xpButton">Award test XP (+10)</button>
+<button id="extract">Extract</button>
+<button id="death">Die</button>
+<button id="reset">Start new test expedition</button>
+</div>
+</section>
+<section class="panel">
+<h2>Event log</h2>
+<div class="log" id="log" aria-live="polite"></div>
+</section>
+</main>
+<script>
+(()=> {
+ let state={turn:0,xp:0,status:"active",actions:new Set(),xpEvents:new Set()};
+ const $=id=>document.getElementById(id);
+ const log=(title,detail="")=>{const el=document.createElement("div");el.className="entry";el.innerHTML="<strong></strong><small></small>";el.querySelector("strong").textContent=title;el.querySelector("small").textContent=detail;$("log").prepend(el);};
+ const render=()=>{$("turn").textContent=state.turn;$("xp").textContent=state.xp;$("status").textContent=state.status[0].toUpperCase()+state.status.slice(1);$("companion").textContent="Familiar: Slime · "+($("familiar").value||"No action");document.querySelectorAll("[data-action]").forEach(b=>b.disabled=state.status!=="active");$("xpButton").disabled=state.status!=="active";$("extract").disabled=state.status!=="active";$("death").disabled=state.status!=="active";$("familiar").disabled=state.status!=="active";};
+ document.querySelectorAll("[data-action]").forEach(btn=>btn.addEventListener("click",()=>{
+   if(state.status!=="active")return;
+   const id="action-"+(state.actions.size+1);
+   if(state.actions.has(id))return;
+   state.actions.add(id);state.turn++;
+   const companion=$("familiar").value;
+   log("Turn "+state.turn+" · Player: "+btn.dataset.action,companion?"Familiar sub-action: "+companion+" · Same world turn":"No familiar action");
+   render();
+ }));
+ document.querySelectorAll("[data-inspect]").forEach(btn=>btn.addEventListener("click",()=>log("Free inspection · "+btn.dataset.inspect,"World turn unchanged: "+state.turn)));
+ $("xpButton").addEventListener("click",()=>{if(state.status!=="active")return;const id="test-xp-"+state.xpEvents.size;if(state.xpEvents.has(id))return;state.xpEvents.add(id);state.xp+=10;log("Expedition XP +10","No player action or world turn consumed.");render();});
+ const finish=outcome=>{if(state.status!=="active")return;state.status=outcome;log("Expedition "+outcome,"Persistent adventurer data is outside this run and is not reset here.");render();};
+ $("extract").addEventListener("click",()=>finish("extracted"));
+ $("death").addEventListener("click",()=>finish("dead"));
+ $("reset").addEventListener("click",()=>{state={turn:0,xp:0,status:"active",actions:new Set(),xpEvents:new Set()};$("log").innerHTML="";$("familiar").value="";log("New test expedition started","Persistent adventurer state is intentionally unchanged.");render();});
+ log("Test expedition ready","Choose an action to advance one world turn.");render();
+})();
+</script>
+</body>
+</html>
