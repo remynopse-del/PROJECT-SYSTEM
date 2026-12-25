@@ -9,6 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Literal
 
+from project_system.familiars import FamiliarProgression
+
 ExpeditionStatus = Literal["active", "extracted", "dead"]
 
 
@@ -24,8 +26,7 @@ class AdventurerProgression:
     rank: str = "normal"
     essence_slots: tuple[str | None, ...] = (None, None, None, None)
     attributes: tuple[tuple[str, int], ...] = ()
-    familiar_id: str | None = None
-    familiar_bond: int = 0
+    familiar: FamiliarProgression | None = None
     discoveries: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
@@ -33,8 +34,6 @@ class AdventurerProgression:
             raise ProgressionStateError("character_id must not be empty")
         if len(self.essence_slots) != 4:
             raise ProgressionStateError("An adventurer must have exactly four essence slots")
-        if not 0 <= self.familiar_bond <= 100:
-            raise ProgressionStateError("familiar_bond must be between 0 and 100")
         if len({name for name, _ in self.attributes}) != len(self.attributes):
             raise ProgressionStateError("Attribute names must be unique")
         if any(not name or isinstance(value, bool) or not isinstance(value, int) for name, value in self.attributes):
