@@ -81,3 +81,21 @@ def test_duplicate_ability_ids_are_rejected():
             familiar_id="f", species_id="slime",
             unlocked_abilities=("acid-splash", "acid-splash")
         )
+
+
+def test_unlocked_abilities_require_unique_non_empty_string_tuple():
+    with pytest.raises(FamiliarStateError):
+        FamiliarProgression(
+            familiar_id="f", species_id="slime",
+            unlocked_abilities=("acid-splash", "acid-splash")
+        )
+    with pytest.raises(FamiliarStateError):
+        FamiliarProgression(
+            familiar_id="f", species_id="slime",
+            unlocked_abilities=([],)
+        )
+    with pytest.raises(FamiliarStateError):
+        FamiliarProgression(
+            familiar_id="f", species_id="slime",
+            unlocked_abilities=["acid-splash"]
+        )
