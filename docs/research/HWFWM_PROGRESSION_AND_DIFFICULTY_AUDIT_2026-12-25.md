@@ -120,6 +120,14 @@ These are implementation proposals inspired by the books, **not additional book 
 8. **Compatibility:** keep the legacy SPD hero level as an internal compatibility field until its effects on item requirements, enemy scaling, badges, saves and loot have been audited.
 9. **Scope:** no familiars are to be added to the current game build. Their existence in the novels does not override the user's explicit scope decision.
 
+## Existing Shattered System Dungeon creation data requiring provenance
+
+The current game implementation uses a 44-point starting-attribute total, six backgrounds with four-point bonus distributions, and a twelve-nature candidate list. The inspected HWFWM chapters and the current Scofox/LAW source records do not establish the 44-point total or those background bonuses. Treat them as **original game-design data pending provenance**, not as book canon or verified Scofox rules.
+
+The nature candidates and essence catalogue are explicitly drawn from a community-index reference, not publisher canon. The four attribute names are book-supported, but the current 44-point numeric allocation is not the same thing as the books' attribute rank/sublevel progression. Keep these as separate data concepts until a source-backed mapping is found and approved.
+
+The current character-creation code also stores one seeded starting essence and leaves the other three slots empty. Four essence slots are book-supported; the exact starting essence selection method and deterministic seed implementation are game-design choices unless a Scofox source establishes otherwise.
+
 ## Unresolved questions — do not invent answers
 
 - Is the attribute sublevel range formally 0–9 for every attribute and every rank?
