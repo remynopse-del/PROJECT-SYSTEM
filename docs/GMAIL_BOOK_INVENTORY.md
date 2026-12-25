@@ -17,14 +17,14 @@
 | 7 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
 | 8 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
 | 9 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
-| 10 | Not found in targeted Gmail search | Missing | — | Not started |
-| 11 | Not found in targeted Gmail search | Missing | — | Not started |
-| 12 | Not found in targeted Gmail search | Missing | — | Not started |
-| 13 | Not found in targeted Gmail search | Missing | — | Secondary recap only; primary review not started |
+| 10 | Not found in targeted Gmail search | Missing from mailbox | — | Official author site confirms Books 1–12 are available; primary text not yet retrieved for review |
+| 11 | Not found in targeted Gmail search | Missing from mailbox | — | Official author site confirms Books 1–12 are available; primary text not yet retrieved for review |
+| 12 | Not found in targeted Gmail search | Missing from mailbox | — | Official author site confirms Books 1–12 are available; primary text not yet retrieved for review |
+| 13 | Not found in targeted Gmail search | Missing from mailbox | — | Official author site advertises 2026-10-06 release; primary text not yet retrieved for review |
 
 Nine EPUBs (Books 1–9) were retrieved from Gmail and opened as ZIP containers; all passed their container integrity check. Books 4–9 have now also had a focused full-text scan for progression, attributes, ability ranks, suppression, monster cores and magical-environment mechanics. This is a targeted mechanics audit, not a full chapter-by-chapter review or semantic validation of every EPUB. Book 3 has an EPUB copy as well as a separate PDF candidate; keep those editions distinct until compared.
 
-The official [Aethon Books series page](https://aethonbooks.com/book-series/he-who-fights-with-monsters/) lists Books 10–13. The official [Book 13 page](https://aethonbooks.com/book/he-who-fights-with-monsters-13/) gives its publication date as 2026-10-06. These volumes are therefore a **mailbox/source-corpus gap**, not an assertion that the books do not exist. The Book 13 page's Kindle sample link was inaccessible to the current research tools, so it did not provide a usable primary-text substitute.
+The author's official [reading page](https://hewhofightswithmonsters.com/read) states that Books 1–12 are available through Amazon and Audible, and links to the free first story arc and Patreon chapters. The official [author homepage](https://hewhofightswithmonsters.com/) advertises Book 13 with a 2026-10-06 release date and links to Podium/Audible. Its 'upcoming release' heading is stale relative to the current date (2026-12-25), so use the dated release information rather than the stale heading. Books 10–13 are therefore a **mailbox/source-corpus gap**, not an assertion that the books do not exist. The official pages establish availability/release information, not the mechanics inside those books.
 
 ## Additional material
 
