@@ -1,6 +1,6 @@
 # Gmail LitRPG source inventory
 
-**Last checked:** 2026-12-20  
+**Last checked:** 2026-12-25  
 **Mailbox source:** connected Gmail  
 **Purpose:** Track attachment discovery and file integrity. This is an inventory, not a chapter-completion claim.
 
@@ -11,17 +11,18 @@
 | 1 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
 | 2 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
 | 3 | EPUB (newly rediscovered in Gmail) and separate PDF candidate | EPUB retrieved and ZIP integrity verified; PDF also retained as a separate candidate | EPUB container verified; PDF edition/page mapping still needs verification | Chapter review incomplete |
-| 4 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
-| 5 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
-| 6 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
-| 7 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
-| 8 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
-| 9 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
+| 4 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
+| 5 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
+| 6 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
+| 7 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
+| 8 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
+| 9 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
 | 10 | Not found in targeted Gmail search | Missing | — | Not started |
 | 11 | Not found in targeted Gmail search | Missing | — | Not started |
 | 12 | Not found in targeted Gmail search | Missing | — | Not started |
+| 13 | Not found in targeted Gmail search | Missing | — | Secondary recap only; primary review not started |
 
-Nine EPUBs (Books 1–9) were retrieved from Gmail and opened as ZIP containers; all passed their container integrity check. This confirms archive readability, not full EPUB semantic validation or chapter review. Book 3 now has an EPUB copy as well as a separate PDF candidate; keep those editions distinct until compared.
+Nine EPUBs (Books 1–9) were retrieved from Gmail and opened as ZIP containers; all passed their container integrity check. Books 4–9 have now also had a focused full-text scan for progression, attributes, ability ranks, suppression, monster cores and magical-environment mechanics. This is a targeted mechanics audit, not a full chapter-by-chapter review or semantic validation of every EPUB. Book 3 has an EPUB copy as well as a separate PDF candidate; keep those editions distinct until compared.
 
 ## Additional material
 
