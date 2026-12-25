@@ -26,11 +26,13 @@ For the game, the safest book-faithful direction is to replace the *visible* gen
 - **Community game adaptations:** Fan-made tabletop/RPG conversions are not book canon and are not used as authoritative sources.
 - **Scofox/LAW:** Current source audit does not identify an imported, complete LAW codex/ruleset. Do not re-label book mechanics or inferences as LAW rules.
 
-## Scofox/LAW architecture boundary
+## Scofox/PROJECT SYSTEM evidence boundary
 
-The inspected LAW Dungeon source uses an append-only `ProgressionLedger` event log and explicitly contains no generic XP or rank formula. Its rule registry keeps `book_canon`, `inference`, `game_design` and `unverified` records reference-only by default; only reviewed, approved, conflict-free `law_verified` records can execute. The M27 milestone also states that the registry is not a full LAW rules engine and that the underlying LAW codex has not been imported or exhaustively audited.
+The PROJECT-SYSTEM evidence policy separates `book_canon`, `law_verified`, `inference`, `game_design` and `unverified`. Book observations and inferences are reference-only; the current rule-import code permits runtime execution only for reviewed, approved and conflict-free `law_verified` or `game_design` records. The PROJECT-SYSTEM LAW source audit says the inspected branch does not contain the complete LAW codex or detailed rule corpus, so it cannot currently substantiate specific LAW mechanics.
 
-**Implementation consequence:** use an event ledger to record training, ability use, mastery, challenges, essence changes and rank events. Do not invent an XP curve. Book observations can inform the design, but they do not become LAW rules automatically. The 44-point starting budget in the current Android game is not sourced by the inspected Scofox/LAW records.
+The adjacent LAW Dungeon repository contains an append-only `ProgressionLedger` and deliberately has no generic XP or rank formula. This is an architecture reference from a separate game project, **not** a Scofox rule or HWFWM book mechanic.
+
+**Implementation consequence:** preserve the evidence gate. A book observation may inform a reviewed game-design adaptation, but it does not become a LAW rule automatically. Do not invent an XP curve. The 44-point starting budget in the current Android game is not sourced by the inspected Scofox/PROJECT SYSTEM records.
 
 ## Book-supported progression findings
 
