@@ -96,6 +96,15 @@ The focused full-text review of the user-supplied Books 4–9 confirms and sharp
 
 These passages support a slow, opportunity-sensitive advancement model with ability-specific gates and substantial encounter-risk differences between ranks. They still do not supply a universal XP curve, exact rank-disparity damage multiplier, or deterministic advancement clock.
 
+Further focused review of Books 4–9 adds several important refinements:
+
+- **Rank-up is a physical transition:** Book 5, Chapter 31 depicts a purge and reconstruction during Jason's Bronze-to-Silver rank-up, with a powerful aura release. Book 9, Chapters 92–93 show Taika still physically strained after his own Silver transition. The exact body changes may differ by species; do not impose Jason's transformation on every race.
+- **There are two observed Silver bottlenecks:** Book 6, Chapter 41 shows individual abilities stalling at Silver 4 while Jason's four attributes remain Silver 3. Book 7, Chapter 15 separately calls all four attributes reaching Silver 4 the recognised Silver wall. Treat them as separate progression constraints until the books clarify their relationship.
+- **Silver changes encounter dynamics:** Book 9, Chapter 85 describes three broad monster encounter types—swarms of weaker monsters, balanced packs, and powerful solitary/pair threats. At lower ranks, the strongest monsters are most dangerous and rank-disparity mitigation matters more. At Silver, even weak monsters are highly resilient; one-hit kills become less common, and the most dangerous encounters are groups too numerous to focus down but too tough to clear quickly.
+- **Environmental difficulty is more than monster rank:** Book 4, Chapter 2 gives distinct stamina, health and mana recovery penalties in magical desolation. Book 4, Chapters 39–40 and Book 5, Chapters 20 and 53 describe changes in magical saturation/density affecting recovery, manifestation frequency, direct monster appearances and persistent high-rank zones.
+- **Advancement routes are plural:** Books 4–6 show core and non-core routes, structured retraining, physical/magical conditioning, deliberate practice and ability mastery. Neither Essence possession nor core absorption guarantees competence.
+- **Appropriate challenge changes with rank:** Book 5, Chapter 62 explains that Silver-to-Gold advancement traditionally uses many challenging Silver-rank monsters; Gold-rank monsters are too dangerous to confront casually, even for elite essence users. Book 9, Chapter 75 shows Taika using solo contracts to push into Silver, while Chapter 81 shows a monster surge creating an unusually large population of new Silver-rank adventurers.
+
 ### Difficulty implications confirmed by the books
 
 The novels repeatedly show that equal-rank labels are not sufficient to determine encounter difficulty:
