@@ -52,6 +52,7 @@ class ExpeditionProgression:
     world_turn: int = 0
     status: ExpeditionStatus = "active"
     applied_xp_event_ids: tuple[str, ...] = ()
+    xp_event_records: tuple[tuple[str, int], ...] = ()
     resolved_action_ids: tuple[str, ...] = ()
     action_resolutions: tuple[tuple[str, str, str | None, int], ...] = ()
 
@@ -140,11 +141,15 @@ def award_expedition_xp(
     if isinstance(amount, bool) or not isinstance(amount, int) or amount < 0:
         raise ProgressionStateError("XP amount must be a non-negative integer")
     if event_id in state.applied_xp_event_ids:
+        original = next(item for item in state.xp_event_records if item[0] == event_id)
+        if original[1] != amount:
+            raise ProgressionStateError("Replayed XP event_id has a conflicting amount")
         return state
     return replace(
         state,
         experience=state.experience + amount,
         applied_xp_event_ids=state.applied_xp_event_ids + (event_id,),
+        xp_event_records=state.xp_event_records + ((event_id, amount),),
     )
 
 
