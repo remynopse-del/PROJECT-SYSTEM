@@ -14,7 +14,7 @@
 | 4 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty review of Chapters 1–74 completed; full chapter-by-chapter reconciliation pending |
 | 5 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty review of Chapters 1–68 completed; full chapter-by-chapter reconciliation pending |
 | 6 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty review of Chapters 1–47 completed; full chapter-by-chapter reconciliation pending |
-| 7 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
+| 7 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty review of Chapters 1–66 completed; full chapter-by-chapter reconciliation pending |
 | 8 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
 | 9 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
 | 10 | Not found in targeted Gmail search | Missing from mailbox | — | Official author site confirms Books 1–12 are available; primary text not yet retrieved for review |
