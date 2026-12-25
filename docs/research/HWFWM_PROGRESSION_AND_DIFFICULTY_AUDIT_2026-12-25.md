@@ -26,6 +26,12 @@ For the game, the safest book-faithful direction is to replace the *visible* gen
 - **Community game adaptations:** Fan-made tabletop/RPG conversions are not book canon and are not used as authoritative sources.
 - **Scofox/LAW:** Current source audit does not identify an imported, complete LAW codex/ruleset. Do not re-label book mechanics or inferences as LAW rules.
 
+## Scofox/LAW architecture boundary
+
+The inspected LAW Dungeon source uses an append-only `ProgressionLedger` event log and explicitly contains no generic XP or rank formula. Its rule registry keeps `book_canon`, `inference`, `game_design` and `unverified` records reference-only by default; only reviewed, approved, conflict-free `law_verified` records can execute. The M27 milestone also states that the registry is not a full LAW rules engine and that the underlying LAW codex has not been imported or exhaustively audited.
+
+**Implementation consequence:** use an event ledger to record training, ability use, mastery, challenges, essence changes and rank events. Do not invent an XP curve. Book observations can inform the design, but they do not become LAW rules automatically. The 44-point starting budget in the current Android game is not sourced by the inspected Scofox/LAW records.
+
 ## Book-supported progression findings
 
 ### Essence and attribute structure
