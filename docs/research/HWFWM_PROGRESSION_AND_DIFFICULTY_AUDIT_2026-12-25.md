@@ -56,10 +56,16 @@ The adjacent LAW Dungeon repository contains an append-only `ProgressionLedger` 
 - Ability displays include a rank, a numbered sublevel and a percentage (for example, Iron 0, Bronze 8, Silver 3 with progress percentages). Abilities unlock different effects at Iron, Bronze, Silver and higher tiers.
 - Ability advancement can plateau despite frequent use. Training, deliberate practice, ability integration and appropriate challenges matter; simply repeating the same activity is not guaranteed to keep producing gains.
 - An ability can be prevented from advancing into a higher tier until the user's attributes have reached the corresponding rank. Book 5 gives this restriction for Jason's perception ability.
-- Book 7 identifies **Silver 4 in all four attributes** as the commonly recognised Silver-rank “wall”. Book 8 refers back to Jason reaching that wall. It is a significant plateau, not evidence that all characters automatically rank up after a fixed number of fights.
+- Book 6, Chapter 41 shows an earlier **ability-growth bottleneck**: Jason's attributes are still Silver 3, but abilities that reach Silver 4 advance extremely slowly or stop. Book 7, Chapter 15 separately identifies **the fourth threshold in all four attributes (Silver 4)** as the commonly recognised Silver-rank “wall”. Book 8 refers back to Jason reaching that attribute wall. These are related but distinct observations: do not collapse the ability-level slowdown into the four-attribute wall. Neither is evidence that all characters automatically rank up after a fixed number of fights.
 
 **Primary references:** Book 2, Chapters 5 and 22; Book 3, Chapters 14, 21 and 45; Book 4 status display; Book 5, Chapter 4 and Silver-rank transition; Book 6, Chapter 41; Book 7, Chapter 15; Books 8–9 follow-on status and wall references.  
 **Research records:** [Book 2 Ch. 22](HWFWM_BOOK2_CHAPTER_22.md), [Book 3 Ch. 14](HWFWM_BOOK3_CHAPTER_14.md), [Book 3 Ch. 21](HWFWM_BOOK3_CHAPTER_21.md), [Book 3 Ch. 45](HWFWM_BOOK3_CHAPTER_45.md).
+
+### Rank-up transition and physical change
+
+Book 5, Chapter 31 depicts Jason's Bronze-to-Silver transition as a substantial bodily transformation: a purge phase, the breakdown of the old body and reconstruction in the new rank. The event produces a powerful aura projection. This is one character's observed physiology, not a universal animation specification for every race, but it establishes that a rank-up is more than changing a number in a status panel.
+
+Book 5, Chapter 32 also describes Silver-rank resilience and damage reduction as distinct from attack capability: even relatively weak undead can be difficult to clear when they retain Silver-level durability and mitigation. Encounter planning therefore needs to model rank-based resilience separately from offensive strength.
 
 ### Progression pace
 
