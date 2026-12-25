@@ -58,10 +58,12 @@ class FamiliarProgression:
             raise FamiliarStateError("An incapacitated familiar must have zero health")
         if not isinstance(self.evolution_stage, str) or not self.evolution_stage.strip():
             raise FamiliarStateError("evolution_stage must be a non-empty string")
-        if len(set(self.unlocked_abilities)) != len(self.unlocked_abilities):
-            raise FamiliarStateError("Unlocked familiar abilities must be unique")
+        if not isinstance(self.unlocked_abilities, tuple):
+            raise FamiliarStateError("unlocked_abilities must be a tuple")
         if any(not isinstance(item, str) or not item.strip() for item in self.unlocked_abilities):
             raise FamiliarStateError("Ability IDs must be non-empty strings")
+        if len(set(self.unlocked_abilities)) != len(self.unlocked_abilities):
+            raise FamiliarStateError("Unlocked familiar abilities must be unique")
 
 
 def set_familiar_command(
