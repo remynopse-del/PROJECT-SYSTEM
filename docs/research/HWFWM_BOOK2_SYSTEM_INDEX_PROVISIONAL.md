@@ -107,7 +107,9 @@ Do not turn a character's hypothesis, antagonist's claim or a single observed ou
 - **Unknown:** exact thresholds, XP formulas, rank-up requirements and universal rates of ability advancement.
 
 ### Confluence and racial gifts
-- A confluence essence forms from the combination of four essences and can unlock a separate ability pool.
+
+**Correction to an earlier draft:** the primary chapter observations describe three ordinary essences combining to produce the fourth confluence essence. The phrase “combination of four essences” was inaccurate; four is the completed set after the confluence is formed.
+- The first three essences combine to form the fourth confluence essence, which can unlock a separate ability pool. Sophie’s Mystic confluence forms from three essence cubes before being absorbed as her fourth essence. [Book 1, Ch. 19; Book 2, Ch. 7]
 - Racial gifts can evolve as a character progresses and may change the effects of racial traits.
 - Shared experiences and milestones appear to coincide with multiple party members' racial-gift evolutions, but the universal trigger is unknown.
 - Examples include Dark Rider, Adventurer's Tools, Quick Learner, Face in the Crowd and Form and Function.
