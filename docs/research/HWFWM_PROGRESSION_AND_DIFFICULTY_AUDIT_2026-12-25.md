@@ -204,9 +204,12 @@ The current character-creation code also stores one seeded starting essence and 
 
 ## Source coverage as of 2026-12-25
 
-- **Books 1–3:** chapter-level paraphrase records exist, but full cross-chapter reconciliation is still incomplete.
-- **Books 4–9:** actual EPUBs were re-retrieved from Gmail and searched directly for progression, rank, attribute, ability, suppression, monster-core and magical-environment evidence. This is a focused mechanics scan, **not** a full chapter-by-chapter review.
-- **Books 10–13:** not found in the targeted Gmail searches performed for this audit. The [official Aethon series page](https://aethonbooks.com/book-series/he-who-fights-with-monsters/) lists these later volumes, and the [Book 13 page](https://aethonbooks.com/book/he-who-fights-with-monsters-13/) gives its publication date as 2026-10-06. Its Kindle sample link was inaccessible to the current tools. Web recaps remain secondary and cannot close the primary-source gap.
+- **Books 1–3:** chapter-level paraphrase records and provisional system indexes exist. Full cross-chapter reconciliation remains incomplete.
+- **Book 4:** all 74 chapters received a focused progression/difficulty mechanics scan, with contextual notes for Chapters 1–10, 11–40 and 41–74. Full literary chapter review and cross-volume reconciliation remain pending.
+- **Book 5:** all 68 chapters received a focused progression/difficulty mechanics scan, with contextual notes for Chapters 1–10, 11–20, 21–30, 31–40, 41–50 and 51–68. Full literary chapter review and cross-volume reconciliation remain pending.
+- **Books 6–9:** all numbered chapters were scanned for rank, ability progression, attribute status, rank disparity, training, monster ecology and environmental magic; high-value passages received direct contextual review and individual review notes. Full chapter-by-chapter reconciliation remains pending.
+- **Books 10–12:** the author's official [reading page](https://hewhofightswithmonsters.com/read) states these volumes are available through Amazon and Audible, but their primary text was not found in the current Gmail source corpus.
+- **Book 13:** the author's official [homepage](https://hewhofightswithmonsters.com/) advertises a 2026-10-06 release date and links to Podium/Audible. The page's "upcoming" heading is stale relative to the current date, so the dated release information is the useful availability signal. The primary text was not found in the current Gmail source corpus.
 - **Secondary recap pages:** useful for navigation and cross-checking, not authoritative when the corresponding novel text is unavailable.
 
-The book review must continue sequentially, recording chapter coverage and contradictions. Do not mark a volume complete until every chapter has been reviewed and reconciled.
+The book review must continue sequentially, recording chapter coverage, contradictions and exceptions. Do not mark a volume complete until its chapter-level evidence ledger and cross-volume reconciliation are complete.
