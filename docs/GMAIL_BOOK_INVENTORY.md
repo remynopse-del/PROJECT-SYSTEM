@@ -12,7 +12,7 @@
 | 2 | EPUB | Retrieved | ZIP container verified | Chapter review incomplete |
 | 3 | EPUB (newly rediscovered in Gmail) and separate PDF candidate | EPUB retrieved and ZIP integrity verified; PDF also retained as a separate candidate | EPUB container verified; PDF edition/page mapping still needs verification | Chapter review incomplete |
 | 4 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty review of Chapters 1–74 completed; full chapter-by-chapter reconciliation pending |
-| 5 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
+| 5 | EPUB | Retrieved | ZIP container verified | Focused mechanics review of Chapters 1–10 completed; full chapter-by-chapter review and reconciliation pending |
 | 6 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
 | 7 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
 | 8 | EPUB | Retrieved | ZIP container verified | Focused progression/difficulty scan completed; full chapter review pending |
