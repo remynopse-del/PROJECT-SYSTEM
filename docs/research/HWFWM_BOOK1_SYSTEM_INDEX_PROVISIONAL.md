@@ -39,7 +39,7 @@
 1. What are the exact requirements for advancing an attribute from one rank to the next?
 2. Does every essence always bind to exactly one attribute?
 3. How is mastery measured: use, training, milestones, or another condition?
-4. How do four essences combine to trigger a rank transition?
+4. Are there exceptions to the three-ordinary-essence-to-fourth-confluence process, and how does the confluence vary by essence combination?
 5. What is the full progression path beyond iron and bronze?
 
 ## 3. Resources and consumables
