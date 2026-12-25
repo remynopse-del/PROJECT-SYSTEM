@@ -1,0 +1,637 @@
+{
+  "catalogue_id": "hwfwm-known-essence-reference",
+  "catalogue_version": 1,
+  "source": {
+    "title": "He Who Fights with Monsters Wiki — Essences",
+    "url": "https://he-who-fights-with-monsters.fandom.com/wiki/Essences",
+    "accessed": "2026-12-25",
+    "classification": "community-maintained secondary index",
+    "note": "Names and rarity labels only. The index says entries are found in books, official sources, or author disclosures; individual entries should be checked against licensed primary sources. Not an official publisher database."
+  },
+  "rarity_tiers": [
+    {
+      "rarity": "Common",
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "adept",
+          "name": "Adept"
+        },
+        {
+          "id": "ape",
+          "name": "Ape"
+        },
+        {
+          "id": "air",
+          "name": "Air"
+        },
+        {
+          "id": "armour",
+          "name": "Armour"
+        },
+        {
+          "id": "axe",
+          "name": "Axe"
+        },
+        {
+          "id": "bat",
+          "name": "Bat"
+        },
+        {
+          "id": "bear",
+          "name": "Bear"
+        },
+        {
+          "id": "bee",
+          "name": "Bee"
+        },
+        {
+          "id": "bird",
+          "name": "Bird"
+        },
+        {
+          "id": "bow",
+          "name": "Bow"
+        },
+        {
+          "id": "cage",
+          "name": "Cage"
+        },
+        {
+          "id": "cat",
+          "name": "Cat"
+        },
+        {
+          "id": "cattle",
+          "name": "Cattle"
+        },
+        {
+          "id": "chain",
+          "name": "Chain"
+        },
+        {
+          "id": "cloth",
+          "name": "Cloth"
+        },
+        {
+          "id": "coral",
+          "name": "Coral"
+        },
+        {
+          "id": "crocodile",
+          "name": "Crocodile"
+        },
+        {
+          "id": "deer",
+          "name": "Deer"
+        },
+        {
+          "id": "dog",
+          "name": "Dog"
+        },
+        {
+          "id": "duck",
+          "name": "Duck"
+        },
+        {
+          "id": "earth",
+          "name": "Earth"
+        },
+        {
+          "id": "eye",
+          "name": "Eye"
+        },
+        {
+          "id": "feast",
+          "name": "Feast"
+        },
+        {
+          "id": "fire",
+          "name": "Fire"
+        },
+        {
+          "id": "fish",
+          "name": "Fish"
+        },
+        {
+          "id": "flea",
+          "name": "Flea"
+        },
+        {
+          "id": "foot",
+          "name": "Foot"
+        },
+        {
+          "id": "fork",
+          "name": "Fork"
+        },
+        {
+          "id": "fox",
+          "name": "Fox"
+        },
+        {
+          "id": "frog",
+          "name": "Frog"
+        },
+        {
+          "id": "fungus",
+          "name": "Fungus"
+        },
+        {
+          "id": "goat",
+          "name": "Goat"
+        },
+        {
+          "id": "grazen",
+          "name": "Grazen"
+        },
+        {
+          "id": "gun",
+          "name": "Gun"
+        },
+        {
+          "id": "hair",
+          "name": "Hair"
+        },
+        {
+          "id": "hammer",
+          "name": "Hammer"
+        },
+        {
+          "id": "hand",
+          "name": "Hand"
+        },
+        {
+          "id": "heidel",
+          "name": "Heidel"
+        },
+        {
+          "id": "hook",
+          "name": "Hook"
+        },
+        {
+          "id": "horse",
+          "name": "Horse"
+        },
+        {
+          "id": "hunt",
+          "name": "Hunt"
+        },
+        {
+          "id": "iron",
+          "name": "Iron"
+        },
+        {
+          "id": "knife",
+          "name": "Knife"
+        },
+        {
+          "id": "lizard",
+          "name": "Lizard"
+        },
+        {
+          "id": "locust",
+          "name": "Locust"
+        },
+        {
+          "id": "magic",
+          "name": "Magic"
+        },
+        {
+          "id": "manatee",
+          "name": "Manatee"
+        },
+        {
+          "id": "might",
+          "name": "Might"
+        },
+        {
+          "id": "monkey",
+          "name": "Monkey"
+        },
+        {
+          "id": "mouse",
+          "name": "Mouse"
+        },
+        {
+          "id": "needle",
+          "name": "Needle"
+        },
+        {
+          "id": "net",
+          "name": "Net"
+        },
+        {
+          "id": "octopus",
+          "name": "Octopus"
+        },
+        {
+          "id": "pangolin",
+          "name": "Pangolin"
+        },
+        {
+          "id": "paper",
+          "name": "Paper"
+        },
+        {
+          "id": "plant",
+          "name": "Plant"
+        },
+        {
+          "id": "rabbit",
+          "name": "Rabbit"
+        },
+        {
+          "id": "rake",
+          "name": "Rake"
+        },
+        {
+          "id": "rat",
+          "name": "Rat"
+        },
+        {
+          "id": "sceptre",
+          "name": "Sceptre"
+        },
+        {
+          "id": "shark",
+          "name": "Shark"
+        },
+        {
+          "id": "shield",
+          "name": "Shield"
+        },
+        {
+          "id": "ship",
+          "name": "Ship"
+        },
+        {
+          "id": "shovel",
+          "name": "Shovel"
+        },
+        {
+          "id": "sickle",
+          "name": "Sickle"
+        },
+        {
+          "id": "skunk",
+          "name": "Skunk"
+        },
+        {
+          "id": "sloth",
+          "name": "Sloth"
+        },
+        {
+          "id": "snake",
+          "name": "Snake"
+        },
+        {
+          "id": "spear",
+          "name": "Spear"
+        },
+        {
+          "id": "spider",
+          "name": "Spider"
+        },
+        {
+          "id": "spike",
+          "name": "Spike"
+        },
+        {
+          "id": "staff",
+          "name": "Staff"
+        },
+        {
+          "id": "swift",
+          "name": "Swift"
+        },
+        {
+          "id": "sword",
+          "name": "Sword"
+        },
+        {
+          "id": "technology",
+          "name": "Technology"
+        },
+        {
+          "id": "thread",
+          "name": "Thread"
+        },
+        {
+          "id": "tooth",
+          "name": "Tooth"
+        },
+        {
+          "id": "trap",
+          "name": "Trap"
+        },
+        {
+          "id": "tree",
+          "name": "Tree"
+        },
+        {
+          "id": "trowel",
+          "name": "Trowel"
+        },
+        {
+          "id": "turtle",
+          "name": "Turtle"
+        },
+        {
+          "id": "vehicle",
+          "name": "Vehicle"
+        },
+        {
+          "id": "wasp",
+          "name": "Wasp"
+        },
+        {
+          "id": "water",
+          "name": "Water"
+        },
+        {
+          "id": "whale",
+          "name": "Whale"
+        },
+        {
+          "id": "wheel",
+          "name": "Wheel"
+        },
+        {
+          "id": "whip",
+          "name": "Whip"
+        },
+        {
+          "id": "wind",
+          "name": "Wind"
+        },
+        {
+          "id": "wolf",
+          "name": "Wolf"
+        }
+      ]
+    },
+    {
+      "rarity": "Uncommon",
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "balance",
+          "name": "Balance"
+        },
+        {
+          "id": "blood",
+          "name": "Blood"
+        },
+        {
+          "id": "bone",
+          "name": "Bone"
+        },
+        {
+          "id": "claw",
+          "name": "Claw"
+        },
+        {
+          "id": "cloud",
+          "name": "Cloud"
+        },
+        {
+          "id": "cold",
+          "name": "Cold"
+        },
+        {
+          "id": "dance",
+          "name": "Dance"
+        },
+        {
+          "id": "dark",
+          "name": "Dark"
+        },
+        {
+          "id": "death",
+          "name": "Death"
+        },
+        {
+          "id": "dust",
+          "name": "Dust"
+        },
+        {
+          "id": "flesh",
+          "name": "Flesh"
+        },
+        {
+          "id": "glass",
+          "name": "Glass"
+        },
+        {
+          "id": "growth",
+          "name": "Growth"
+        },
+        {
+          "id": "ice",
+          "name": "Ice"
+        },
+        {
+          "id": "knowledge",
+          "name": "Knowledge"
+        },
+        {
+          "id": "life",
+          "name": "Life"
+        },
+        {
+          "id": "light",
+          "name": "Light"
+        },
+        {
+          "id": "lightning",
+          "name": "Lightning"
+        },
+        {
+          "id": "mirror",
+          "name": "Mirror"
+        },
+        {
+          "id": "pure",
+          "name": "Pure"
+        },
+        {
+          "id": "sand",
+          "name": "Sand"
+        },
+        {
+          "id": "smoke",
+          "name": "Smoke"
+        },
+        {
+          "id": "song",
+          "name": "Song"
+        },
+        {
+          "id": "venom",
+          "name": "Venom"
+        }
+      ]
+    },
+    {
+      "rarity": "Rare",
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "crystal",
+          "name": "Crystal"
+        },
+        {
+          "id": "deep",
+          "name": "Deep"
+        },
+        {
+          "id": "echo",
+          "name": "Echo"
+        },
+        {
+          "id": "gathering",
+          "name": "Gathering"
+        },
+        {
+          "id": "hunger",
+          "name": "Hunger"
+        },
+        {
+          "id": "moon",
+          "name": "Moon"
+        },
+        {
+          "id": "resolute",
+          "name": "Resolute"
+        },
+        {
+          "id": "serene",
+          "name": "Serene"
+        },
+        {
+          "id": "star",
+          "name": "Star"
+        },
+        {
+          "id": "sun",
+          "name": "Sun"
+        },
+        {
+          "id": "zeal",
+          "name": "Zeal"
+        }
+      ]
+    },
+    {
+      "rarity": "Epic",
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "corrupt",
+          "name": "Corrupt"
+        },
+        {
+          "id": "discord",
+          "name": "Discord"
+        },
+        {
+          "id": "elemental",
+          "name": "Elemental"
+        },
+        {
+          "id": "harmonic",
+          "name": "Harmonic"
+        },
+        {
+          "id": "malign",
+          "name": "Malign"
+        },
+        {
+          "id": "omen",
+          "name": "Omen"
+        },
+        {
+          "id": "potent",
+          "name": "Potent"
+        },
+        {
+          "id": "renewal",
+          "name": "Renewal"
+        },
+        {
+          "id": "rune",
+          "name": "Rune"
+        },
+        {
+          "id": "shimmer",
+          "name": "Shimmer"
+        },
+        {
+          "id": "tentacle",
+          "name": "Tentacle"
+        },
+        {
+          "id": "wing",
+          "name": "Wing"
+        }
+      ]
+    },
+    {
+      "rarity": "Legendary",
+      "roll_eligible": true,
+      "essences": [
+        {
+          "id": "dimension",
+          "name": "Dimension"
+        },
+        {
+          "id": "myriad",
+          "name": "Myriad"
+        },
+        {
+          "id": "sin",
+          "name": "Sin"
+        },
+        {
+          "id": "vast",
+          "name": "Vast"
+        },
+        {
+          "id": "visage",
+          "name": "Visage"
+        },
+        {
+          "id": "void",
+          "name": "Void"
+        }
+      ]
+    },
+    {
+      "rarity": "Unknown",
+      "roll_eligible": false,
+      "essences": [
+        {
+          "id": "blight",
+          "name": "Blight"
+        },
+        {
+          "id": "brush",
+          "name": "Brush"
+        },
+        {
+          "id": "feeble",
+          "name": "Feeble"
+        },
+        {
+          "id": "lurker",
+          "name": "Lurker"
+        },
+        {
+          "id": "wood",
+          "name": "Wood"
+        }
+      ]
+    }
+  ]
+}
