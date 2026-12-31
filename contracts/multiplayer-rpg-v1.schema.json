@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/remynopse-del/PROJECT-SYSTEM/blob/main/contracts/multiplayer-rpg-v1.schema.json",
+  "title": "Multiplayer RPG host and GM protocol v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/playerCommand"
+    },
+    {
+      "$ref": "#/$defs/gmProposal"
+    },
+    {
+      "$ref": "#/$defs/authoritativeEvent"
+    }
+  ],
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "message_id",
+        "session_id",
+        "kind"
+      ],
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 96
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 96
+        },
+        "kind": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "playerCommand": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "message_id",
+        "session_id",
+        "kind",
+        "player_id",
+        "client_sequence",
+        "idempotency_key",
+        "payload"
+      ],
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 96
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 96
+        },
+        "kind": {
+          "const": "player_command"
+        },
+        "player_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "client_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "move",
+                "interact",
+                "dialogue_choice",
+                "combat_action",
+                "skill_check",
+                "rest",
+                "player_note"
+              ]
+            },
+            "target_id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "choice_id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "x": {
+              "type": "integer",
+              "minimum": -4096,
+              "maximum": 4096
+            },
+            "y": {
+              "type": "integer",
+              "minimum": -4096,
+              "maximum": 4096
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "ability": {
+              "enum": [
+                "strength",
+                "dexterity",
+                "constitution",
+                "intelligence",
+                "wisdom",
+                "charisma"
+              ]
+            },
+            "skill_id": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "option_id": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "gmProposal": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "message_id",
+        "session_id",
+        "kind",
+        "proposal_type",
+        "context_event_sequence",
+        "payload"
+      ],
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 96
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 96
+        },
+        "kind": {
+          "const": "gm_proposal"
+        },
+        "proposal_type": {
+          "enum": [
+            "narration",
+            "dialogue",
+            "npc_intent",
+            "encounter",
+            "quest_offer",
+            "world_event",
+            "system_message",
+            "rules_query"
+          ]
+        },
+        "context_event_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "payload": {
+          "type": "object",
+          "maxProperties": 32
+        },
+        "expires_after_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 30000
+        }
+      },
+      "additionalProperties": false
+    },
+    "authoritativeEvent": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "message_id",
+        "session_id",
+        "kind",
+        "event_sequence",
+        "event_type",
+        "payload"
+      ],
+      "properties": {
+        "protocol_version": {
+          "const": 1
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 96
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 96
+        },
+        "kind": {
+          "const": "authoritative_event"
+        },
+        "event_sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "payload": {
+          "type": "object",
+          "maxProperties": 64
+        },
+        "rules_profile": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "state_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
